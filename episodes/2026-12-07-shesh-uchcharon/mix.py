@@ -343,11 +343,11 @@ vb = vb - ess * (1 - red)[:, None]
 ve = rms_env(vb)
 act = np.clip((20 * np.log10(ve + 1e-6) + 45) / 15, 0, 1)        # 0 = silence, 1 = speech
 act = uniform_filter1d(act, int(0.25 * SR))
-duck_m = 10 ** ((-9 * act) / 20)
+duck_m = 10 ** ((-8 * act) / 20)
 duck_s = 10 ** ((-3 * act) / 20)
 mus = A.reverb(music.x, 3.2, 0.35) * duck_m[:, None]
 fx = A.reverb(sfx.x, 1.6, 0.15) * duck_s[:, None]
-mix = vb * 1.0 + mus * 0.42 + fx * 0.45
+mix = vb * 1.0 + mus * 0.62 + fx * 0.45
 
 # absolute silence: the freeze and the pause before the last line
 for a, b in ((fz, fe), (M['sil_at'], M['sil_at'] + M['sil'])):
