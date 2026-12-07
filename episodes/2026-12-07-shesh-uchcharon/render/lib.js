@@ -48,6 +48,7 @@ const fit=(s,font,size,maxW=940)=>{const w=mw(s,font,size);return w>maxW?Math.fl
 /* kinetic line: words appear exactly when spoken.
    ws: [[text, t0], ...]  style: rise | pop | ink (write-on) | slam */
 function kline(t,ws,{x=540,y,font='H',size=80,fill='#fff',style='rise',maxW=940,shadow=true,out=null,outDur=.35,anchor='middle',colors}={}){
+ if(location.hash==='#notext')return '';
  const full=ws.map(w=>w[0]).join(' ');
  size=fit(full,font,size,maxW);
  const sp=mw(' ',font,size);
