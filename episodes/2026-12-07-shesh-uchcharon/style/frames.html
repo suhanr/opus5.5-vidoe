@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:H;src:url(fonts/Shadhinata2.woff2)}
+@font-face{font-family:B;src:url(fonts/AlinurTatsama.woff2)}
+@font-face{font-family:Q;src:url(fonts/AlinurHastasaili.woff2)}
+html,body{margin:0;background:#000}
+svg{display:block}
+</style></head>
+<body>
+<svg id="s" width="1080" height="1350" viewBox="0 0 1080 1350" xmlns="http://www.w3.org/2000/svg"></svg>
+<script src="chars.js"></script>
+<script>
+{
+const W=1080,H=1350;
+let uid=0;const id=p=>p+(uid++);
+/* ---------- palettes from the colour research ---------- */
+const PAL={
+ A:{ // cinematic chiaroscuro: warm lamp subject on cool dark ground
+  bg0:'#0b0e13',bg1:'#18202b',lamp:'#ffb24a',lampSoft:'#ff9a3c',cool:'#3d5468',coolDeep:'#1c2834',
+  skin:'#b97a52',skinSh:'#5e3524',hair:'#141210',shirt:'#5d7487',shirtSh:'#26323d',
+  ink:'#f4ead8',accent:'#d7263d',legacy:'#f2a93b',
+  cloth:{panjabi:'#d9cfbd',panjabiSh:'#4a4740',lungi:'#38506a',lungiSh:'#151f2b',sari1:'#8e2f3a',sari1Sh:'#3a1218',border:'#d9a441',sari2:'#2f5d50',sari2Sh:'#11261f',gamcha:'#9b3b2f'}},
+ B:{ // family album: sepia past, colour only for what is alive now
+  bg0:'#efe4cc',bg1:'#d9c7a3',ink:'#3b2a1c',accent:'#b3261e',legacy:'#d99a1e',sep0:'#f3e6c9',sep1:'#8a6a48',sep2:'#3e2c1d',
+  skin:'#c08a63',skinSh:'#6e4330',hair:'#1b1612',shirt:'#6f8aa0',shirtSh:'#334656'},
+ C:{ // Bengal dusk: sky gradient, rim-lit silhouettes, paddy and soil
+  sky0:'#ffcf7a',sky1:'#f2894a',sky2:'#a8466a',sky3:'#2c2f5c',field:'#2c3b2a',fieldLit:'#6b7a3a',soil:'#3a2618',
+  rim:'#ffd08a',sil:'#1b1624',ink:'#fff3df',accent:'#e0323b',legacy:'#ffc145'}
+};
+/* ---------- helpers ---------- */
+const lg=(defs,stops,x1=0,y1=0,x2=1,y2=0,units)=>{const i=id('g');defs.push(`<linearGradient id="${i}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"${units?' gradientUnits="userSpaceOnUse"':''}>${stops.map(([o,c,a=1])=>`<stop offset="${o}" stop-color="${c}" stop-opacity="${a}"/>`).join('')}</linearGradient>`);return `url(#${i})`};
+const rg=(defs,stops,cx=.5,cy=.5,r=.5,units)=>{const i=id('r');defs.push(`<radialGradient id="${i}" cx="${cx}" cy="${cy}" r="${r}"${units?' gradientUnits="userSpaceOnUse"':''}>${stops.map(([o,c,a=1])=>`<stop offset="${o}" stop-color="${c}" stop-opacity="${a}"/>`).join('')}</radialGradient>`);return `url(#${i})`};
+const grain=(defs,amt=.10,seed=3)=>{const i=id('n');defs.push(`<filter id="${i}" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="${seed}" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 ${amt} 0"/></filter>`);return `<rect width="${W}" height="${H}" filter="url(#${i})" style="mix-blend-mode:overlay"/>`};
+const txt=(x,y,s,font,size,fill,anchor='middle',extra='')=>`<text x="${x}" y="${y}" font-family="${font}" font-size="${size}" fill="${fill}" text-anchor="${anchor}" ${extra}>${s}</text>`;
+
+/* ---------- standing person, local units: feet y=0, top y=-1000 ----------
+   kind: elder (tupi, beard, panjabi, lungi) | man (fatua, lungi, gamcha) | woman (sari + ghomta) | elderw (sari, plain border)
+   face: 'shadow' | 'faded' | 'sil'                                       */
+function person(defs,{x,y,h,kind,c,face,light=1,rim,sil,skin='#b07a55',skinSh='#5a3424',hair='#15120f',op=1}){
+ const s=h/1000, L=light; // light from +x when L=1
+ const sh=(a,b)=>sil?sil:lg(defs,L>0?[[0,b],[.55,a],[1,a]]:[[0,a],[.45,a],[1,b]]);
+ const skinF=sil?sil:sh(skin,skinSh);
+ let g='';
+ const rimS=rim?`stroke="${rim}" stroke-width="${5/s}" stroke-opacity=".9"`:'';
+ const female=kind==='woman'||kind==='elderw';
+ // shadow on ground
+ if(!sil)g+=`<ellipse cx="0" cy="4" rx="170" ry="22" fill="#000" opacity=".35"/>`;
+ // feet
+ g+=`<path d="M-70 -30 Q-75 0 -20 2 Q-12 -8 -22 -30Z M70 -30 Q75 0 20 2 Q12 -8 22 -30Z" fill="${skinF}"/>`;
+ if(!female){
+  // lungi
+  const lf=sh(c.lungi,c.lungiSh);
+  g+=`<path d="M-108 -560 L108 -560 Q118 -300 104 -40 Q0 -26 -104 -40 Q-118 -300 -108 -560Z" fill="${lf}" ${rimS}/>`;
+  if(!sil){ // check pattern + folds
+   g+=`<g opacity=".18" stroke="#000" stroke-width="5">${[-80,-40,0,40,80].map(v=>`<line x1="${v}" y1="-540" x2="${v*1.02}" y2="-46"/>`).join('')}${[-500,-420,-340,-260,-180,-100].map(v=>`<line x1="-110" y1="${v}" x2="110" y2="${v}"/>`).join('')}</g>`;
+   g+=`<path d="M-20 -540 Q-10 -300 -30 -50 M30 -520 Q48 -300 40 -48" stroke="#000" stroke-opacity=".22" stroke-width="8" fill="none"/>`;
+  }
+  // panjabi / fatua
+  const len=kind==='elder'?-380:-470;
+  const pf=sh(c.panjabi,c.panjabiSh);
+  g+=`<path d="M-120 -828 Q-58 -846 0 -846 Q58 -846 120 -828 Q140 -760 136 -640 L142 ${len} Q0 ${len+14} -142 ${len} L-136 -640 Q-140 -760 -120 -828Z" fill="${pf}" ${rimS}/>`;
+  if(!sil){
+   g+=`<path d="M0 -846 L0 -700" stroke="#000" stroke-opacity=".25" stroke-width="4"/>`;
+   g+=[-790,-760,-730].map(v=>`<circle cx="0" cy="${v}" r="5" fill="#000" opacity=".3"/>`).join('');
+   g+=`<path d="M-70 ${len+10} Q-60 -620 -90 -820 M80 ${len+8} Q70 -640 96 -818" stroke="#000" stroke-opacity=".13" stroke-width="10" fill="none"/>`;
+  }
+  // arms (sleeves) + hands
+  for(const d of [-1,1]){
+   const sf=sh(c.panjabi,c.panjabiSh);
+   g+=`<path d="M${d*112} -826 Q${d*168} -800 ${d*170} -700 L${d*168} -560 L${d*128} -556 L${d*124} -700 Q${d*118} -760 ${d*104} -800Z" fill="${sf}" ${rimS}/>`;
+   g+=`<path d="M${d*130} -560 Q${d*160} -560 ${d*166} -556 Q${d*172} -480 ${d*150} -462 Q${d*130} -470 ${d*128} -556Z" fill="${skinF}"/>`;
+  }
+  if(kind==='man'&&!sil){ // gamcha over shoulder
+   g+=`<path d="M60 -838 Q120 -830 130 -800 L96 -560 L60 -566 L84 -790 Q70 -812 40 -830Z" fill="${c.gamcha}"/><g stroke="#f2e6d0" stroke-opacity=".5" stroke-width="4">${[-760,-720,-680,-640,-600].map(v=>`<line x1="${66+(v+800)*-.05}" y1="${v}" x2="${112+(v+800)*-.05}" y2="${v+6}"/>`).join('')}</g>`;
+  }
+ } else {
+  // sari body
+  const sf=sh(c.sari,c.sariSh);
+  g+=`<path d="M-112 -828 Q0 -852 112 -828 Q132 -720 112 -600 Q100 -560 104 -520 Q140 -260 150 -24 Q0 -6 -150 -24 Q-140 -260 -104 -520 Q-100 -560 -112 -600 Q-132 -720 -112 -828Z" fill="${sf}" ${rimS}/>`;
+  if(!sil){
+   // pleats
+   g+=`<g stroke="#000" stroke-opacity=".22" stroke-width="5" fill="none">${[-30,-12,6,24,42].map(v=>`<path d="M${v} -520 Q${v*1.3} -260 ${v*1.9} -24"/>`).join('')}</g>`;
+   // hem border
+   g+=`<path d="M-150 -24 Q0 -6 150 -24 L148 -64 Q0 -48 -148 -64Z" fill="${c.border}" opacity=".9"/>`;
+   // anchal across chest
+   g+=`<path d="M-118 -824 Q-40 -760 110 -560 L132 -600 Q20 -780 -60 -846Z" fill="${c.sari}" opacity=".95"/><path d="M-118 -824 Q-40 -760 110 -560" stroke="${c.border}" stroke-width="14" fill="none"/>`;
+  }
+  for(const d of [-1,1]){
+   g+=`<path d="M${d*108} -818 Q${d*150} -780 ${d*150} -690 L${d*146} -560 Q${d*128} -548 ${d*114} -560 L${d*110} -690Z" fill="${d>0?skinF:sf}"/>`;
+   g+=`<path d="M${d*114} -560 Q${d*150} -566 ${d*150} -552 Q${d*156} -490 ${d*134} -474 Q${d*112} -484 ${d*114} -560Z" fill="${skinF}"/>`;
+  }
+  if(!sil&&kind==='woman'){ // bangles
+   g+=`<path d="M116 -558 Q132 -552 148 -558" stroke="${c.border}" stroke-width="7" fill="none"/><path d="M-116 -558 Q-132 -552 -148 -558" stroke="#c22" stroke-width="7" fill="none"/>`;
+  }
+ }
+ // neck
+ g+=`<path d="M-26 -880 L-28 -836 Q0 -824 28 -836 L26 -880Z" fill="${skinF}"/>`;
+ // head
+ const hx=0,hy=-935;
+ let headF=skinF;
+ if(face==='shadow'&&!sil) headF=lg(defs,L>0?[[0,'#07080b'],[.7,'#120e0c'],[1,skinSh]]:[[0,skinSh],[.3,'#120e0c'],[1,'#07080b']]);
+ g+=`<path d="M${hx-50} ${hy-20} Q${hx-52} ${hy+40} ${hx-30} ${hy+62} Q${hx} ${hy+82} ${hx+30} ${hy+62} Q${hx+52} ${hy+40} ${hx+50} ${hy-20} Q${hx+50} ${hy-70} ${hx} ${hy-72} Q${hx-50} ${hy-70} ${hx-50} ${hy-20}Z" fill="${headF}" ${rimS}/>`;
+ // ears
+ if(!female)g+=`<ellipse cx="${hx-52}" cy="${hy+2}" rx="9" ry="16" fill="${skinF}"/><ellipse cx="${hx+52}" cy="${hy+2}" rx="9" ry="16" fill="${skinF}"/>`;
+ if(face==='faded'&&!sil){
+  // soft features, then worn away
+  g+=`<g opacity=".55" fill="none" stroke="#3a2618" stroke-width="3.5" stroke-linecap="round"><path d="M-30 ${hy-8} Q-18 ${hy-14} -8 ${hy-8}"/><path d="M30 ${hy-8} Q18 ${hy-14} 8 ${hy-8}"/><path d="M-2 ${hy-2} Q-6 ${hy+22} 4 ${hy+26}"/><path d="M-14 ${hy+42} Q0 ${hy+48} 14 ${hy+42}"/></g>`;
+ }
+ if(face==='shadow'&&!sil){ // rim along lit jaw
+  g+=`<path d="M${L*50} ${hy-30} Q${L*54} ${hy+30} ${L*30} ${hy+62}" stroke="${rim||'#ffb24a'}" stroke-width="5" fill="none" opacity=".8"/>`;
+ }
+ // hair / headwear
+ if(kind==='elder'){
+  g+=`<path d="M-52 ${hy-26} Q-50 ${hy-80} 0 ${hy-82} Q50 ${hy-80} 52 ${hy-26} Q0 ${hy-40} -52 ${hy-26}Z" fill="${sil||'#efe9dc'}"/>`; // tupi
+  if(!sil)g+=`<g stroke="#bfb6a3" stroke-width="2.5" opacity=".7">${[-36,-18,0,18,36].map(v=>`<line x1="${v}" y1="${hy-30}" x2="${v*.9}" y2="${hy-74}"/>`).join('')}</g>`;
+  g+=`<path d="M-44 ${hy+24} Q-40 ${hy+110} 0 ${hy+124} Q40 ${hy+110} 44 ${hy+24} Q30 ${hy+60} 0 ${hy+62} Q-30 ${hy+60} -44 ${hy+24}Z" fill="${sil||'#d8d2c6'}" opacity="${sil?1:.95}"/>`; // white beard
+ } else if(kind==='man'){
+  g+=`<path d="M-54 ${hy-10} Q-60 ${hy-84} 0 ${hy-84} Q62 ${hy-86} 54 ${hy-8} Q46 ${hy-48} 10 ${hy-50} Q-30 ${hy-52} -54 ${hy-10}Z" fill="${sil||hair}"/>`;
+  g+=`<path d="M-40 ${hy+36} Q0 ${hy+30} 40 ${hy+36} Q34 ${hy+52} 0 ${hy+50} Q-34 ${hy+52} -40 ${hy+36}Z" fill="${sil||hair}" opacity=".85"/>`; // moustache shadow
+ } else {
+  // ghomta: sari end over head
+  const gf=sil?sil:sh(c.sari,c.sariSh);
+  g+=`<path d="M-66 ${hy+70} Q-78 ${hy-40} -40 ${hy-82} Q0 ${hy-104} 40 ${hy-82} Q78 ${hy-40} 70 ${hy+80} Q110 ${hy+120} 118 ${hy+110} L112 -828 Q60 -846 0 -850 Q-60 -846 -112 -828 L-118 ${hy+110} Q-100 ${hy+120} -66 ${hy+70}Z" fill="${gf}" ${rimS}/>`;
+  if(!sil)g+=`<path d="M-66 ${hy+70} Q-78 ${hy-40} -40 ${hy-82} Q0 ${hy-104} 40 ${hy-82} Q78 ${hy-40} 70 ${hy+80}" stroke="${c.border}" stroke-width="12" fill="none"/>`;
+  if(!sil)g+=`<path d="M-44 ${hy-50} Q0 ${hy-70} 44 ${hy-50} Q30 ${hy-36} 0 ${hy-38} Q-30 ${hy-36} -44 ${hy-50}Z" fill="${hair}"/>`;
+ }
+ return `<g transform="translate(${x} ${y}) scale(${s})" opacity="${op}">${g}</g>`;
+}
+
+/* ---------- narrator seen from behind, at the desk (lamp on the right) ---------- */
+function narratorBack(defs,P,{x,y,s=1,lampSide=1,lampCol,coolCol}){
+ let g='';
+ const skinL=lg(defs,[[0,P.skinSh],[.6,P.skin],[1,'#e3a47a']]);
+ const shirtL=lg(defs,[[0,coolCol||P.shirtSh],[.55,P.shirt],[1,lampCol||'#c9b7a0']]);
+ // shoulders + back
+ g+=`<path d="M-330 420 Q-340 160 -250 110 Q-150 60 -70 52 L70 52 Q170 60 250 104 Q330 150 360 300 L380 420Z" fill="${shirtL}"/>`;
+ g+=`<path d="M-120 140 Q-90 260 -110 420 M60 110 Q110 230 90 420" stroke="#000" stroke-opacity=".18" stroke-width="16" fill="none"/>`;
+ // right arm reaching forward to the desk
+ g+=`<path d="M250 104 Q350 140 380 250 Q392 300 360 330 L300 300 Q300 230 240 170Z" fill="${shirtL}"/>`;
+ // collar
+ g+=`<path d="M-80 60 Q0 96 86 58 L96 20 Q0 46 -92 22Z" fill="${lg(defs,[[0,P.shirtSh],[1,P.shirt]])}"/>`;
+ // neck
+ g+=`<path d="M-62 40 Q-66 -20 -56 -60 L60 -60 Q70 -20 66 40 Q0 62 -62 40Z" fill="${skinL}"/>`;
+ g+=`<path d="M-50 -10 Q0 10 50 -10" stroke="#000" stroke-opacity=".2" stroke-width="6" fill="none"/>`;
+ // ear (lamp side)
+ g+=`<path d="M${lampSide*104} -150 Q${lampSide*130} -170 ${lampSide*132} -120 Q${lampSide*134} -80 ${lampSide*106} -72Z" fill="${skinL}"/>`;
+ g+=`<path d="M${lampSide*112} -138 Q${lampSide*124} -120 ${lampSide*112} -92" stroke="${P.skinSh}" stroke-width="4" fill="none"/>`;
+ // head (back) + hair mass
+ const hairF=lg(defs,[[0,'#050505'],[.6,P.hair],[1,'#3b2a1e']]);
+ g+=`<path d="M-112 -150 Q-120 -300 0 -310 Q120 -306 112 -150 Q110 -70 70 -40 Q0 -20 -70 -40 Q-110 -70 -112 -150Z" fill="${hairF}"/>`;
+ // hair strands with lamp highlight
+ g+=`<g fill="none" stroke-linecap="round">${[...Array(14)].map((_,i)=>{const a=-100+i*15;return `<path d="M${a} -290 Q${a*1.15} -180 ${a*.8} -48" stroke="${i>9?(lampCol||'#a8774f'):'#2a211b'}" stroke-opacity="${i>9?.55:.6}" stroke-width="3"/>`}).join('')}</g>`;
+ g+=`<path d="M60 -296 Q118 -260 112 -150" stroke="${lampCol||'#a8774f'}" stroke-width="6" fill="none" opacity=".7"/>`;
+ return `<g transform="translate(${x} ${y}) scale(${s})">${g}</g>`;
+}
+function handPen(defs,P,{x,y,s=1,ink='#1d1d22'}){
+ const skinL=lg(defs,[[0,P.skinSh],[.6,P.skin],[1,'#e8ad84']]);
+ return `<g transform="translate(${x} ${y}) scale(${s})">
+ <path d="M-120 -20 Q-60 -60 10 -40 Q60 -30 70 0 Q60 40 0 44 Q-70 50 -130 30Z" fill="${skinL}"/>
+ <path d="M10 -40 Q50 -60 70 -40" stroke="${P.skinSh}" stroke-width="5" fill="none" opacity=".6"/>
+ <path d="M-20 44 Q20 48 50 30" stroke="${P.skinSh}" stroke-width="4" fill="none" opacity=".5"/>
+ <rect x="20" y="-90" width="12" height="150" rx="5" transform="rotate(32 26 -15)" fill="${ink}"/>
+ <path d="M60 22 L70 40 L56 36Z" fill="#c9a24a"/>
+ </g>`;
+}
+
+
+const B_=CH.bust, BH=CH.backHead, WH=CH.writingHand;
+/* ancestors cast: [args] */
+const CAST=[
+ {sex:'m',age:'old',head:'tupi',beard:true,cloth:'#e3dccd',clothSh:'#5a554c',skin:'#a8714d',skinSh:'#4e2a1a',turn:-.2},
+ {sex:'f',age:'young',head:'ghomta',cloth:'#8e2f3a',clothSh:'#2e0e13',border:'#d9a441',nakful:true,skin:'#b98058',turn:.15},
+ {sex:'m',age:'young',head:'none',gamcha:'#9b3b2f',cloth:'#cfc3ad',clothSh:'#433b30',skin:'#9e6440',skinSh:'#45251a',turn:.1},
+ {sex:'f',age:'old',head:'ghomta',cloth:'#e9e3d6',clothSh:'#6d675d',border:'#6f8a74',skin:'#a46c48',eyes:'down',turn:-.1},
+ {sex:'m',age:'old',head:'none',beard:true,cloth:'#9aa3a6',clothSh:'#2c3133',skin:'#b07650',turn:.2},
+ {sex:'f',age:'young',head:'ghomta',cloth:'#2f5d50',clothSh:'#0f2119',border:'#d9a441',skin:'#a86f4a',turn:-.15},
+ {sex:'m',age:'young',head:'tupi',cloth:'#ddd3c1',clothSh:'#4a4740',skin:'#9a5f3e',turn:-.05},
+ {sex:'f',age:'old',head:'ghomta',cloth:'#6d6a5f',clothSh:'#22211d',border:'#a8854a',skin:'#b27a55',eyes:'down',turn:.1},
+];
+
+/* =============== STYLE A: lamp-light cinematic =============== */
+function A1(){const P=PAL.A,d=[];let g='';
+ g+=`<rect width="${W}" height="${H}" fill="${lg(d,[[0,P.bg1],[1,P.bg0]],0,0,0,1)}"/>`;
+ g+=`<rect x="60" y="360" width="330" height="440" rx="6" fill="${lg(d,[[0,'#1d2c3c'],[1,'#0d141c']],0,0,0,1)}"/><path d="M225 360 V800 M60 580 H390" stroke="#0a0d11" stroke-width="12"/>`;
+ g+=`<circle cx="310" cy="440" r="26" fill="#cfd9e4" opacity=".5"/><circle cx="310" cy="440" r="70" fill="${rg(d,[[0,'#cfd9e4',.22],[1,'#cfd9e4',0]])}"/>`;
+ g+=`<circle cx="860" cy="640" r="640" fill="${rg(d,[[0,P.lamp,.55],[.35,P.lampSoft,.16],[1,P.lamp,0]])}"/>`;
+ g+=`<path d="M0 930 L1080 890 L1080 1350 L0 1350Z" fill="${lg(d,[[0,'#3a2417'],[1,'#120b07']],0,0,0,1)}"/><path d="M0 930 L1080 890" stroke="${P.lamp}" stroke-opacity=".35" stroke-width="3"/>`;
+ g+=`<path d="M820 890 L900 890 L880 870 L840 870Z" fill="#20160f"/><path d="M856 872 L870 680 L880 680 L866 872Z" fill="#2b1d13"/><path d="M780 680 Q875 560 970 680Z" fill="#2e2219"/><path d="M790 680 Q875 640 960 680" stroke="${P.lamp}" stroke-width="6"/>`;
+ g+=`<path d="M790 680 L600 930 L1080 930 L960 680Z" fill="${P.lamp}" opacity=".08"/>`;
+ g+=`<g transform="translate(600 1010) skewX(-18) rotate(-5)"><rect x="-220" y="-74" width="440" height="260" rx="6" fill="#efe2c6"/><rect x="-6" y="-74" width="12" height="260" fill="#cbb991"/><g stroke="#b9a98a" stroke-width="2">${[0,42,84,126,168].map(v=>`<line x1="-200" y1="${-30+v}" x2="-20" y2="${-30+v}"/><line x1="20" y1="${-30+v}" x2="200" y2="${-30+v}"/>`).join('')}</g>
+ ${txt(-112,-4,'বাবা → দাদা','Q',32,'#2a2320')}${txt(-104,44,'→ দাদার বাবা','Q',32,'#2a2320')}${txt(96,36,'= ?','Q',66,P.accent)}</g>`;
+ g+=`<g transform="translate(960 1040)"><path d="M-46 -40 L46 -40 L38 30 Q0 44 -38 30Z" fill="#e8dcc6"/><path d="M46 -24 Q74 -20 66 6 Q58 20 40 14" stroke="#e8dcc6" stroke-width="10" fill="none"/><ellipse cx="0" cy="-40" rx="46" ry="10" fill="#6b3a1e"/></g><path d="M950 970 Q930 920 960 880 Q990 840 962 800" stroke="#fff" stroke-opacity=".16" stroke-width="10" fill="none" stroke-linecap="round"/>`;
+ g+=`<path d="M560 1350 Q560 1220 600 1150 Q640 1080 560 1060 L520 1100 Q470 1200 450 1350Z" fill="${lg(d,[[0,'#141c24'],[1,'#4f6476']])}"/>`;g+=WH(d,{x:760,y:1080,s:.85,rot:4,skin:'#b47a54',skinSh:'#5e3524',skinHi:'#f0b384',sleeve:'#4f6476'});
+ g+=BH(d,{x:300,y:1160,s:1.25,lamp:P.lamp,shirt:'#4f6476',shirtSh:'#141c24',shirtHi:'#c7a67f'});
+ g+=txt(540,150,'আমার বাবার দাদার নাম','H',84,P.ink);
+ g+=txt(540,262,'কী ছিল?','H',122,P.lamp);
+ g+=`<rect width="${W}" height="${H}" fill="${rg(d,[[.55,'#000',0],[1,'#000',.6]],.5,.45,.75)}"/>`+grain(d,.12);
+ return [d,g];}
+
+function A2(){const P=PAL.A,d=[];let g='';
+ g+=`<rect width="${W}" height="${H}" fill="${lg(d,[[0,'#121821'],[1,'#07090c']],0,0,0,1)}"/>`;
+ g+=`<path d="M300 0 L780 0 L1080 1350 L0 1350Z" fill="${lg(d,[[0,P.lamp,.16],[1,P.lamp,0]],0,0,0,1)}"/>`;
+ // back row: darker, more blur
+ [4,5,6,7].forEach((ci,i)=>{g+=B_(d,{...CAST[ci],x:165+i*250,y:640,s:.62,blur:6,op:.55,light:i<2?1:-1});});
+ // front row: lit from above, softly out of focus
+ [0,1,2,3].forEach((ci,i)=>{g+=B_(d,{...CAST[ci],x:150+i*260,y:1010,s:.85,blur:2.4,light:i<2?1:-1});});
+ g+=`<rect y="1150" width="${W}" height="200" fill="${lg(d,[[0,'#07090c',0],[1,'#07090c',1]],0,0,0,1)}"/>`;
+ g+=txt(540,160,'আটজন মানুষ।','H',100,P.ink);
+ g+=txt(540,250,'একটা নামও জানি না।','B',58,P.lamp);
+ g+=`<rect width="${W}" height="${H}" fill="${rg(d,[[.5,'#000',0],[1,'#000',.65]],.5,.5,.75)}"/>`+grain(d,.12,7);
+ return [d,g];}
+
+/* =============== STYLE B: family album =============== */
+function paperBg(d,P){
+ let g=`<rect width="${W}" height="${H}" fill="${lg(d,[[0,P.bg0],[1,P.bg1]],0,0,0,1)}"/>`;
+ const i=id('p');d.push(`<filter id="${i}"><feTurbulence type="fractalNoise" baseFrequency=".012" numOctaves="3" seed="11"/><feColorMatrix values="0 0 0 0 .45 0 0 0 0 .32 0 0 0 0 .16 0 0 0 .35 0"/></filter>`);
+ return g+`<rect width="${W}" height="${H}" filter="url(#${i})"/>`;}
+function photo(d,{x,y,w,h,rot=0,content,caption,sepia=true,wear=true,tape=false,corners=false}){
+ const cid=id('c');d.push(`<clipPath id="${cid}"><rect x="${-w/2+14}" y="${-h/2+14}" width="${w-28}" height="${h-64}"/></clipPath>`);
+ const sep=id('s');d.push(`<filter id="${sep}" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".39 .77 .19 0 .02  .35 .69 .17 0 0  .27 .53 .13 0 -.02  0 0 0 1 0"/></filter>`);
+ const wr=id('w');d.push(`<filter id="${wr}"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="4" seed="${uid}"/><feColorMatrix values="0 0 0 0 .95 0 0 0 0 .9 0 0 0 0 .8 0 0 0 -3.4 1.22"/></filter>`);
+ let g=`<g transform="translate(${x} ${y}) rotate(${rot})"><rect x="${-w/2+6}" y="${-h/2+10}" width="${w}" height="${h}" fill="#000" opacity=".22"/><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" fill="#f6efdf"/>
+ <g clip-path="url(#${cid})"><g ${sepia?`filter="url(#${sep})"`:''}>${content}</g>${wear?`<rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h*.62}" filter="url(#${wr})"/>`:''}</g>
+ ${caption?txt(0,h/2-18,caption,'Q',Math.round(Math.min(44,w*.12)),'#5a4630'):''}
+ ${tape?`<rect x="${-w*.18}" y="${-h/2-14}" width="${w*.36}" height="30" fill="#e7d9a8" opacity=".75" transform="rotate(-4)"/>`:''}
+ ${corners?`<path d="M${-w/2-4} ${-h/2+30} L${-w/2-4} ${-h/2-4} L${-w/2+30} ${-h/2-4}Z M${w/2+4} ${-h/2+30} L${w/2+4} ${-h/2-4} L${w/2-30} ${-h/2-4}Z M${-w/2-4} ${h/2-30} L${-w/2-4} ${h/2+4} L${-w/2+30} ${h/2+4}Z M${w/2+4} ${h/2-30} L${w/2+4} ${h/2+4} L${w/2-30} ${h/2+4}Z" fill="#2e2117"/>`:''}</g>`;
+ return g;}
+function studioBg(d,w,h){return `<rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" fill="${rg(d,[[0,'#c9b89a'],[1,'#5e4c38']],.5,.35,.7)}"/>`;}
+function B1(){const P=PAL.B,d=[];let g=paperBg(d,P);
+ g+=photo(d,{x:320,y:790,w:480,h:620,rot:-5,caption:'?',tape:true,content:studioBg(d,480,620)+B_(d,{...CAST[0],x:0,y:-60,s:1.05,turn:-.1})});
+ let inner=`<rect x="-210" y="-230" width="420" height="420" fill="${lg(d,[[0,'#2a2130'],[1,'#120d14']],0,0,0,1)}"/><circle cx="170" cy="-200" r="320" fill="${rg(d,[[0,'#ffb24a',.6],[1,'#ffb24a',0]])}"/>`;
+ inner+=`<g transform="translate(-20 70) skewX(-14)"><rect x="-170" y="-70" width="340" height="190" fill="#efe2c6"/>${txt(-30,-6,'দাদার বাবা = ?','Q',36,'#2a2320')}</g>`;
+ inner+=WH(d,{x:90,y:110,s:.8,skin:'#b47a54',skinSh:'#5e3524',skinHi:'#f0b384',sleeve:'#4f6476'});
+ g+=photo(d,{x:790,y:560,w:430,h:480,rot:6,sepia:false,wear:false,caption:'আজ রাতে',content:inner});
+ g+=txt(540,170,'আমার বাবার দাদার নাম','H',80,P.ink);
+ g+=txt(540,282,'কী ছিল?','H',118,P.accent);
+ g+=`<path d="M560 1180 Q700 1130 830 1190" stroke="${P.accent}" stroke-width="6" fill="none" stroke-linecap="round"/>`+txt(710,1262,'মাথায় আসল না।','Q',58,P.ink);
+ return [d,g+grain(d,.1,5)];}
+function B2(){const P=PAL.B,d=[];let g=paperBg(d,P);
+ for(let r=0;r<2;r++)for(let k=0;k<4;k++){const i=r*4+k;
+  g+=photo(d,{x:150+k*260,y:560+r*390,w:226,h:320,rot:((k*7+r*3)%5)-2,corners:true,caption:'?',content:studioBg(d,226,320)+B_(d,{...CAST[i],x:0,y:-40,s:.5,blur:1.2})});}
+ g+=txt(540,170,'আটজন মানুষ।','H',96,P.ink);
+ g+=txt(540,262,'একটা নামও জানি না।','B',58,P.accent);
+ g+=txt(540,1300,'রক্ত · নাকের গড়ন · কপাল কুঁচকানোর ধরন','B',42,'#5a4630');
+ return [d,g+grain(d,.1,9)];}
+
+/* =============== STYLE C: Bengal dusk =============== */
+function sky(d,P){return `<rect width="${W}" height="${H}" fill="${lg(d,[[0,P.sky3],[.38,P.sky2],[.62,P.sky1],[.78,P.sky0],[1,P.sky0]],0,0,0,1)}"/><circle cx="560" cy="1000" r="110" fill="#fff2c8"/><circle cx="560" cy="1000" r="420" fill="${rg(d,[[0,'#fff2c8',.55],[1,'#fff2c8',0]])}"/>`;}
+function C1(){const P=PAL.C,d=[];let g=sky(d,P);
+ g+=`<path d="M0 1010 Q120 990 200 1004 Q260 960 300 1000 Q420 985 520 1005 Q640 990 760 1004 Q840 970 900 1002 Q1000 990 1080 1008 L1080 1350 L0 1350Z" fill="#3b2440"/>`;
+ g+=[[150,930],[860,910],[960,940]].map(([x,y])=>`<path d="M${x} 1006 Q${x+4} ${y+40} ${x+2} ${y}" stroke="#3b2440" stroke-width="8" fill="none"/><g fill="#3b2440">${[0,60,120,180,240,300].map(a=>`<path d="M${x+2} ${y} q${Math.cos(a*Math.PI/180)*40} ${Math.sin(a*Math.PI/180)*20-10} ${Math.cos(a*Math.PI/180)*70} ${Math.sin(a*Math.PI/180)*34+10} q${-Math.cos(a*Math.PI/180)*30} -6 ${-Math.cos(a*Math.PI/180)*70} ${-Math.sin(a*Math.PI/180)*34-10}Z"/>`).join('')}</g>`).join('');
+ g+=`<path d="M0 1040 L1080 1030 L1080 1350 L0 1350Z" fill="${lg(d,[[0,'#5a3a4a'],[1,P.field]],0,0,0,1)}"/><ellipse cx="560" cy="1090" rx="300" ry="18" fill="#ffe7b0" opacity=".45"/>`;
+ g+=`<path d="M380 1350 Q520 1150 560 1036 L590 1036 Q600 1150 760 1350Z" fill="${lg(d,[[0,'#2a1b14'],[1,'#5a3a22']],0,0,0,1)}"/>`;
+ const ks=['elder','woman','man','elderw','man','woman','elder','elderw'];
+ ks.forEach((k,i)=>{const x=180+i*103;g+=person(d,{x,y:1040,h:230+((i*37)%30),kind:k,c:{},face:'sil',sil:P.sil,light:x<560?-1:1});});
+ g+=BH(d,{x:560,y:1440,s:1.05,lamp:P.rim,shirt:'#3b4a6b',shirtSh:'#151827',shirtHi:'#e3a66a',skin:'#9a5f40',skinSh:'#3a2016'});
+ g+=txt(540,180,'এই আটজন না থাকলে','H',84,P.ink);
+ g+=txt(540,292,'আমি থাকতাম না।','H',112,P.legacy);
+ g+=`<rect width="${W}" height="${H}" fill="${rg(d,[[.6,'#000',0],[1,'#000',.45]],.5,.5,.8)}"/>`;
+ return [d,g+grain(d,.1,13)];}
+function C2(){const P=PAL.C,d=[];let g='';
+ g+=`<rect width="${W}" height="${H}" fill="${lg(d,[[0,'#2c2f5c'],[.55,'#a8466a'],[1,'#f2894a']],0,0,0,1)}"/>`;
+ // tea stall behind, soft
+ g+=`<g opacity=".8"><path d="M-20 300 L1100 250 L1100 300 L-20 350Z" fill="#4d4a58"/><g stroke="#383644" stroke-width="5">${[...Array(24)].map((_,i)=>`<line x1="${i*48}" y1="${348-i*2}" x2="${i*48-4}" y2="${302-i*2}"/>`).join('')}</g></g>`;
+ g+=`<circle cx="820" cy="420" r="18" fill="#fff2c8"/><circle cx="820" cy="420" r="380" fill="${rg(d,[[0,'#ffd08a',.6],[1,'#ffd08a',0]])}"/><line x1="820" y1="350" x2="820" y2="402" stroke="#222" stroke-width="3"/>`;
+ g+=`<g transform="translate(930 800)" opacity=".85"><path d="M-46 50 L46 50 L34 -24 L-34 -24Z" fill="#b9b2a5"/><path d="M34 0 Q80 -12 92 -46" stroke="#b9b2a5" stroke-width="10" fill="none"/><ellipse cx="0" cy="-26" rx="34" ry="9" fill="#8e877b"/></g>`;
+ // old man, close, lit by the bulb from the right, looking down at his tea
+ g+=B_(d,{...CAST[0],x:430,y:640,s:1.6,turn:.3,light:1,eyes:'down',skinHi:'#f2b07a'});
+ g+=`<rect x="0" y="0" width="${W}" height="${H}" fill="${lg(d,[[0,'#2c2f5c',.35],[.5,'#2c2f5c',0]],0,0,1,0)}"/>`;
+ // the name leaves as a thread of light, breaking into dust
+ g+=`<path d="M560 800 Q660 700 720 600 Q800 470 1000 420" stroke="${P.legacy}" stroke-width="3" fill="none" stroke-dasharray="14 10" opacity=".85"/>`;
+ g+=txt(820,500,'করিম উদ্দিন','Q',74,'#fff3df','middle','opacity=".95"');
+ g+=`<g fill="#fff3df">${[...Array(30)].map((_,i)=>`<circle cx="${955+i*7+((i*37)%20)}" cy="${452-i*3+((i*53)%26)}" r="${4-i*.11}" opacity="${.9-i*.028}"/>`).join('')}</g>`;
+ g+=`<rect y="1050" width="${W}" height="300" fill="${lg(d,[[0,'#120d18',0],[.4,'#120d18',.85],[1,'#120d18',1]],0,0,0,1)}"/>`;
+ g+=txt(540,1170,'শেষবারের মতো','H',92,P.ink);
+ g+=txt(540,1270,'আপনার নামটা উচ্চারণ করে।','B',56,P.legacy);
+ return [d,g+grain(d,.11,17)];}
+const F={A1,A2,B1,B2,C1,C2};
+const k=(location.hash||'#A1').slice(1);
+const [defs,body]=F[k]();
+document.getElementById('s').innerHTML=`<defs>${defs.join('')}</defs>`+body;
+}
+</script>
+</body></html>
