@@ -1,0 +1,544 @@
+{
+ "card": [
+  {
+   "file": "/tmp/claude-0/s/410019013797/scratchpad/muse/sfx/card_0.mp3",
+   "id": "535956",
+   "author": "Tairblenn",
+   "url": "https://freesound.org/people/Tairblenn/sounds/535956/"
+  },
+  {
+   "file": "/tmp/claude-0/s/410019013797/scratchpad/muse/sfx/card_1.mp3",
+   "id": "364932",
+   "author": "newagesoup",
+   "url": "https://freesound.org/people/newagesoup/sounds/364932/"
+  },
+  {
+   "file": "/tmp/claude-0/s/410019013797/scratchpad/muse/sfx/card_2.mp3",
+   "id": "767310",
+   "author": "Hano_van_Dalen",
+   "url": "https://freesound.org/people/Hano_van_Dalen/sounds/767310/"
+  }
+ ],
+ "coin": [
+  {
+   "file": "/tmp/claude-0/s/410019013797/scratchpad/muse/sfx/coin_0.mp3",
+   "id": "346168",
+   "author": "VSokorelos",
+   "url": "https://freesound.org/people/VSokorelos/sounds/346168/"
+  },
+  {
+   "file": "/tmp/claude-0/s/410019013797/scratchpad/muse/sfx/coin_1.mp3",
+   "id": "265011",
+   "author": "sethlind",
+   "url": "https://freesound.org/people/sethlind/sounds/265011/"
+  },
+  {
+   "file": "/tmp/claude-0/s/410019013797/scratchpad/muse/sfx/coin_2.mp3",
+   "id": "235483",
+   "author": "ekfink",
+   "url": "https://freesound.org/people/ekfink/sounds/235483/"
+  }
+ ],
+ "ding": [
+  {
+   "file": "/tmp/claude-0/s/410019013797/scratchpad/muse/sfx/ding_0.mp3",
+   "id": "173932",
+   "author": "JohnsonBrandEditing",
+   "url": "https://freesound.org/people/JohnsonBrandEditing/sounds/173932/"
+  },
+  {
+   "file": "/tmp/claude-0/s/410019013797/scratchpad/muse/sfx/ding_1.mp3",
+   "id": "452379",
+   "author": "steffcaffrey",
+   "url": "https://freesound.org/people/steffcaffrey/sounds/452379/"
+  },
+  {
+   "file": "/tmp/claude-0/s/410019013797/scratchpad/muse/sfx/ding_2.mp3",
+   "id": "467297",
+   "author": "XfiXy8",
+   "url": "https://freesound.org/people/XfiXy8/sounds/467297/"
+  }
+ ],
+ "bills": [
+  {
+   "file": "/tmp/claude-0/s/410019013797/scratchpad/muse/sfx/bills_0.mp3",
+   "id": "609250",
+   "author": "Aemyn",
+   "url": "https://freesound.org/people/Aemyn/sounds/609250/"
+  }
+ ],
+ "stamp": [
+  {
+   "file": "/tmp/claude-0/s/410019013797/scratchpad/muse/sfx/stamp_0.mp3",
+   "id": "448474",
+   "author": "eddies2000",
+   "url": "https://freesound.org/people/eddies2000/sounds/448474/"
+  },
+  {
+   "file": "/tmp/claude-0/s/410019013797/scratchpad/muse/sfx/stamp_1.mp3",
+   "id": "470710",
+   "author": "I.fekry",
+   "url": "https://freesound.org/people/I.fekry/sounds/470710/"
+  },
+  {
+   "file": "/tmp/claude-0/s/410019013797/scratchpad/muse/sfx/stamp_2.mp3",
+   "id": "461888",
+   "author": "15FPanska_KristynaHaupt",
+   "url": "https://freesound.org/people/15FPanska_KristynaHaupt/sounds/461888/"
+  }
+ ],
+ "pop": [
+  {
+   "file": "/tmp/claude-0/s/410019013797/scratchpad/muse/sfx/pop_0.mp3",
+   "id": "669921",
+   "author": "el_boss",
+   "url": "https://freesound.org/people/el_boss/sounds/669921/"
+  },
+  {
+   "file": "/tmp/claude-0/s/410019013797/scratchpad/muse/sfx/pop_1.mp3",
+   "id": "541993",
+   "author": "Rob_Marion",
+   "url": "https://freesound.org/people/Rob_Marion/sounds/541993/"
+  },
+  {
+   "file": "/tmp/claude-0/s/410019013797/scratchpad/muse/sfx/pop_2.mp3",
+   "id": "855481",
+   "author": "bassimat",
+   "url": "https://freesound.org/people/bassimat/sounds/855481/"
+  }
+ ],
+ "mouse": [
+  {
+   "file": "/tmp/claude-0/s/410019013797/scratchpad/muse/sfx/mouse_0.mp3",
+   "id": "678248",
+   "author": "Pixeliota",
+   "url": "https://freesound.org/people/Pixeliota/sounds/678248/"
+  },
+  {
+   "file": "/tmp/claude-0/s/410019013797/scratchpad/muse/sfx/mouse_1.mp3",
+   "id": "425773",
+   "author": "thatkellytrna",
+   "url": "https://freesound.org/people/thatkellytrna/sounds/425773/"
+  },
+  {
+   "file": "/tmp/claude-0/s/410019013797/scratchpad/muse/sfx/mouse_2.mp3",
+   "id": "530191",
+   "author": "khenshom",
+   "url": "https://freesound.org/people/khenshom/sounds/530191/"
+  }
+ ],
+ "button": [
+  {
+   "file": "/tmp/claude-0/s/410019013797/scratchpad/muse/sfx/button_0.mp3",
+   "id": "687108",
+   "author": "aphom000",
+   "url": "https://freesound.org/people/aphom000/sounds/687108/"
+  },
+  {
+   "file": "/tmp/claude-0/s/410019013797/scratchpad/muse/sfx/button_1.mp3",
+   "id": "629020",
+   "author": "Kolombooo",
+   "url": "https://freesound.org/people/Kolombooo/sounds/629020/"
+  },
+  {
+   "file": "/tmp/claude-0/s/410019013797/scratchpad/muse/sfx/button_2.mp3",
+   "id": "342200",
+   "author": "Christopherderp",
+   "url": "https://freesound.org/people/Christopherderp/sounds/342200/"
+  }
+ ],
+ "typing": [
+  {
+   "file": "/tmp/claude-0/s/410019013797/scratchpad/muse/sfx/typing_0.mp3",
+   "id": "450282",
+   "author": "stu556",
+   "url": "https://freesound.org/people/stu556/sounds/450282/"
+  },
+  {
+   "file": "/tmp/claude-0/s/410019013797/scratchpad/muse/sfx/typing_1.mp3",
+   "id": "546167",
+   "author": "grcekh",
+   "url": "https://freesound.org/people/grcekh/sounds/546167/"
+  },
+  {
+   "file": "/tmp/claude-0/s/410019013797/scratchpad/muse/sfx/typing_2.mp3",
+   "id": "685984",
+   "author": "zrrion",
+   "url": "https://freesound.org/people/zrrion/sounds/685984/"
+  }
+ ],
+ "shutter": [
+  {
+   "file": "/tmp/claude-0/s/410019013797/scratchpad/muse/sfx/shutter_0.mp3",
+   "id": "350641",
+   "author": "darranambler",
+   "url": "https://freesound.org/people/darranambler/sounds/350641/"
+  },
+  {
+   "file": "/tmp/claude-0/s/410019013797/scratchpad/muse/sfx/shutter_1.mp3",
+   "id": "557377",
+   "author": "khenshom",
+   "url": "https://freesound.org/people/khenshom/sounds/557377/"
+  },
+  {
+   "file": "/tmp/claude-0/s/410019013797/scratchpad/muse/sfx/shutter_2.mp3",
+   "id": "585204",
+   "author": "nome_diva",
+   "url": "https://freesound.org/people/nome_diva/sounds/585204/"
+  }
+ ],
+ "lock": [
+  {
+   "file": "/tmp/claude-0/s/410019013797/scratchpad/muse/sfx/lock_0.mp3",
+   "id": "874473",
+   "author": "loganzsound",
+   "url": "https://freesound.org/people/loganzsound/sounds/874473/"
+  },
+  {
+   "file": "/tmp/claude-0/s/410019013797/scratchpad/muse/sfx/lock_1.mp3",
+   "id": "609163",
+   "author": "nomadas",
+   "url": "https://freesound.org/people/nomadas/sounds/609163/"
+  },
+  {
+   "file": "/tmp/claude-0/s/410019013797/scratchpad/muse/sfx/lock_2.mp3",
+   "id": "391704",
+   "author": "JPolito",
+   "url": "https://freesound.org/people/JPolito/sounds/391704/"
+  }
+ ],
+ "slide": [
+  {
+   "file": "/tmp/claude-0/s/410019013797/scratchpad/muse/sfx/slide_0.mp3",
+   "id": "468035",
+   "author": "buzzatsea",
+   "url": "https://freesound.org/people/buzzatsea/sounds/468035/"
+  },
+  {
+   "file": "/tmp/claude-0/s/410019013797/scratchpad/muse/sfx/slide_1.mp3",
+   "id": "451411",
+   "author": "kyles",
+   "url": "https://freesound.org/people/kyles/sounds/451411/"
+  },
+  {
+   "file": "/tmp/claude-0/s/410019013797/scratchpad/muse/sfx/slide_2.mp3",
+   "id": "842492",
+   "author": "khenshom",
+   "url": "https://freesound.org/people/khenshom/sounds/842492/"
+  }
+ ],
+ "vibrate": [
+  {
+   "file": "/tmp/claude-0/s/410019013797/scratchpad/muse/sfx/vibrate_0.mp3",
+   "id": "369841",
+   "author": "SpliceSound",
+   "url": "https://freesound.org/people/SpliceSound/sounds/369841/"
+  },
+  {
+   "file": "/tmp/claude-0/s/410019013797/scratchpad/muse/sfx/vibrate_1.mp3",
+   "id": "384487",
+   "author": "mobaudio",
+   "url": "https://freesound.org/people/mobaudio/sounds/384487/"
+  },
+  {
+   "file": "/tmp/claude-0/s/410019013797/scratchpad/muse/sfx/vibrate_2.mp3",
+   "id": "464877",
+   "author": "Garuda1982",
+   "url": "https://freesound.org/people/Garuda1982/sounds/464877/"
+  }
+ ],
+ "popper": [
+  {
+   "file": "/tmp/claude-0/s/410019013797/scratchpad/muse/sfx/popper_0.mp3",
+   "id": "26349",
+   "author": "Streety",
+   "url": "https://freesound.org/people/Streety/sounds/26349/"
+  },
+  {
+   "file": "/tmp/claude-0/s/410019013797/scratchpad/muse/sfx/popper_1.mp3",
+   "id": "118225",
+   "author": "Joshun",
+   "url": "https://freesound.org/people/Joshun/sounds/118225/"
+  },
+  {
+   "file": "/tmp/claude-0/s/410019013797/scratchpad/muse/sfx/popper_2.mp3",
+   "id": "418435",
+   "author": "CraftyIndividual",
+   "url": "https://freesound.org/people/CraftyIndividual/sounds/418435/"
+  }
+ ],
+ "counter": [
+  {
+   "file": "/tmp/claude-0/s/410019013797/scratchpad/muse/sfx/counter_0.mp3",
+   "id": "724066",
+   "author": "Sadiquecat",
+   "url": "https://freesound.org/people/Sadiquecat/sounds/724066/"
+  },
+  {
+   "file": "/tmp/claude-0/s/410019013797/scratchpad/muse/sfx/counter_1.mp3",
+   "id": "473716",
+   "author": "Joao_Janz",
+   "url": "https://freesound.org/people/Joao_Janz/sounds/473716/"
+  },
+  {
+   "file": "/tmp/claude-0/s/410019013797/scratchpad/muse/sfx/counter_2.mp3",
+   "id": "345057",
+   "author": "azumarill",
+   "url": "https://freesound.org/people/azumarill/sounds/345057/"
+  }
+ ],
+ "pin": [
+  {
+   "file": "/tmp/claude-0/s/410019013797/scratchpad/muse/sfx/pin_0.mp3",
+   "id": "387005",
+   "author": "lollosound",
+   "url": "https://freesound.org/people/lollosound/sounds/387005/"
+  },
+  {
+   "file": "/tmp/claude-0/s/410019013797/scratchpad/muse/sfx/pin_1.mp3",
+   "id": "446634",
+   "author": "Nicolas4677",
+   "url": "https://freesound.org/people/Nicolas4677/sounds/446634/"
+  },
+  {
+   "file": "/tmp/claude-0/s/410019013797/scratchpad/muse/sfx/pin_2.mp3",
+   "id": "634336",
+   "author": "loottool",
+   "url": "https://freesound.org/people/loottool/sounds/634336/"
+  }
+ ],
+ "tear": [
+  {
+   "file": "/tmp/claude-0/s/410019013797/scratchpad/muse/sfx/tear_0.mp3",
+   "id": "759323",
+   "author": "Valerie-Vivegnis",
+   "url": "https://freesound.org/people/Valerie-Vivegnis/sounds/759323/"
+  },
+  {
+   "file": "/tmp/claude-0/s/410019013797/scratchpad/muse/sfx/tear_1.mp3",
+   "id": "489968",
+   "author": "falcospizaetus",
+   "url": "https://freesound.org/people/falcospizaetus/sounds/489968/"
+  },
+  {
+   "file": "/tmp/claude-0/s/410019013797/scratchpad/muse/sfx/tear_2.mp3",
+   "id": "367684",
+   "author": "FunWithSound",
+   "url": "https://freesound.org/people/FunWithSound/sounds/367684/"
+  }
+ ],
+ "flutter": [
+  {
+   "file": "/tmp/claude-0/s/410019013797/scratchpad/muse/sfx/flutter_0.mp3",
+   "id": "693457",
+   "author": "HYPERBLOODHELL",
+   "url": "https://freesound.org/people/HYPERBLOODHELL/sounds/693457/"
+  },
+  {
+   "file": "/tmp/claude-0/s/410019013797/scratchpad/muse/sfx/flutter_1.mp3",
+   "id": "498180",
+   "author": "clgood",
+   "url": "https://freesound.org/people/clgood/sounds/498180/"
+  }
+ ],
+ "wallet": [
+  {
+   "file": "/tmp/claude-0/s/410019013797/scratchpad/muse/sfx/wallet_0.mp3",
+   "id": "500030",
+   "author": "danlucaz",
+   "url": "https://freesound.org/people/danlucaz/sounds/500030/"
+  },
+  {
+   "file": "/tmp/claude-0/s/410019013797/scratchpad/muse/sfx/wallet_1.mp3",
+   "id": "683688",
+   "author": "sydneyfrencho",
+   "url": "https://freesound.org/people/sydneyfrencho/sounds/683688/"
+  },
+  {
+   "file": "/tmp/claude-0/s/410019013797/scratchpad/muse/sfx/wallet_2.mp3",
+   "id": "487210",
+   "author": "freemaster2",
+   "url": "https://freesound.org/people/freemaster2/sounds/487210/"
+  }
+ ],
+ "chime": [
+  {
+   "file": "/tmp/claude-0/s/410019013797/scratchpad/muse/sfx/chime_0.mp3",
+   "id": "842513",
+   "author": "PiesHelpfulOven",
+   "url": "https://freesound.org/people/PiesHelpfulOven/sounds/842513/"
+  },
+  {
+   "file": "/tmp/claude-0/s/410019013797/scratchpad/muse/sfx/chime_1.mp3",
+   "id": "878254",
+   "author": "Qvantor",
+   "url": "https://freesound.org/people/Qvantor/sounds/878254/"
+  },
+  {
+   "file": "/tmp/claude-0/s/410019013797/scratchpad/muse/sfx/chime_2.mp3",
+   "id": "858479",
+   "author": "TommasoMotteran",
+   "url": "https://freesound.org/people/TommasoMotteran/sounds/858479/"
+  }
+ ],
+ "switchoff": [
+  {
+   "file": "/tmp/claude-0/s/410019013797/scratchpad/muse/sfx/switchoff_0.mp3",
+   "id": "752755",
+   "author": "sprinkleCipher",
+   "url": "https://freesound.org/people/sprinkleCipher/sounds/752755/"
+  },
+  {
+   "file": "/tmp/claude-0/s/410019013797/scratchpad/muse/sfx/switchoff_1.mp3",
+   "id": "499771",
+   "author": "handygaber",
+   "url": "https://freesound.org/people/handygaber/sounds/499771/"
+  },
+  {
+   "file": "/tmp/claude-0/s/410019013797/scratchpad/muse/sfx/switchoff_2.mp3",
+   "id": "872647",
+   "author": "SignatureSoundsOrg",
+   "url": "https://freesound.org/people/SignatureSoundsOrg/sounds/872647/"
+  }
+ ],
+ "door": [
+  {
+   "file": "/tmp/claude-0/s/410019013797/scratchpad/muse/sfx/door_0.mp3",
+   "id": "57743",
+   "author": "3bagbrew",
+   "url": "https://freesound.org/people/3bagbrew/sounds/57743/"
+  },
+  {
+   "file": "/tmp/claude-0/s/410019013797/scratchpad/muse/sfx/door_1.mp3",
+   "id": "494565",
+   "author": "775noise",
+   "url": "https://freesound.org/people/775noise/sounds/494565/"
+  },
+  {
+   "file": "/tmp/claude-0/s/410019013797/scratchpad/muse/sfx/door_2.mp3",
+   "id": "556710",
+   "author": "NachtmahrTV",
+   "url": "https://freesound.org/people/NachtmahrTV/sounds/556710/"
+  }
+ ],
+ "gear": [
+  {
+   "file": "/tmp/claude-0/s/410019013797/scratchpad/muse/sfx/gear_0.mp3",
+   "id": "551497",
+   "author": "AlaskaRobotics",
+   "url": "https://freesound.org/people/AlaskaRobotics/sounds/551497/"
+  },
+  {
+   "file": "/tmp/claude-0/s/410019013797/scratchpad/muse/sfx/gear_1.mp3",
+   "id": "384851",
+   "author": "Snoopy20111",
+   "url": "https://freesound.org/people/Snoopy20111/sounds/384851/"
+  },
+  {
+   "file": "/tmp/claude-0/s/410019013797/scratchpad/muse/sfx/gear_2.mp3",
+   "id": "384850",
+   "author": "Snoopy20111",
+   "url": "https://freesound.org/people/Snoopy20111/sounds/384850/"
+  }
+ ],
+ "pencil": [
+  {
+   "file": "/tmp/claude-0/s/410019013797/scratchpad/muse/sfx/pencil_0.mp3",
+   "id": "761665",
+   "author": "JellyDaisies",
+   "url": "https://freesound.org/people/JellyDaisies/sounds/761665/"
+  },
+  {
+   "file": "/tmp/claude-0/s/410019013797/scratchpad/muse/sfx/pencil_1.mp3",
+   "id": "451646",
+   "author": "toddcircle",
+   "url": "https://freesound.org/people/toddcircle/sounds/451646/"
+  },
+  {
+   "file": "/tmp/claude-0/s/410019013797/scratchpad/muse/sfx/pencil_2.mp3",
+   "id": "561312",
+   "author": "jay_mar",
+   "url": "https://freesound.org/people/jay_mar/sounds/561312/"
+  }
+ ],
+ "notif": [
+  {
+   "file": "/tmp/claude-0/s/410019013797/scratchpad/muse/sfx/notif_0.mp3",
+   "id": "740423",
+   "author": "AnthonyRox",
+   "url": "https://freesound.org/people/AnthonyRox/sounds/740423/"
+  },
+  {
+   "file": "/tmp/claude-0/s/410019013797/scratchpad/muse/sfx/notif_1.mp3",
+   "id": "629490",
+   "author": "peter1955",
+   "url": "https://freesound.org/people/peter1955/sounds/629490/"
+  },
+  {
+   "file": "/tmp/claude-0/s/410019013797/scratchpad/muse/sfx/notif_2.mp3",
+   "id": "616699",
+   "author": "melokacool",
+   "url": "https://freesound.org/people/melokacool/sounds/616699/"
+  }
+ ],
+ "kbd_enter": [
+  {
+   "file": "/tmp/claude-0/s/410019013797/scratchpad/muse/sfx/kbd_enter_0.mp3",
+   "id": "493676",
+   "author": "cabled_mess",
+   "url": "https://freesound.org/people/cabled_mess/sounds/493676/"
+  },
+  {
+   "file": "/tmp/claude-0/s/410019013797/scratchpad/muse/sfx/kbd_enter_1.mp3",
+   "id": "180997",
+   "author": "uEffects",
+   "url": "https://freesound.org/people/uEffects/sounds/180997/"
+  },
+  {
+   "file": "/tmp/claude-0/s/410019013797/scratchpad/muse/sfx/kbd_enter_2.mp3",
+   "id": "442649",
+   "author": "asetkeyzet",
+   "url": "https://freesound.org/people/asetkeyzet/sounds/442649/"
+  }
+ ],
+ "whoosh_card": [
+  {
+   "file": "/tmp/claude-0/s/410019013797/scratchpad/muse/sfx/whoosh_card_0.mp3",
+   "id": "730078",
+   "author": "brokenmachinery",
+   "url": "https://freesound.org/people/brokenmachinery/sounds/730078/"
+  },
+  {
+   "file": "/tmp/claude-0/s/410019013797/scratchpad/muse/sfx/whoosh_card_1.mp3",
+   "id": "789465",
+   "author": "jorgemt",
+   "url": "https://freesound.org/people/jorgemt/sounds/789465/"
+  },
+  {
+   "file": "/tmp/claude-0/s/410019013797/scratchpad/muse/sfx/whoosh_card_2.mp3",
+   "id": "464302",
+   "author": "eyesonlegs",
+   "url": "https://freesound.org/people/eyesonlegs/sounds/464302/"
+  }
+ ],
+ "paper_tap": [
+  {
+   "file": "/tmp/claude-0/s/410019013797/scratchpad/muse/sfx/paper_tap_0.mp3",
+   "id": "834340",
+   "author": "IENBA",
+   "url": "https://freesound.org/people/IENBA/sounds/834340/"
+  },
+  {
+   "file": "/tmp/claude-0/s/410019013797/scratchpad/muse/sfx/paper_tap_1.mp3",
+   "id": "155626",
+   "author": "Captaingerbear",
+   "url": "https://freesound.org/people/Captaingerbear/sounds/155626/"
+  },
+  {
+   "file": "/tmp/claude-0/s/410019013797/scratchpad/muse/sfx/paper_tap_2.mp3",
+   "id": "802604",
+   "author": "JelloApocalypse",
+   "url": "https://freesound.org/people/JelloApocalypse/sounds/802604/"
+  }
+ ]
+}
