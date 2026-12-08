@@ -4,3 +4,4 @@ models/
 out/
 episodes/*/out/
 episodes/*/final/*.mp4
+episodes/*/storyboard/fonts/
