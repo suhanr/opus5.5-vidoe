@@ -123,35 +123,32 @@ function museMark(d,s=1){
 }
 const museWord=(x,y,size=64,col=C.ink)=>txt(x,y,'Muse AI','E',size,col);
 
-const MB="M-118 186 Q-136 120 -142 40 Q-152 -60 -110 -128 Q-66 -190 0 -192 Q66 -190 110 -128 Q152 -60 142 40 Q136 120 118 186 Q0 206 -118 186Z";
-/* ---------- mascot: fluffy hooded guide ---------- */
-/* mood: happy | sad | wow | wink ; arm: 0 rest, 1 one arm up (wave), 2 both up (cheer) */
-function mascot(d,t,{x,y,s=1,mood='happy',arm=0,look=0,blinkSeed=0,squash=0,tilt=0}={}){
- const bl=((t+blinkSeed)%3.1)<.12?.12:1;
- const body=lg(d,[[0,'#fbf6ee'],[.55,'#eee2cf'],[1,'#d6c4a7']],0,0,0,1);
- const sy=1-squash*.12, sx=1+squash*.1;
- const ex=look*8;
- const armL=arm>=2?`<path d="M-118 -10 Q-176 -84 -150 -128" stroke="#e7dbc6" stroke-width="54" stroke-linecap="round" fill="none" filter="url(#fluff)"/>`:`<path d="M-112 20 Q-150 70 -134 120" stroke="#e2d5be" stroke-width="54" stroke-linecap="round" fill="none" filter="url(#fluff)"/>`;
- const wav=Math.sin(t*9)*12;
- const armR=arm>=1?`<path d="M118 -10 Q${176+wav} -84 ${150+wav} -128" stroke="#e7dbc6" stroke-width="54" stroke-linecap="round" fill="none" filter="url(#fluff)"/>`:`<path d="M112 20 Q150 70 134 120" stroke="#e2d5be" stroke-width="54" stroke-linecap="round" fill="none" filter="url(#fluff)"/>`;
- const mouth={happy:'<path d="M-12 30 Q0 42 12 30" stroke="#3a2a20" stroke-width="5" fill="none" stroke-linecap="round"/>',
-  sad:'<path d="M-12 38 Q0 28 12 38" stroke="#3a2a20" stroke-width="5" fill="none" stroke-linecap="round"/>',
-  wow:'<ellipse cx="0" cy="36" rx="9" ry="12" fill="#3a2a20"/>',
-  wink:'<path d="M-14 30 Q0 46 14 30 Z" fill="#3a2a20"/>'}[mood];
- const eye=(cx)=>mood==='wink'&&cx>0?`<path d="M${cx-10} 0 Q${cx} -8 ${cx+10} 0" stroke="#1b1410" stroke-width="5" fill="none" stroke-linecap="round"/>`:
-  `<g transform="translate(${cx+ex} 0) scale(1 ${bl})"><ellipse cx="0" cy="0" rx="9" ry="12" fill="#1b1410"/><circle cx="3" cy="-4" r="3.4" fill="#fff"/></g>`;
- const brow=mood==='sad'?`<path d="M-40 -26 L-18 -20 M40 -26 L18 -20" stroke="#8a7458" stroke-width="5" stroke-linecap="round"/>`:'';
- return `<g transform="translate(${x} ${y}) rotate(${tilt}) scale(${s*sx} ${s*sy})">
- <ellipse cx="0" cy="190" rx="130" ry="22" fill="#1a3fd6" opacity=".16" filter="url(#soft6)"/>
- ${armL}${armR}
- <path d="${MB}" fill="${body}" filter="url(#fluff)"/>
- <path d="${MB}" fill="#fff" filter="url(#fur)" opacity=".7"/>
- <ellipse cx="0" cy="-120" rx="70" ry="30" fill="#fff" opacity=".45" filter="url(#soft6)"/>
- <ellipse cx="0" cy="10" rx="84" ry="76" fill="#b59d7a" opacity=".55" filter="url(#soft6)"/>
- <ellipse cx="0" cy="10" rx="70" ry="62" fill="${rg(d,[[0,'#fffdf9'],[.8,'#f8efe2'],[1,'#ead9c0']])}"/>
- ${brow}${eye(-26)}${eye(26)}
- <ellipse cx="-44" cy="26" rx="13" ry="8" fill="#ffad9e" opacity=".75"/><ellipse cx="44" cy="26" rx="13" ry="8" fill="#ffad9e" opacity=".75"/>
- ${mouth}</g>`;
+/* ---------- mascot: the official Muse character (cut-out photos), animated by transforms ---------- */
+const MUSE={
+ full:{src:'assets/muse_full.png',w:726,h:917,eyes:[[.374,.229,'#e1c1a3'],[.612,.217,'#f6dcbd']],er:.026},
+ bust:{src:'assets/muse_bust.png',w:970,h:870,eyes:[[.384,.303,'#dac4a5'],[.615,.303,'#f3dbb9']],er:.03},
+ stand:{src:'assets/muse_stand.png',w:523,h:616,eyes:[[.481,.212,'#d2ac87'],[.708,.244,'#f0cda3']],er:.026}};
+/* x,y: centre of the old drawn mascot (feet at y+200*s). s=1 -> 400 px tall. */
+function mascot(d,t,{x,y,s=1,pose='full',mood='happy',arm=0,look=0,blinkSeed=0,squash=0,tilt=0,o=1}={}){
+ if(s<=0.001||o<=0)return '';
+ const P=MUSE[pose], hh=400*s, ww=hh*P.w/P.h, fx=x, fy=y+200*s;
+ const br=Math.sin((t+blinkSeed)*2.6);
+ let sy=1+.014*br-squash*.14, sx=1-.008*br+squash*.12;
+ let rot=tilt+look*2.5;
+ if(arm===1)rot+=Math.sin(t*6.5)*4;
+ if(mood==='sad'){sy-=.03;rot+=-3;}
+ if(mood==='wow'){sy+=.03;}
+ const bl=((t+blinkSeed)%3.3)<.1;
+ let lids='';
+ P.eyes.forEach(([ex,ey,c],i)=>{
+  const shut=bl||(mood==='wink'&&i===1)||(mood==='sad'&&false);
+  if(shut){const r=P.er*ww*(P.w/P.h)*1.0, cx=ex*ww, cy=ey*hh;const rr=P.er*hh*1.25;
+   lids+=`<ellipse cx="${cx}" cy="${cy}" rx="${rr*1.15}" ry="${rr*1.2}" fill="${c}"/><path d="M${cx-rr*.9} ${cy} Q${cx} ${cy+rr*.7} ${cx+rr*.9} ${cy}" stroke="#2a1d16" stroke-width="${Math.max(2,rr*.28)}" fill="none" stroke-linecap="round"/>`;}
+ });
+ const sad=mood==='sad'?`<path d="M${ww*.8} ${hh*.12} q10 18 0 26 q-10 -8 0 -26z" fill="#8fc2ff" opacity=".9"/>`:'';
+ return `<g opacity="${o}"><ellipse cx="${fx}" cy="${fy-4}" rx="${ww*.36}" ry="${hh*.045}" fill="#1a3fd6" opacity=".18" filter="url(#soft6)"/>
+ <g transform="translate(${fx} ${fy}) rotate(${rot.toFixed(2)}) scale(${sx.toFixed(4)} ${sy.toFixed(4)}) translate(${-ww/2} ${-hh})">
+ <image href="${P.src}" width="${ww.toFixed(1)}" height="${hh.toFixed(1)}"/>${lids}${sad}</g></g>`;
 }
 
 /* ---------- UI pieces ---------- */

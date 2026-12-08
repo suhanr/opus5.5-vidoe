@@ -35,7 +35,7 @@ add(0,11.0,(t,d)=>{
   g+=kline(t,[['বাংলাদেশ',T(0)],['থেকে',T(1)]],{y:HY.small+10,font:'B',size:50,fill:C.mute});
   g+=kline(t,[['Muse AI',T(2),'E']],{y:HY.big+40,size:150,fill:C.blue,style:'pop'});
   g+=kline(t,[['কীভাবে',T(4)],['ইউজ',T(5)],['করবেন?',T(6)]],{y:HY.big+150,size:86,fill:C.ink});
-  const p=pop(t,T(2)-.05,.5); g+=at(540,700,1.5*p.s,museMark(d),p.o);
+  const p=pop(t,T(2)-.05,.5); g+=at(800,700,1.05*p.s,museMark(d),p.o);
   g+='</g>';
  }
  // phase B 2.75 – 8.0: many tutorials, ours
@@ -67,10 +67,10 @@ add(0,11.0,(t,d)=>{
   g+='</g>';
  }
  // mascot in A/B
- if(t<8.1){const mo=1-seg(t,7.85,8.1), mk=eo(seg(t,.4,.9));
-  const yy=t<2.75?1040:1060;
-  g+=mascot(d,t,{x:t<2.75?540:860,y:yy+(1-mk)*300,s:t<2.75?.75:.6,arm:t<2.6?1:0,mood:'happy',look:t<2.75?0:-1})
-   .replace('<g transform','<g opacity="'+mo*(t<2.75?1-seg(t,2.6,2.85):seg(t,2.75,3.0))+'"><g transform')+'</g>';
+ if(t<8.1){const mo=1-seg(t,7.85,8.1), mk=spring(seg(t,.35,1.1));
+  const A=t<2.75, oA=A?1-seg(t,2.6,2.85):seg(t,2.75,3.0);
+  const hop=A?Math.max(0,Math.sin((t-T(2))*Math.PI/.5))*(t>T(2)&&t<T(2)+.5?50:0):0;
+  g+=mascot(d,t,{x:A?540:190,y:(A?930:1000)-hop,s:(A?1.05:.62)*(A?mk:1),arm:A&&t>T(4)?1:0,mood:'happy',look:A?0:1,squash:A&&t>T(2)+.45&&t<T(2)+.6?.5:0,o:mo*oA});
  }
  return g;
 });
