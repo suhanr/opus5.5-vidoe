@@ -10,7 +10,7 @@ function shop(d,t){
  g+=`<rect x="-250" y="-260" width="500" height="520" rx="34" fill="#fff"/>`;
  // awning
  for(let i=0;i<8;i++)g+=`<path d="M${-250+i*62.5} -190 h62.5 v40 a31.25 31.25 0 0 1 -62.5 0z" fill="${i%2?'#fff':'#c9d3ea'}" stroke="#c9d3ea" stroke-width="2"/>`;
- g+=`<rect x="-250" y="-260" width="500" height="72" rx="34" fill="#0f1729"/><rect x="-250" y="-210" width="500" height="22" fill="#0f1729"/>`+txt(0,-210,'Claude','E',46,'#fff');
+ g+=`<rect x="-250" y="-260" width="500" height="72" rx="34" fill="#fff"/><line x1="-250" y1="-189" x2="250" y2="-189" stroke="#e3e8f4" stroke-width="3"/><image href="assets/claude_wordmark.png" x="-118" y="-251" width="236" height="54"/>`;
  // door
  g+=`<rect x="-110" y="-80" width="220" height="300" rx="16" fill="#eef2fb" stroke="#d5ddee" stroke-width="4"/><rect x="-86" y="-56" width="172" height="120" rx="10" fill="#dfe7f7"/><circle cx="72" cy="90" r="9" fill="#98a2b3"/>`;
  // padlock
