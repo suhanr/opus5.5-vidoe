@@ -10,7 +10,12 @@ function shop(d,t){
  g+=`<rect x="-250" y="-260" width="500" height="520" rx="34" fill="#fff"/>`;
  // awning
  for(let i=0;i<8;i++)g+=`<path d="M${-250+i*62.5} -190 h62.5 v40 a31.25 31.25 0 0 1 -62.5 0z" fill="${i%2?'#fff':'#c9d3ea'}" stroke="#c9d3ea" stroke-width="2"/>`;
- g+=`<rect x="-250" y="-260" width="500" height="72" rx="34" fill="#fff"/><line x1="-250" y1="-189" x2="250" y2="-189" stroke="#e3e8f4" stroke-width="3"/><image href="assets/claude_wordmark.png" x="-118" y="-251" width="236" height="54"/>`;
+ g+=`<rect x="-250" y="-260" width="500" height="72" rx="34" fill="#fff"/><line x1="-250" y1="-189" x2="250" y2="-189" stroke="#e3e8f4" stroke-width="3"/>`;
+ // raised sign board with the Claude logo
+ g+=`<rect x="-150" y="-300" width="12" height="50" fill="#c9d3ea"/><rect x="138" y="-300" width="12" height="50" fill="#c9d3ea"/>
+ <rect x="-235" y="-392" width="470" height="118" rx="30" fill="#1a3fd6" opacity=".12" filter="url(#soft6)" transform="translate(0 8)"/>
+ <rect x="-235" y="-392" width="470" height="118" rx="30" fill="#fff" stroke="#e3e8f4" stroke-width="3"/>
+ <image href="assets/claude_wordmark.png" x="-185" y="-375" width="370" height="85"/>`;
  // door
  g+=`<rect x="-110" y="-80" width="220" height="300" rx="16" fill="#eef2fb" stroke="#d5ddee" stroke-width="4"/><rect x="-86" y="-56" width="172" height="120" rx="10" fill="#dfe7f7"/><circle cx="72" cy="90" r="9" fill="#98a2b3"/>`;
  // padlock
@@ -34,7 +39,7 @@ add(11.0,15.45,(t,d)=>{
  g+=kline(t,[['সবার',T(39)],['পক্ষে',T(40)],['ডলার',T(41)],['খরচ',T(42)],['সম্ভব না',T(46)]],{y:HY.small,font:'B',size:50,fill:C.mute,colors:[0,0,C.red,0,C.red]});
  g+=kline(t,[['এক্সপেন্সিভ!',T(38)]],{y:HY.big,size:118,fill:C.red,style:'slam'});
  const sk=seg(t,11.0,11.45), sh=shake(t,T(46),12);
- g+=`<g transform="translate(${540+sh} ${760+(1-eo(sk))*500})" opacity="${clamp(sk*3)}">${shop(d,t)}</g>`;
+ g+=`<g transform="translate(${540+sh} ${820+(1-eo(sk))*500})" opacity="${clamp(sk*3)}">${shop(d,t)}</g>`;
  // bills fly away
  const bk=seg(t,T(41),T(41)+1.4); if(bk>0)[0,1,2].forEach(i=>{const k=clamp(bk-i*.12);if(k>0)g+=bill(820-i*30+k*300,1000-k*520-i*40,-20+k*90+i*20,.9,1-seg(k,.7,1));});
  g+=stamp(t,T(46),'সম্ভব না',540,800,-12);
@@ -65,7 +70,7 @@ add(15.45,23.5,(t,d)=>{
  g+=kline(t,[['ক্রিয়েটিভ',T(63)],['প্রায়',T(64)],['সব',T(65)],['কাজ',T(66)]],{y:HY.big,size:104,fill:C.ink,colors:[0,0,C.blue]});
  g+=kline(t,[['যা যা করা যায়',T(59)-.1]],{y:HY.small,font:'B',size:50,fill:C.mute});
  // Claude shop leaves left
- const lk=seg(t,15.45,15.95); if(lk<1)g+=`<g transform="translate(${540-eio(lk)*900} 760) scale(${1-.2*lk})" opacity="${1-lk}">${shop(d,T(46)+.8)}${stamp(T(46)+1,T(46),'সম্ভব না',0,40,-12)}</g>`;
+ const lk=seg(t,15.45,15.95); if(lk<1)g+=`<g transform="translate(${540-eio(lk)*900} 820) scale(${1-.2*lk})" opacity="${1-lk}">${shop(d,T(46)+.8)}${stamp(T(46)+1,T(46),'সম্ভব না',0,40,-12)}</g>`;
  if(A){const fk=seg(t,T(49)-.05,T(49)+.45);
   if(fk>0){const sx=Math.abs(Math.cos((1-eo(fk))*Math.PI/2*1.0));g+=`<g transform="translate(540 760) scale(${(.3+.7*eo(fk))*sx} ${.3+.7*eo(fk)})">${museCard(d,t)}</g>`;
    const dk=pop(t,T(56),.4);if(dk.k>0)g+=at(540,1010,dk.s,chip(0,0,'দারুণ একটা অপশন',{icon:'ok',size:38}),dk.o*(1-seg(t,T(59)-.25,T(59)-.1)));}
