@@ -33,6 +33,7 @@ const STATIC_DEFS=`<pattern id="grainPat" width="256" height="256" patternUnits=
 <filter id="fur" filterUnits="userSpaceOnUse" x="-320" y="-320" width="640" height="640"><feTurbulence type="fractalNoise" baseFrequency=".9 .25" numOctaves="2" seed="9"/><feColorMatrix values="0 0 0 0 .55  0 0 0 0 .45  0 0 0 0 .33  0 0 0 .55 -.18"/><feComposite in2="SourceGraphic" operator="in"/></filter>
 <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="18"/></filter>
 <filter id="soft6" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="6"/></filter>
+<filter id="grey" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values=".15"/></filter>
 <filter id="blurNum" x="-10%" y="-30%" width="120%" height="160%"><feGaussianBlur stdDeviation="7"/></filter>`;
 
 /* ---------- text ---------- */

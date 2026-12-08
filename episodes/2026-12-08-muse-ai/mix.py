@@ -199,7 +199,9 @@ S(smp('notif', 1, .8), T(171), .35)                          # "জরুরি"
 S(smp('switchoff', 0, .4), T(175), 1.0); S(thud(.6), T(175), .5)   # VPN OFF: the one heavy switch
 S(smp('pencil', 1, .8), T(190) - .2, .35)                    # arrow to Contact info
 S(smp('mouse', 0, .4), T(191), .55)
+S(smp('mouse', 0, .4), T(183), .5)                           # login click
 S(smp('typing', 2, 1.2, skip=5.0), T(194), .35)              # number typed
+S(smp('mouse', 0, .4), T(197), .5)                           # add click
 S(smp('vibrate', 1, 1.2), T(201), .5)                        # SMS arrives
 for k2 in range(6):                                           # six OTP boxes
     S(smp('kbd_enter', 1, .2), T(203) + .1 + k2 * .1, .4)
@@ -208,8 +210,11 @@ S(smp('mouse', 0, .4), T(210), .55)                          # refresh
 S(smp('popper', 0, .6), T(216), .8); S(smp('chime', 0, 1.0), T(216) + .05, .35)   # ACTIVE: confetti
 S(smp('counter', 2, 1.6), T(224) - .3, .35)                  # billion counter
 S(smp('pin', 1, .5), T(228), .7)                             # pinned comment
-S(smp('tear', 1, .8), T(238), .5)                            # coupon tears
+S(smp('pop', 2, .5), T(237) - .05, .55)                      # coupon pops in
+S(smp('mouse', 0, .4), T(239), .55)                          # redeem click
 S(smp('coin', 2, 1.0), T(247), .4)                           # tokens to share
+S(smp('coin', 1, .8), T(252) + .3, .35)                      # coins drop between mascots
+S(smp('pop', 1, .4), T(56), .4)                              # Muse card in phase B
 S(smp('pop', 1, .4), M['card'][0] + .6, .45)                 # end card button
 
 # ---------------------------------------------------------------- VOICE + MIX
