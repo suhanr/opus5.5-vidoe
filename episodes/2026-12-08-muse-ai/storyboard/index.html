@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muse AI স্টোরিবোর্ড</title>
+<meta name="claude:search" content="A Bangla production storyboard for a 4:5 motion graphics tutorial video about signing up for Muse AI from Bangladesh. Scene cards with timecodes, voice lines, visuals, motion, transitions and sound cues, plus colour, font and sound plans and open questions. Looks like a light blue studio board with small frame sketches.">
+<style>
+/* VOICE production document, calm and exact
+   IDEA a studio storyboard wall: one card per shot, the step rail of the video running across the top
+   PICTURE the 4:5 frame sketches of each scene, and the step rail with the VPN switch turning on then off
+   COLOUR pale sky blue ground, ink, Muse blue, connected green, stuck red, token yellow
+   TYPE KaiumSimanto for heads, AlinurBanglaborno for text, AlinurAdor for dialogue
+   LAYOUT title and theme over the rail; cards in a two-column grid, one column on phones */
+@font-face{font-family:H;src:url(fonts/KaiumSimanto.woff2)}
+@font-face{font-family:B;src:url(fonts/AlinurBanglaborno.woff2)}
+@font-face{font-family:Q;src:url(fonts/AlinurAdor.woff2)}
+:root{color-scheme:light dark;--bg:light-dark(#eef3ff,#0c1226);--card:light-dark(#fff,#141c36);--ink:light-dark(#0f1729,#e8edfb);--mute:light-dark(#4a5672,#a9b4d0);--line:light-dark(#d7e0f5,#26304f);--blue:#2e5bff;--green:#12b76a;--red:#f04438;--gold:#fdb022;--coral:#ff6b4a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 B,"Noto Sans Bengali",sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:H,B,sans-serif;font-weight:400;line-height:1.15;margin:0 0 .4em}
+h1{font-size:clamp(32px,5vw,52px);color:var(--blue)}
+h2{font-size:clamp(24px,3vw,34px);margin-top:.2em}
+h3{font-size:22px}
+p{margin:.3em 0 .8em;max-width:70ch}
+.theme{font-family:Q,B;font-size:clamp(22px,2.6vw,30px);color:var(--coral);margin:.2em 0 1em}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:10px;margin:14px 0 22px}
+.meta div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.meta b{display:block;font-family:H,B;font-weight:400;font-size:24px;color:var(--blue)}
+.rail{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.rail svg{width:100%;height:auto;display:block}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.sc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:start}
+.sc.key{border:2px solid var(--gold)}
+.sc.turn{border:2px solid var(--red)}
+.fr{width:150px;aspect-ratio:4/5;border-radius:10px;overflow:hidden;background:#e9f0ff;border:1px solid var(--line)}
+.fr svg{width:100%;height:100%;display:block}
+.tc{font-family:H,B;font-size:20px;color:var(--blue);white-space:nowrap}
+.tag{display:inline-block;font-size:14px;padding:1px 10px;border-radius:99px;margin-inline-start:6px;color:#fff;vertical-align:2px}
+.tag.k{background:#b7791f}.tag.t{background:var(--red)}
+.vo{font-family:B;border-inline-start:3px solid var(--blue);padding-inline-start:10px;margin:6px 0 10px;color:var(--ink)}
+dl{margin:0;display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:4px 10px;font-size:15.5px}
+dt{color:var(--mute)}dd{margin:0}
+.hk{color:var(--blue);font-family:H,B}
+.pal{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:10px}
+.pal div{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px}
+.sw{width:44px;height:44px;border-radius:10px;flex:none;border:1px solid var(--line)}
+.fonts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.fonts>div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.fonts .s{font-size:34px;line-height:1.3}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15.5px;background:var(--card);border-radius:14px;overflow:hidden}
+th,td{text-align:start;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:H,B;font-weight:400;color:var(--blue)}
+td.n{white-space:nowrap}
+ol.q{padding-inline-start:1.4em}ol.q li{margin-bottom:12px;max-width:75ch}
+ol.q b{color:var(--blue);font-weight:400;font-family:H,B}
+.note{font-size:15px;color:var(--mute)}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.sc{grid-template-columns:minmax(0,1fr)}.fr{width:min(220px,100%)}.fonts{grid-template-columns:minmax(0,1fr)}table{font-size:13px}th,td{padding:6px 4px}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>বাংলাদেশ থেকে Muse AI: স্টোরিবোর্ড</h1>
+<p class="theme">থিম: ডলার নেই, তাতে কী? একটা সুইচ অন, একটা সুইচ অফ, আর একটা বাংলাদেশি নাম্বার।</p>
+<div class="meta">
+<div><b>৪:৫</b>১০৮০×১৩৫০, ৩০ fps</div>
+<div><b>১:২৫</b>ভয়েস ৮১.৬ সে + এন্ড কার্ড ৩.৫ সে</div>
+<div><b>১৫ দৃশ্য</b>৮টা ধাপ, একটা ধাপ-রেল ধরে</div>
+<div><b>ভয়েস</b>১০১.৩ সে থেকে ৮১.৬ সে, পিচ একই</div>
+</div>
+<div class="rail" aria-label="ধাপ-রেল">
+<svg id="rail" viewBox="0 0 1000 150" role="img"></svg>
+</div>
+<p class="note">ভিডিওর নিচে সারাক্ষণ এই ধাপ-রেলটা থাকবে। প্রতিটা ধাপ এলে স্টেশনটা জ্বলে ওঠে আর একটা ছোট বল সামনে গড়ায়। VPN সুইচ ধাপ ১-এ সবুজ হয়, ধাপ ৫-এ ধূসর হয়ে নিভে যায়। পুরো ভিডিওর দুইটা মোড় এই দুই জায়গায়।</p>
+</div></header>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>ভিজ্যুয়াল আইডিয়া</h2>
+<p><b>মূল রূপক:</b> “তালা দেওয়া দামি দোকান বনাম পাশের খোলা দরজা।” শুরুতে Claude-এর নামের পাশে ডলারের ট্যাগ ঝোলে, তারপর Muse AI-এর কার্ড ঘুরে এসে দেখায় ০ টাকা। এরপর পুরো টিউটোরিয়াল একটা লম্বা রাস্তা, যার স্টেশন হলো ধাপগুলো।</p>
+<p><b>মোটিফ:</b> নিচের ধাপ-রেল, আর স্যাম্পলের মতো হালকা নীল গ্রিড, চকচকে নীল গোলক আর রঙিন ফিতা। তবে আরও গোছানো রাখব: গোলক কম, ছায়া নরম, প্রতিটা UI কার্ড একই মাপের macOS জানালায়। Muse-এর তুলতুলে মাসকট পুরো ভিডিওতে গাইড হিসেবে থাকবে। আটকে গেলে মুখ ভার করবে, Active হলে লাফাবে, শেষে টোকেন ভাগ করে খাবে।</p>
+<p><b>ব্র্যান্ডিং:</b> Muse AI-এর অফিশিয়াল নীল, সাদা রাউন্ডেড আইকন আর মাসকট স্টাইল। Urban VPN-এর UI আপনার স্ক্রিনশট থেকে নেওয়া: ঢাল-বাটন, “United States (USA)”, Not connected থেকে Connected। Meta-র দুইটা পেজও আপনার স্ক্রিনশট দেখে বানানো।</p>
+<p><b>গোপনীয়তা:</b> ফোন নাম্বার, OTP আর আইপি সব ডামি, নাম্বারের মাঝের অংশ ব্লার করা। আপনার স্ক্রিনশটের আসল আইপি ঠিকানা ভিডিওতে থাকবে না।</p>
+
+<h2>রং, আর রঙের মানে</h2>
+<div class="pal" id="pal"></div>
+
+<h2 style="margin-top:28px">ফন্ট (লিপিঘর, এই পর্বে নতুন সেট)</h2>
+<div class="fonts">
+<div><span class="note">H · হুক · কাইয়ুম সীমান্ত</span><div class="s" style="font-family:H">১ বিলিয়ন টোকেন</div></div>
+<div><span class="note">B · বডি ও লেবেল · আলিনুর বাংলাবর্ণ</span><div class="s" style="font-family:B">ওটিপি দিয়া ভেরিফাই</div></div>
+<div><span class="note">Q · মাসকটের সংলাপ · আলিনুর আদর</span><div class="s" style="font-family:Q;color:var(--coral)">মিলেমিশে খাই!</div></div>
+</div>
+<p class="note">বাংলায় কোনো লেটার-স্পেসিং থাকবে না। UI-এর ইংরেজি লেখা (Settings, Contact info) থাকবে পরিষ্কার একটা সান্স ফন্টে, যাতে স্ক্রিনটা আসল অ্যাপের মতো লাগে। সাবটাইটেল থাকবে না। মূল শব্দগুলো ঠিক যে ফ্রেমে বলা হয়, সেই ফ্রেমেই কাইনেটিক টেক্সট হয়ে ওঠে।</p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>দৃশ্য ধরে ধরে</h2>
+<p class="note">টাইমকোড টাইট করা ভয়েসের হিসাবে। হুক শব্দের পাশে ব্র্যাকেটে লেখা সময়ে শব্দটা স্ক্রিনে আসবে (±২ ফ্রেম)।</p>
+<div class="grid" id="scenes"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>সাউন্ড প্ল্যান</h2>
+<p><b>মিউজিক:</b> কোডে বানানো, কপিরাইটমুক্ত। ১০০ BPM-এর হালকা টেক-পপ গ্রুভ: মারিম্বা প্লাক, নরম কিক আর শেকার। অ্যাক্ট ধরে বদলাবে: শুরুতে ক্যাচি গ্রুভ, “সবাই আটকায়ে যায়” অংশে মাইনর ড্রোন, VPN অফ হলে প্রায় নিস্তব্ধ, Active হলে মেজর কর্ডে ফিরে আসা, আর শেষ লাইনের ঠিক আগে হঠাৎ চুপ।</p>
+<p><b>SFX:</b> Freesound থেকে আসল রেকর্ডিং (CC0)। প্রতিটা শব্দের সাথে স্ক্রিনে একটা ঘটনা থাকবে, কোনো অকারণ হুশ বা রাইজার থাকবে না। CC BY কিছু নিলে ডেসক্রিপশনে ক্রেডিট যাবে।</p>
+<div class="scroll"><table>
+<thead><tr><th>সময়</th><th>ঘটনা</th><th>শব্দ</th></tr></thead>
+<tbody id="sfx"></tbody>
+</table></div>
+<p class="note">ভয়েস সবসময় সবার উপরে থাকবে। কথা চলার সময় মিউজিক আর SFX নিজে থেকেই নেমে যাবে। মাস্টার −১৪ LUFS আর −১ dBTP।</p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>আপনার উত্তর থেকে যা ঠিক হলো</h2>
+<p>রেফারেল কোড <b class="hk">ZW3CFJ</b> ১:১৫-এর কুপন কার্ডে আর এন্ড কার্ডে বসবে। রং থাকবে স্যাম্পলের হালকা নীল, সাথে Muse-এর মাসকট আর অফিশিয়াল ব্র্যান্ডিং। OTP আর নাম্বার ডামি বা ব্লার করা। Urban VPN নামটা যেমন আছে তেমনই থাকবে।</p>
+<h2>বাকি প্রশ্ন</h2>
+<ol class="q">
+<li><b>অফিশিয়াল লোগো ফাইল:</b> Muse AI-এর লোগো বা মাসকটের আসল PNG/SVG থাকলে দিন, ওটাই বসাব। না দিলে স্যাম্পল দেখে ভেক্টরে কাছাকাছি করে আঁকব। Urban VPN-এর লোগোর ক্ষেত্রেও একই কথা।</li>
+<li><b>Claude-এর নাম:</b> শুরুর তুলনায় “Claude” নামটা শুধু লেখা হিসেবে থাকবে, পাশে “$”। কোনো নির্দিষ্ট দাম দেখাব না। চলবে?</li>
+<li><b>স্ক্রিনের লেবেল:</b> ভয়েসে “Meta Accounts Manager” আর “লগইন অ্যান্ড প্রাইভেসি” বলা আছে। কিন্তু আপনার স্ক্রিনশটে লেখা “Accounts Centre” আর “Login and security”। স্ক্রিনে আসল লেবেলটাই দেখাব, যাতে দর্শক মিলিয়ে খুঁজে পান। ঠিক আছে?</li>
+<li><b>ডেট অফ বার্থ এড়ানো:</b> ধাপটা দেখালে ফেসবুক বা ইউটিউব কিছু ক্ষেত্রে রিচ কমাতে পারে। এন্ড কার্ডে ছোট করে “শুধু ১৮+ ব্যবহারকারীদের জন্য” লিখে দেব?</li>
+<li><b>ঠিকানা:</b> ভয়েসে বলা আছে muse.ai। ব্রাউজার বারে এটাই টাইপ হবে। আপনি যে ঠিকানায় ঢোকেন, সেটা যদি অন্য কিছু হয়, জানাবেন।</li>
+<li><b>এন্ড কার্ড আর ব্যাজ:</b> স্যাম্পলে উপরে একটা সিরিজ ব্যাজ আছে। এখানে কোনো ব্যাজ রাখব কি? না রাখলে উপরে-বাঁয়ে শুধু “সোহানুর রহমান” আর এন্ড কার্ডে “লিংক পিন কমেন্টে · কোড ZW3CFJ” থাকবে।</li>
+<li><b>ভয়েস:</b> টাইট করা ভয়েসটা একবার শুনে দেখুন। গ্যাপ কমিয়ে গতি ১.১০ গুণ করা হয়েছে, পিচ একই আছে। আরও দ্রুত বা ধীর চাইলে বলবেন।</li>
+</ol>
+<p class="note">অনুমোদন পেলে আগে ২–৩টা স্টাইল ফ্রেম পাঠাব (হুক, Urban VPN কানেক্ট, Active), তারপর পুরো ভিডিও।</p>
+</div></section>
+
+<script>
+{
+const pal=[["#eaf1ff","পটভূমি","স্যাম্পলের হালকা নীল, সাথে সূক্ষ্ম গ্রিড"],["#0f1729","কালি","শিরোনাম আর মূল লেখা"],["#2e5bff","Muse নীল","অ্যাকশন: কোথায় ক্লিক, কোন ধাপ"],["#12b76a","সবুজ","কানেক্টেড, ভেরিফাইড, Active"],["#f04438","লাল","আটকে যাওয়া: ডকুমেন্ট, ডলার, জরুরি"],["#fdb022","হলুদ","টোকেন, রেফারেল কোড, পুরস্কার"],["#ff6b4a","কোরাল","মাসকটের সংলাপ (Q ফন্ট)"]];
+document.getElementById('pal').innerHTML=pal.map(p=>`<div><span class="sw" style="background:${p[0]}"></span><span><b>${p[1]}</b><br><span class="note">${p[2]}</span></span></div>`).join('');
+
+const st=["VPN অন","muse.ai","ইমেইল","সেটিংস","VPN অফ","নাম্বার","OTP","Active"];
+let r='<line x1="60" y1="70" x2="940" y2="70" stroke="#c9d6f5" stroke-width="8" stroke-linecap="round"/>';
+st.forEach((s,i)=>{const x=60+i*880/7,c=i==0?'#12b76a':i==4?'#98a2b3':i==7?'#12b76a':'#2e5bff';
+r+=`<circle cx="${x}" cy="70" r="${i==0||i==4?20:15}" fill="${c}" stroke="#fff" stroke-width="5"/><text x="${x}" y="120" text-anchor="middle" font-family="B" font-size="22" fill="currentColor">${s}</text><text x="${x}" y="35" text-anchor="middle" font-family="H" font-size="20" fill="#2e5bff">ধাপ ${'০১২৩৪৫৬৭৮'[i+1]}</text>`});
+document.getElementById('rail').innerHTML=r;
+
+/* mini frame sketches, 160x200 */
+const bg='<rect width="160" height="200" fill="#eaf1ff"/><circle cx="140" cy="185" r="34" fill="#9fb6ff"/><circle cx="128" cy="172" r="10" fill="#dbe5ff"/>';
+const T=(y,t,s,c)=>`<text x="80" y="${y}" text-anchor="middle" font-family="H" font-size="${s||18}" fill="${c||'#2e5bff'}">${t}</text>`;
+const win=(y,h,inner,dark)=>`<rect x="18" y="${y}" width="124" height="${h}" rx="8" fill="${dark?'#141a2e':'#fff'}" stroke="#d7e0f5"/><circle cx="26" cy="${y+7}" r="2" fill="#f04438"/><circle cx="32" cy="${y+7}" r="2" fill="#fdb022"/><circle cx="38" cy="${y+7}" r="2" fill="#12b76a"/>${inner}`;
+const masc=(x,y,s,m)=>`<g transform="translate(${x} ${y}) scale(${s||1})"><path d="M-22 30 Q-26 -22 0 -26 Q26 -22 22 30 Z" fill="#efe6d8"/><ellipse cx="0" cy="-2" rx="14" ry="12" fill="#f8f2e8"/><circle cx="-5" cy="-3" r="2" fill="#1b1b1b"/><circle cx="5" cy="-3" r="2" fill="#1b1b1b"/><path d="${m=='sad'?'M-4 6 Q0 3 4 6':'M-4 4 Q0 8 4 4'}" stroke="#1b1b1b" fill="none" stroke-width="1.4"/><circle cx="-9" cy="3" r="2.2" fill="#ffb4a8"/><circle cx="9" cy="3" r="2.2" fill="#ffb4a8"/></g>`;
+const ic=(x,y)=>`<rect x="${x-14}" y="${y-14}" width="28" height="28" rx="7" fill="#fff" stroke="#d7e0f5"/><text x="${x}" y="${y+6}" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="16" fill="#2e5bff">m</text>`;
+const fr={
+1:bg+T(40,'বাংলাদেশ থেকে',14,'#0f1729')+T(64,'Muse AI',26)+masc(80,130,1.3)+ic(120,92),
+2:bg+T(38,'Claude',22,'#0f1729')+'<rect x="44" y="60" width="72" height="80" rx="8" fill="#fff" stroke="#d7e0f5"/><rect x="70" y="92" width="20" height="18" rx="3" fill="#f04438"/><path d="M74 92 v-6 a6 6 0 0 1 12 0 v6" stroke="#f04438" fill="none" stroke-width="3"/><g transform="rotate(-12 112 60)"><rect x="98" y="48" width="34" height="22" rx="4" fill="#fdb022"/><text x="115" y="64" text-anchor="middle" font-size="14" font-family="sans-serif" font-weight="700" fill="#0f1729">$$$</text></g>'+T(165,'সম্ভব না',20,'#f04438'),
+3:bg+T(38,'বিনামূল্যে',22)+'<rect x="30" y="56" width="100" height="44" rx="10" fill="#fff" stroke="#d7e0f5"/>'+T(86,'০ টাকা',20,'#12b76a')+['ভিডিও','ডিজাইন','লেখা'].map((t,i)=>`<rect x="${20+i*42}" y="112" width="38" height="38" rx="8" fill="#2e5bff"/><text x="${39+i*42}" y="136" text-anchor="middle" font-family="B" font-size="11" fill="#fff">${t}</text>`).join('')+masc(80,178,.6),
+4:bg+T(32,'ধাপ ১ · Urban VPN',13)+win(44,130,'<rect x="28" y="56" width="104" height="20" rx="6" fill="#fff" stroke="#e3e8f5"/><text x="80" y="70" text-anchor="middle" font-size="9" font-family="sans-serif" fill="#0f1729">United States (USA)</text><path d="M80 88 l22 8 v18 q0 18 -22 26 q-22 -8 -22 -26 v-18 z" fill="#12b76a"/><circle cx="80" cy="112" r="10" fill="#fff"/><text x="80" y="160" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#12b76a">Connected</text>'),
+5:bg+T(32,'ধাপ ২',13)+win(50,60,'<rect x="26" y="64" width="108" height="16" rx="8" fill="#eef3ff"/><text x="34" y="76" font-size="10" font-family="sans-serif" fill="#0f1729">muse.ai|</text>'+ic(80,96))+T(150,'muse.ai',24,'#0f1729'),
+6:bg+T(32,'ধাপ ৩ · নতুন ইমেইল',13)+win(44,64,'<text x="28" y="70" font-size="9" font-family="sans-serif" fill="#0f1729">Create account</text><rect x="28" y="76" width="104" height="16" rx="4" fill="#fff" stroke="#2e5bff"/><text x="32" y="88" font-size="8" font-family="sans-serif" fill="#0f1729">newmail2026@…</text>')+'<rect x="22" y="122" width="116" height="20" rx="10" fill="#fff"/><text x="30" y="136" font-size="10" font-family="B" fill="#12b76a">✓ কখনো ফেসবুকে নয়</text><rect x="22" y="148" width="116" height="20" rx="10" fill="#fff"/><text x="30" y="162" font-size="10" font-family="B" fill="#f04438">✗ ফেসবুকের ইমেইল</text>',
+7:bg+T(32,'ডেট অফ বার্থ',16,'#f04438')+win(44,74,'<text x="28" y="70" font-size="9" font-family="sans-serif" fill="#0f1729">Upload ID document</text><rect x="28" y="78" width="104" height="30" rx="5" fill="#fff4f3" stroke="#f04438" stroke-dasharray="3 2"/><g transform="rotate(-10 104 96)"><rect x="86" y="86" width="40" height="18" rx="3" fill="none" stroke="#f04438" stroke-width="2"/><text x="106" y="99" text-anchor="middle" font-size="10" font-family="sans-serif" font-weight="700" fill="#f04438">SKIP</text></g>')+masc(80,165,.8,'sad'),
+8:bg+T(32,'কর্নারের সেটিংস',14)+win(44,110,'<circle cx="124" cy="66" r="9" fill="none" stroke="#2e5bff" stroke-width="3"/><circle cx="124" cy="66" r="3" fill="#2e5bff"/><circle cx="124" cy="66" r="16" fill="none" stroke="#2e5bff" stroke-opacity=".35" stroke-width="4"/><path d="M104 84 l8 18 l3 -7 l7 -2 z" fill="#0f1729"/>'),
+9:bg+T(32,'Accounts Centre',15)+win(44,110,'<text x="26" y="66" font-size="9" font-family="sans-serif" font-weight="700" fill="#0f1729">Settings</text><rect x="24" y="72" width="36" height="12" rx="6" fill="#e9edf5"/><text x="28" y="81" font-size="7" font-family="sans-serif" fill="#0f1729">General</text><rect x="64" y="72" width="72" height="26" rx="6" fill="#f1f3f8" stroke="#f04438" stroke-width="1.5"/><text x="68" y="83" font-size="7" font-family="sans-serif" font-weight="700" fill="#0f1729">Accounts Centre</text><text x="68" y="92" font-size="5" font-family="sans-serif" fill="#667085">Password, security…</text><path d="M110 96 l6 14 l2 -5 l5 -2 z" fill="#0f1729"/>'),
+10:'<rect width="160" height="200" fill="#dfe5f0"/>'+T(36,'জরুরি!',20,'#f04438')+win(50,110,'<path d="M80 70 l22 8 v18 q0 18 -22 26 q-22 -8 -22 -26 v-18 z" fill="#98a2b3"/><circle cx="80" cy="94" r="10" fill="#fff"/><text x="80" y="146" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#475467">Not connected</text>')+T(186,'VPN অফ',16,'#475467'),
+11:'<rect width="160" height="200" fill="#1f1f1f"/>'+'<text x="14" y="30" font-size="11" font-family="sans-serif" font-weight="700" fill="#fff">Login and security</text><rect x="14" y="46" width="132" height="22" rx="6" fill="#3a3a3a" stroke="#f04438"/><text x="20" y="61" font-size="9" font-family="sans-serif" fill="#fff">Contact info</text><rect x="14" y="72" width="132" height="22" rx="6" fill="#2a2a2a"/><text x="20" y="87" font-size="9" font-family="sans-serif" fill="#ccc">Change password</text><rect x="14" y="110" width="132" height="24" rx="6" fill="#fff"/><text x="20" y="126" font-size="9" font-family="sans-serif" fill="#0f1729">+880 1</text><rect x="54" y="117" width="60" height="10" rx="5" fill="#c8cdd6"/>'+['•','•','•','•','•','•'].map((d,i)=>`<rect x="${16+i*22}" y="146" width="18" height="22" rx="4" fill="#fff"/>`).join('')+T(190,'ওটিপি',16,'#fdb022'),
+12:bg+win(40,110,ic(80,80)+'<text x="80" y="112" text-anchor="middle" font-size="10" font-family="sans-serif" font-weight="700" fill="#0f1729">Your Muse account</text><rect x="58" y="120" width="44" height="16" rx="8" fill="#e7f8ef"/><text x="80" y="131" text-anchor="middle" font-size="9" font-family="sans-serif" fill="#12b76a">● Active</text>')+T(176,'ব্যস!',24,'#12b76a')+'<g fill="#fdb022"><circle cx="30" cy="40" r="3"/><circle cx="134" cy="34" r="3"/><rect x="120" y="150" width="5" height="5"/></g>',
+13:bg+T(36,'১ বিলিয়ন টোকেন',17,'#0f1729')+'<rect x="20" y="50" width="120" height="34" rx="8" fill="#fff"/><text x="80" y="74" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="16" fill="#0f1729">1,000,000,000</text><rect x="28" y="100" width="104" height="44" rx="8" fill="#fff8e6" stroke="#fdb022" stroke-dasharray="4 3"/><text x="80" y="128" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="16" fill="#b7791f">ZW3CFJ</text>'+T(170,'পিন কমেন্টে লিংক',13),
+14:bg+masc(55,128,1)+masc(108,128,1)+'<ellipse cx="81" cy="166" rx="30" ry="7" fill="#fff"/><circle cx="74" cy="161" r="5" fill="#fdb022"/><circle cx="86" cy="160" r="5" fill="#fdb022"/>'+'<text x="80" y="50" text-anchor="middle" font-family="Q" font-size="17" fill="#ff6b4a">মিলেমিশে খাইতে</text><text x="80" y="72" text-anchor="middle" font-family="Q" font-size="17" fill="#ff6b4a">ক্ষতি কী!</text>',
+15:bg+T(60,'সোহানুর রহমান',18,'#0f1729')+'<rect x="26" y="86" width="108" height="28" rx="14" fill="#2e5bff"/><text x="80" y="104" text-anchor="middle" font-family="B" font-size="11" fill="#fff">লিংক পিন কমেন্টে</text><text x="80" y="140" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="14" fill="#b7791f">কোড ZW3CFJ</text>'
+};
+
+const S=[
+[1,'০:০০–০:১১','বাংলাদেশ থেইকা Muse AI কেমনে ইউজ করবেন… আমার মতো গরীবদের যদি একটু কাজে লাগে।','<span class="hk">Muse AI</span> (০.৯৮) · <span class="hk">সহজ</span> (৬.৬৬) · <span class="hk">গরীবদের</span> (৯.৫৮)','“অনেকেই বানাইছে” শুনে পেছনে টিউটোরিয়াল কার্ডের একটা গাদা জমে। “আমিও বানাইলাম” বলতেই আমাদের কার্ডটা সামনে চলে আসে। মাসকট পকেট উল্টে দেখায়, একটা কয়েন পড়ে গড়িয়ে যায়।','কার্ড গাদা হয় একটার পর একটা, প্রতিটা ৩ ফ্রেম পরপর। Muse আইকন পপ করে ওঠে।','ধাক্কা দিয়ে কাটের বদলে গ্রিডের উপর প্যান।','কার্ড পড়ার কাগজে-টোকা শব্দ, কয়েন পড়ার শব্দ। মিউজিক ৪ মাত্রা পরে শুরু হয়।'],
+[2,'০:১১–০:১৫','ক্লড এখন ভালোই এক্সপেন্সিভ। সবার পক্ষে ডলার খরচ কইরা সাবস্ক্রিপশন নেওয়া সম্ভব না।','<span class="hk">এক্সপেন্সিভ</span> (১২.০৯) · <span class="hk">ডলার</span> (১৩.৩৬) · <span class="hk">সম্ভব না</span> (১৪.৬৯)','তালা দেওয়া দোকানের দরজা, তাতে “Claude” লেখা। দামের ট্যাগ এসে ঝুলে দোলে। মানিব্যাগ থেকে ডলার উড়ে যায়। “সম্ভব না” লাল স্ট্যাম্প হয়ে পড়ে।','ট্যাগ ঝোলে স্প্রিং দিয়ে, স্ট্যাম্প পড়ে ধপ করে।','দরজার ডান পাশে আরেকটা দরজা খোলে, ক্যামেরা সরে যায় সেদিকে।','তালার খটখট, ট্যাগের টুং, নোট উড়ার ফড়ফড়, রাবার স্ট্যাম্প।'],
+[3,'০:১৫–০:২৩','তো বিনামূল্যে ক্লডের অলটারনেটিভ হিসাবে মেটার Muse AI দারুণ একটা অপশন… ক্রিয়েটিভ প্রায় সব কাজই এইটা দিয়া করা যায়।','<span class="hk">বিনামূল্যে</span> (১৫.৫২) · <span class="hk">Muse AI</span> (১৭.৬৯) · <span class="hk">ভিডিও</span> (১৯.৩২) · <span class="hk">ডিজাইন</span> (২০.১৬) · <span class="hk">লেখালেখি</span> (২০.৭৬)','Muse AI কার্ড ঘুরে সামনে আসে, দাম “০ টাকা”। তিনটা টাইল একটার পর একটা পপ করে। “সব” বলতেই পুরো গ্রিড টাইলে ভরে যায়।','কার্ড ফ্লিপ হয় ৩D তে। টাইলগুলো স্প্রিং দিয়ে পপ করে।','টাইলগুলো ছোট হয়ে নিচে ধাপ-রেল হয়ে যায়।','কার্ড ফ্লিপ, তিনটা টাইলে উঠতি সুরের তিনটা ক্লিক, গ্রিড ভরলে ঝুনঝুনি।'],
+[4,'০:২৩.৭–০:২৯','প্রথমে আপনার ডিভাইসে Urban VPN ইন্সটল কইরা USA কান্ট্রি কানেক্ট কইরা নিবেন। এইটুকু ছাড়া শুরুই করতে পারবেন না।','<span class="hk">ধাপ ১</span> · <span class="hk">Urban VPN</span> (২৪.৭০) · <span class="hk">USA</span> (২৬.০৩) · <span class="hk">কানেক্ট</span> (২৬.৬১)','ফোনের ভেতর Urban VPN-এর স্ক্রিন, আপনার স্ক্রিনশটের মতো। ড্রপডাউনে “United States (USA)” বাছাই হয়। কার্সর ঢাল-বাটনে চাপ দেয়, Not connected থেকে Connected হয়, টাইমার চলতে শুরু করে। রেলের প্রথম স্টেশন সবুজ হয়।','ড্রপডাউন খোলে-বন্ধ হয়। ঢালে সবুজ ঢেউ ছড়ায়।','ব্রাউজার জানালা ফোনের উপর দিয়ে স্লাইড করে আসে।','ড্রপডাউন ক্লিক, বাটন চাপ, কানেক্ট হওয়ার চাইম, টাইমারের টিক।'],
+[5,'০:২৯–০:৩২','কানেক্ট হওয়ার পর চলে যাবেন muse.ai সাইটে।','<span class="hk">ধাপ ২</span> · <span class="hk">muse.ai</span> (৩০.৮২)','ব্রাউজারের অ্যাড্রেস বারে অক্ষরে অক্ষরে “muse.ai” টাইপ হয়। এন্টার চাপলে Muse-এর পেজ লোড হয়।','প্রতি অক্ষর ২ ফ্রেম পরপর আসে। লোডিং বার চলে।','পেজের ভেতরে জুম করে সাইন আপ ফর্মে।','প্রতি অক্ষরে কি-বোর্ডের টাইপ, এন্টার।'],
+[6,'০:৩২.৬–০:৪০','এইখানে সাইন আপের জন্য এমন একটা ইমেইল দিবেন, যেটা দিয়া কখনো ফেসবুক খোলা হয় নাই… এমন কোনো মেইল হইলেও চলবে।','<span class="hk">ধাপ ৩</span> · <span class="hk">ইমেইল</span> (৩৩.৯১) · <span class="hk">কখনো ফেসবুক না</span> (৩৪.৮৯) · <span class="hk">পুরোনো মেইল</span> (৩৯.৪৪)','“Create account” ফর্মে ইমেইল টাইপ হয়। নিচে তিনটা চিপ: “নতুন ইমেইল ✓”, “ফেসবুকের ইমেইল ✗”, “পুরোনো, এখন অব্যবহৃত ✓”। প্রতিটা ঠিক বলার সময় টিক বা ক্রস পায়।','চিপগুলো একটার পর একটা উঠে আসে। ক্রস দেওয়া চিপটা কেঁপে ওঠে।','Continue বাটনে ক্লিক, পরের জানালা নিচ থেকে ওঠে।','টাইপ, টিকে মৃদু টিং, ক্রসে ছোট বাজার।'],
+[7,'০:৪০.৫–০:৪৭','ইমেইল দেওয়ার পরই ওরা আপনার ডেট অফ বার্থ ভেরিফিকেশনের জন্য কিছু ডকুমেন্টস চাইবে। এইখানেই সবাই আটকায়ে যায়। আমরা কোনো ডকুমেন্টস দিব না।','<span class="hk">ডেট অফ বার্থ</span> (৪১.৯১) · <span class="hk">ডকুমেন্টস</span> (৪৩.৫৯) · <span class="hk">আটকায়ে যায়</span> (৪৫.১৯) · <span class="hk">দিব না</span> (৪৬.৭৭)','DOB ফিল্ড আর “Upload ID document” বক্স। “আটকায়ে যায়” বলতেই একটা লাল দেয়াল নেমে আসে, পেছনে ছোট ছোট মানুষের আইকন থমকে যায়, মাসকটের মুখ ভার। “দিব না” বলতেই ডকুমেন্টটা ঠেলে সরিয়ে দেওয়া হয়, তার উপর SKIP স্ট্যাম্প পড়ে।','দেয়াল নামে ভারী ইজিংয়ে। স্ট্যাম্প পড়লে পুরো ফ্রেম একবার কাঁপে।','স্ট্যাম্পের ধাক্কায় ক্যামেরা ছিটকে যায় স্ক্রিনের কোণের দিকে।','মিউজিক মাইনর ড্রোনে নেমে যায়। দেয়াল নামার শব্দ, তালার ক্ল্যাম্প, কাগজ সরানো, “দিব না”-তে স্ট্যাম্প।'],
+[8,'০:৪৭–০:৫০','সোজা কর্নারে যে সেটিংস লোগোটা আছে, ওইখানে ক্লিক করব।','<span class="hk">ধাপ ৪</span> · <span class="hk">সেটিংস</span> (৪৮.৩৫) · <span class="hk">ক্লিক</span> (৪৯.৬১)','ক্যামেরা জানালার কোণে গিয়ে থামে, সেটিংস গিয়ার জ্বলে ওঠে। কার্সর এসে ক্লিক করে, গিয়ার ঘুরে যায়।','জুম-ইন, গিয়ারের চারপাশে রিং ছড়ায়।','ক্লিকের সাথে সাথে Settings মোডাল খোলে।','মাউস ক্লিক (৪৯.৬১-এ), গিয়ার ঘোরার খটখট। মিউজিক আবার গ্রুভে ফেরে।'],
+[9,'০:৫০.৪–০:৫৩','ওইখানে যাওয়ার পর চলে যাবেন Meta Accounts Manager-এ।','<span class="hk">Accounts Centre</span> (৫১.৬৪)','আপনার স্ক্রিনশটের Settings মোডাল: বাঁয়ে General, Help and support, Legal and safety। ডানে “Accounts Centre” সারি, তার চারপাশে লাল ফ্রেম আঁকা হয়। কার্সর ক্লিক করে।','লাল ফ্রেম পেন্সিলের মতো আঁকা হয়।','Meta-র গাঢ় পেজ উপর থেকে নেমে আসে।','ফ্রেম আঁকার পেন-স্ক্র্যাচ, ক্লিক।'],
+[10,'০:৫৩–০:৫৮','এই জায়গায় আসার পর একটা জরুরি কাজ, আপনার ভিপিএনটা ডিসকানেক্ট কইরা ফেলেন। এইটার কাজ আপাতত শেষ।','<span class="hk">জরুরি</span> (৫৪.০৯) · <span class="hk">ডিসকানেক্ট</span> (৫৫.৫১) · <span class="hk">শেষ</span> (৫৭.৫২)','“জরুরি” লাল পালসে স্ক্রিন জুড়ে আসে। ফোন আবার সামনে আসে, ঢাল-বাটনে চাপ পড়ে, সবুজ ঢাল ধূসর হয়ে যায়, Not connected। রেলের ধাপ ৫ ধূসর হয়ে নিভে যায়। এক মুহূর্ত সব স্থির।','বাটন চাপার পর ৮ ফ্রেম ফ্রিজ।','স্থির ফ্রেম থেকে কাট।','মিউজিক প্রায় নিস্তব্ধ। একটাই ভারী সুইচ-অফ শব্দ, তারপর ঘরের হালকা আবহ।'],
+[11,'০:৫৮–১:০৭','এরপর লগইন অ্যান্ড প্রাইভেসি তে যেয়ে চলে যাবেন কন্টাক্ট ইনফোতে… ওটিপি দিয়া ভেরিফাই কইরা','<span class="hk">ধাপ ৬</span> · <span class="hk">Login and security</span> (৫৮.৬৫) · <span class="hk">Contact info</span> (৬০.৩৮) · <span class="hk">বাংলাদেশি নাম্বার</span> (৬২.০২) · <span class="hk">ওটিপি</span> (৬৪.৩৮) · <span class="hk">ভেরিফাই</span> (৬৫.৭৫)','আপনার দ্বিতীয় স্ক্রিনশটের Meta Account পেজ। বাঁয়ে “Login and security”, ডানে “Contact info”-র দিকে লাল তীর। এরপর +880 নাম্বার ফিল্ড, নাম্বারের মাঝের অংশ ব্লার করা। ফোনে SMS আসে, ছয়টা ঘরে ডামি OTP একটা একটা করে বসে, Verify ✓।','তীর আঁকা হয়। OTP প্রতিটা ঘর ৩ ফ্রেম পরপর ভরে।','Verify চাপলে পেজটা সাদা ফ্ল্যাশে রিফ্রেশ হয়।','তীরের পেন-স্ক্র্যাচ, নাম্বার টাইপ, ফোন ভাইব্রেট, ছয়টা কি-টিক, ভেরিফাইতে টিং।'],
+[12,'১:০৭–১:০৯.৬','জাস্ট পেজটা একবার রিফ্রেশ দেন, ব্যস, আপনার Muse অ্যাকাউন্ট অ্যাক্টিভ।','<span class="hk">রিফ্রেশ</span> (৬৭.১৯) · <span class="hk">ব্যস</span> (৬৭.৭১) · <span class="hk">Active</span> (৬৮.৯৩)','রিফ্রেশ আইকন এক পাক ঘোরে। “Your Muse account · Active” কার্ড, সবুজ ব্যাজ। মাসকট লাফিয়ে ওঠে, হলুদ কনফেটি ছড়ায়। রেলের শেষ স্টেশন জ্বলে ওঠে।','ব্যাজ পপ করে, কনফেটি পড়ে মাধ্যাকর্ষণে।','কনফেটি থেকে কাউন্টারে ম্যাচ-কাট।','রিফ্রেশের ক্লিক, Active-এ মেজর কর্ড আর ঝলমলে চাইম, কনফেটির পপ।'],
+[13,'১:০৯.৬–১:১৭','তবে একটা ছোট শর্ত আছে। ফ্রিতে ১ বিলিয়ন টোকেন পাইতে হইলে পিন কমেন্টে দেওয়া রেফারেল লিংকটা ইউজ করতে হবে, অথবা রেফারেল কোডটা রিডিম করতে হবে।','<span class="hk">শর্ত</span> (৭০.৩৫) · <span class="hk">১ বিলিয়ন টোকেন</span> (৭১.৬৮) · <span class="hk">রেফারেল লিংক</span> (৭৩.৬৪) · <span class="hk">ZW3CFJ</span> (৭৫.৮৬)','কাউন্টার ০ থেকে 1,000,000,000-এ ঘুরে ওঠে। একটা কমেন্ট কার্ডে পিন গেঁথে যায়। “কোডটা” বলতেই কুপন কার্ড আসে: ZW3CFJ, ছেঁড়া কুপনের মতো কিনারা।','কাউন্টারের ঘরগুলো ঘুরে ঘুরে থামে। পিন ঢোকে ধাক্কা দিয়ে।','কুপন ছোট হয়ে মাসকটের হাতে চলে যায়।','মেকানিক্যাল কাউন্টারের টিকটিক, পিন গাঁথার ধপ, কুপন ছেঁড়ার শব্দ।'],
+[14,'১:১৭–১:২১.৩','হ্যাঁ, এইটা করলে আমিও কিছু টোকেন পাব, লুকানোর কিছু নাই। মিলেমিশে খাইতে ক্ষতি কী!','<span class="hk">আমিও</span> (৭৮.২৫) · <span class="hk">লুকানোর কিছু নাই</span> (৭৯.২৩) · সংলাপ: <span style="font-family:Q;color:var(--coral)">মিলেমিশে খাইতে ক্ষতি কী!</span> (৮০.২৩)','দুইটা মাসকট একটা প্লেটের টোকেন-কয়েন ভাগ করে নেয়। শেষ লাইনটা কোরাল রঙে, Q ফন্টে, শব্দ ধরে ধরে লেখা হয়।','“লুকানোর কিছু নাই”-তে মাসকট হাত তুলে দেখায়। শেষ লাইনে হাসি।','এন্ড কার্ডে নরম ডিসলভ।','শেষ লাইনের ঠিক আগে (৭৯.৯ সে) মিউজিক পুরো থামে। “কী!”-র পর ছোট মজার স্টিং।'],
+[15,'১:২১.৩–১:২৫','(ভয়েস নেই)','<span class="hk">লিংক পিন কমেন্টে</span> · <span class="hk">কোড ZW3CFJ</span>','“সোহানুর রহমান”, নিচে বাটন “লিংক পিন কমেন্টে” আর কুপন “কোড ZW3CFJ”। মাসকট হাত নাড়ে।','বাটন একবার পালস করে।','শেষ।','মিউজিকের ছোট শেষ নোট, বাটন পালসে একটা টিক।']
+];
+document.getElementById('scenes').innerHTML=S.map(s=>{const k=s[0]==10,t=s[0]==7;
+return `<article class="sc${k?' key':''}${t?' turn':''}"><div class="fr"><svg viewBox="0 0 160 200">${fr[s[0]]}</svg></div><div>
+<div class="tc">দৃশ্য ${s[0].toLocaleString('bn')} · ${s[1]}${t?'<span class="tag t">মোড় ঘোরানো দৃশ্য</span>':''}${k?'<span class="tag k">কী-মোমেন্ট</span>':''}</div>
+<div class="vo">${s[2]}</div><dl><dt>হুক</dt><dd>${s[3]}</dd><dt>ভিজ্যুয়াল</dt><dd>${s[4]}</dd><dt>মোশন</dt><dd>${s[5]}</dd><dt>ট্রানজিশন</dt><dd>${s[6]}</dd><dt>সাউন্ড</dt><dd>${s[7]}</dd></dl></div></article>`}).join('');
+
+const fx=[['০:০৪','কার্ড গাদা হওয়া','কাগজে-টোকা (Freesound CC0)'],['০:০৯.৬','কয়েন পড়ে গড়ানো','কয়েন ড্রপ'],['০:১২','দামের ট্যাগ','ছোট ঘণ্টার টুং'],['০:১৪.৭','“সম্ভব না” স্ট্যাম্প','রাবার স্ট্যাম্প'],['০:১৯–২১','তিনটা টাইল','UI পপ (৩টা, সুর ওঠে)'],['০:২৬.৬','VPN কানেক্ট','বাটন ক্লিক + কানেক্ট চাইম'],['০:৩০','muse.ai টাইপ','কি-বোর্ড (প্রতি অক্ষরে)'],['০:৩৫, ০:৩৯','টিক / ক্রস','টিং / ছোট বাজার'],['০:৪৫.২','লাল দেয়াল নামা','ধাতব শাটার + তালা'],['০:৪৬.৮','SKIP স্ট্যাম্প','ভারী স্ট্যাম্প'],['০:৪৯.৬','সেটিংস ক্লিক','মাউস ক্লিক'],['০:৫৫.৫','VPN অফ','একটা ভারী সুইচ, তারপর নীরবতা'],['০:৬৪.৪','SMS আসা','ফোন ভাইব্রেট'],['০:৬৫','OTP ছয় ঘর','ছয়টা কি-টিক'],['০:৬৮.৯','Active','কনফেটি পপ + চাইম'],['০:৭১.৭','বিলিয়ন কাউন্টার','মেকানিক্যাল কাউন্টার'],['০:৭৩.৬','পিন গাঁথা','পুশপিন ধপ'],['০:৭৯.৯','শেষ লাইনের আগে','সব শব্দ বন্ধ']];
+document.getElementById('sfx').innerHTML=fx.map(f=>`<tr><td class="n">${f[0]}</td><td>${f[1]}</td><td>${f[2]}</td></tr>`).join('');
+}
+</script>
+</body>
+</html>
