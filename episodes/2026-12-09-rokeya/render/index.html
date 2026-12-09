@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="utf-8"><title>রোকেয়া</title>
+<style>
+@font-face{font-family:LP;src:url(fonts/LiSubhaLetterpress.ttf)}
+@font-face{font-family:SA;src:url(fonts/ShohidAbuSayed.woff2)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#000}
+#stage{position:relative;width:1080px;height:1350px;overflow:hidden}
+#bg,#scene,#grain,#brand,#loop{position:absolute;inset:0}
+#grain{pointer-events:none;mix-blend-mode:overlay;opacity:.14;background-size:540px 540px}
+#brand{left:56px;top:58px;right:auto;bottom:auto;font:400 34px LP;white-space:nowrap}
+#brand:before{content:"";display:inline-block;width:12px;height:12px;background:#c8372d;margin-right:12px;vertical-align:4px}
+</style></head>
+<body><div id="stage"><div id="bg"></div><div id="scene"></div><div id="loop"></div><div id="grain"></div><div id="brand">সোহানুর রহমান</div></div>
+<script src="words.js"></script>
+<script>const END=491.5;</script>
+<script src="lib.js"></script>
+<script src="scenes.js"></script>
+<script>
+const KEY_A=401.30,KEY_B=402.30;           // 1 s total freeze after "গেছে।"
+// grain tile
+(function(){const c=document.createElement('canvas');c.width=c.height=270;const g=c.getContext('2d'),im=g.createImageData(270,270),r=rng(5);
+ for(let i=0;i<im.data.length;i+=4){const v=r()*255;im.data[i]=im.data[i+1]=im.data[i+2]=v;im.data[i+3]=255}g.putImageData(im,0,0);
+ document.getElementById('grain').style.backgroundImage=`url(${c.toDataURL()})`;})();
+function sceneIdx(t){for(let i=0;i<SC.length;i++)if(t>=SC[i].a&&t<SC[i].b)return i;return -1}
+function wrap(s,t,op=1){const k=clamp((t-s.a)/Math.max(1,s.b-s.a));
+ return `<div style="position:absolute;inset:0;opacity:${op};transform:scale(${(1+.018*k).toFixed(4)});transform-origin:50% 45%">${s.f(t)}</div>`}
+/* hold: while a new scene has nothing on screen yet, the previous scene stays (and its act colours) */
+function holdInfo(t){const i=sceneIdx(t);if(i<1)return {i,hold:false};const s=SC[i],he=(s.fc??s.a)-.1;
+ if(t>=he||he-s.a<.25||i===33||i===34)return {i,hold:false};
+ const same=act(s.a)===act(SC[i-1].b-.01);return {i,hold:true,he,same}}
+function compose(t){const h=holdInfo(t);if(h.i<0)return '';const s=SC[h.i];
+ if(!h.hold)return wrap(s,t);
+ const op=h.same?1-seg(t,h.he-.3,h.he):1;return wrap(SC[h.i-1],t,op)+wrap(s,t)}
+function actAt(t){const h=holdInfo(t);return h.hold&&!h.same?act(SC[h.i-1].b-.01):act(t)}
+window.renderAt=function(t){
+ let tf=t;const frozen=t>=KEY_A&&t<KEY_B;if(frozen)tf=KEY_A;
+ const a=actAt(tf);
+ document.getElementById('bg').style.background=a.bg;
+ document.getElementById('scene').style.color=a.fg;
+ document.getElementById('scene').innerHTML=compose(tf);
+ const dark=a.bg!==C.paper&&a.bg!==C.warm||darkScene(tf);
+ document.getElementById('brand').style.color=dark?C.paper:C.ink;
+ document.getElementById('brand').style.opacity=(t>=485.6&&t<487.1)?0:.92;
+ const f=Math.floor(tf*30);const r=rng(f+1);
+ document.getElementById('grain').style.backgroundPosition=`${Math.floor(r()*270)}px ${Math.floor(r()*270)}px`;
+ const lp=seg(t,END-.6,END);
+ const L=document.getElementById('loop');
+ if(lp>0){L.style.background=C.navy;L.innerHTML=SC[0].f(0);L.style.opacity=lp;}else{L.innerHTML='';L.style.opacity=0;}
+};
+function darkScene(t){return typeof DARK!=='undefined'&&DARK.some(([a,b])=>t>=a&&t<b)}
+/* first moment each scene shows something visible */
+function measureFC(){const box=document.getElementById('scene');
+ for(const s of SC){s.fc=s.a;for(let t=s.a;t<Math.min(s.b,s.a+6);t+=1/30){box.innerHTML=s.f(t);let ok=false,area=0;
+  for(const el of box.querySelectorAll('img,svg,div')){if(el.tagName==='DIV'&&!([...el.childNodes].some(n=>n.nodeType===3&&n.textContent.trim())))continue;
+   const r=el.getBoundingClientRect();if(r.width<4||r.height<4)continue;let o=1,e=el;while(e&&e!==box){o*=+getComputedStyle(e).opacity;e=e.parentElement}
+   if(o>.35){area+=Math.min(r.width,1080)*Math.min(r.height,1350);if(area>3000){ok=true;break}}}
+  if(ok){s.fc=t;break}}}
+ box.innerHTML='';window.FC=SC.map(s=>+(s.fc-s.a).toFixed(2));}
+window.ready=Promise.all(['LP','SA'].map(f=>document.fonts.load(`40px ${f}`,'অআকখ'))).then(()=>document.fonts.ready)
+ .then(()=>Promise.all([...new Set([...document.querySelectorAll('img')].map(i=>i.src))]))
+ .then(()=>{ // preload every image used
+   const srcs=new Set();for(const s of SC){for(const tt of [s.a+.01,(s.a+s.b)/2,s.b-.05]){try{const h=s.f(tt);for(const m of h.matchAll(/src="([^"]+)"/g))srcs.add(m[1])}catch(e){}}}
+   return Promise.all([...srcs].map(u=>new Promise(r=>{const i=new Image();i.onload=i.onerror=r;i.src=u;window.__imgs=(window.__imgs||[]).concat(i)})));}).then(measureFC);
+</script></body></html>
