@@ -36,3 +36,21 @@
 - করিমুন্নেসা খানম, ইব্রাহিম সাবের (রোকেয়ার ভাই), অমলেন্দু দে-র মুক্ত ছবি
 - সাখাওয়াত হোসেনের একক ছবি (রোকেয়ার সঙ্গে যুগল ছবি আছে)
 - 'নবনূর' ১৯০৪, 'মতিচূর', 'সুলতানাস ড্রিম' প্রথম সংস্করণের প্রচ্ছদ
+
+## লাইসেন্স যাচাই (৯ ডিসেম্বর ২০২৬, কমন্স ফাইল-পাতার উইকিটেক্সট থেকে)
+| ভিডিওতে ব্যবহৃত | কমন্স ফাইল | লাইসেন্স | লেখক/আলোকচিত্রী |
+|---|---|---|---|
+| photo/tomb.jpg | Tomb_of_Begum_Rokea_04.jpg | CC BY-SA 4.0 | Pinakpani |
+| photo/payra1.jpg | বেগম_রোকেয়ার_পৈতৃক_বাড়ির_একাংশ.jpg | CC BY 4.0 | মো. মাহমুদুল আলম |
+| photo/nabila.jpg | Nabila_Idris.jpg | CC BY 4.0 | Press Information Department |
+| photo/sakhawat_school.jpg | Sakhawat_Memorial_Govt._Girls'_High_School.jpg | CC BY-SA 3.0 | Anupamdutta73 |
+| photo/ru_gate.jpg | Main_gate_of_university_of_rajshahi_(cropped).jpg | CC BY-SA 4.0 | Masum-al-hasan |
+| photo/rokeya_hall.jpg | Rokeya_Hall_7th_March_bhaban.jpg | CC BY-SA 4.0 | Nurunnaby Chowdhury |
+| photo/bru.jpg | Campus_of_Begum_Rokeya_University,_Rangpur.jpg | CC BY-SA 3.0 / GFDL | Bishalprantoroy |
+
+ভিডিওতে ব্যবহার হয়নি: rokeya3, payra2, payra3, shamsun_hall।
+হুমায়ুন আজাদ ও শাহ আবদুল হান্নানের ছবি বাংলা উইকিপিডিয়ার "ন্যায্য ব্যবহার" ফাইল: মুক্ত লাইসেন্স নয়; ভাষ্য/সমালোচনার প্রসঙ্গে ছোট আকারে ব্যবহৃত।
+
+## শব্দ
+- সংগীত: কোডে তৈরি (কোনো রেকর্ডেড সংগীত নয়)।
+- সাউন্ড ইফেক্ট: Freesound.org, সব CC0 — তালিকা `out/mix.credits.txt` ও `final/publish_text.md`-এ।
