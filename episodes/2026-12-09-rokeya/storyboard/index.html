@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>রোকেয়া: পড়া হয় না — স্টোরিবোর্ড</title>
+<meta name="claude:search" content="A storyboard for a Bangla documentary motion-graphics video about how Begum Rokeya is judged from a cropped screenshot. It lists the story analysis, a fact-check table with sources, scene-by-scene timings, the visual style, sound plan and an asset list. Dark navy and letterpress paper look.">
+<style>
+/* VOICE: a sober documentary producer's dossier, critical but careful.
+   IDEA: a press file — letterpress proofs, newspaper cuttings, red editor's marks on dark navy.
+   PICTURE: a cropped 1904 page whose crop marks open to reveal the full paragraph.
+   COLOUR and TYPE: navy #0d1730 ground, paper #efe6d2, ink red #c8372d; Li Subha Letterpress for titles, Shohid Abu Sayed for body.
+   LAYOUT: one column of bands; tables stack on phones. */
+@font-face{font-family:LP;src:url(fonts/LiSubhaLetterpress.ttf)}
+@font-face{font-family:SA;src:url(fonts/ShohidAbuSayed.woff2)}
+:root{color-scheme:light dark;--bg:light-dark(#efe6d2,#0d1730);--ink:light-dark(#1b1a17,#efe6d2);--mute:light-dark(#5b5546,#a9b3c9);--card:light-dark(#f7f1e3,#14213f);--line:light-dark(#d6cbb2,#24345c);--red:#c8372d;--ok:light-dark(#2f6b3a,#7cc88a);--warn:light-dark(#9a6a00,#f0b84a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 SA,"Noto Sans Bengali",sans-serif;overflow-x:clip}
+.band{padding:clamp(26px,4vw,56px) max(5vw,16px);max-width:1180px;margin:auto}
+h1,h2,h3{font-family:LP,SA,serif;font-weight:400;line-height:1.15;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(34px,6vw,58px)}h2{font-size:clamp(26px,3.4vw,36px);border-bottom:2px solid var(--red);padding-bottom:.2em;margin-top:.4em}h3{font-size:22px}
+p{max-width:72ch}.mute{color:var(--mute)}.red{color:var(--red)}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:32px;align-items:center}
+.proof{background:#efe6d2;color:#1b1a17;padding:26px 24px;font-family:LP,serif;font-size:19px;line-height:1.75;position:relative;box-shadow:0 14px 40px rgba(0,0,0,.35);transform:rotate(-1.2deg)}
+.proof .dim{opacity:.28}.proof mark{background:none;color:#1b1a17;outline:3px solid var(--red);outline-offset:3px}
+.proof small{display:block;font-family:SA;font-size:13px;margin-top:10px;color:#6a604c}
+.crop{position:absolute;width:22px;height:22px;border:3px solid var(--red)}
+.k{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}.k span{background:var(--card);border:1px solid var(--line);padding:6px 12px;border-radius:6px;font-size:15px}
+.scroll{overflow-x:auto;display:flex;gap:14px;padding-bottom:6px;position:sticky;top:0;background:var(--bg);z-index:2;padding-top:8px;font-size:15px}
+.scroll a{color:var(--ink);white-space:nowrap}
+table{border-collapse:collapse;width:100%;font-size:15.5px;margin:10px 0 20px}th,td{border-bottom:1px solid var(--line);padding:9px 8px;vertical-align:top;text-align:start}th{font-weight:700;color:var(--mute);font-size:14px}
+td.t{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--mute)}
+.ok{color:var(--ok);font-weight:700}.wa{color:var(--warn);font-weight:700}.no{color:var(--red);font-weight:700}
+.hook{font-family:LP,serif;font-size:18px;color:var(--red)}
+.box{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--red);padding:16px 18px;margin:14px 0;border-radius:4px}
+.sw{display:flex;gap:12px;flex-wrap:wrap}.sw div{width:110px;height:70px;border-radius:6px;display:flex;align-items:flex-end;padding:6px;font-size:13px;color:#fff;border:1px solid var(--line)}
+.spec{background:#0d1730;color:#efe6d2;padding:26px;border-radius:6px}.spec .a{font-family:LP;font-size:clamp(34px,6vw,64px);line-height:1.1}.spec .b{font-family:SA;font-size:22px;margin-top:10px}
+ol li,ul li{margin:.25em 0}
+@media(max-width:700px){.hero{grid-template-columns:1fr}table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mute);font-size:12.5px}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
+
+<div class="band hero">
+ <div>
+  <p class="mute">স্টোরিবোর্ড · সোহানুর রহমান · ৯ ডিসেম্বর ২০২৬</p>
+  <h1>পদক দিতে জানি, পড়তে জানি না</h1>
+  <p>বেগম রোকেয়াকে নিয়ে ক্রপ করা স্ক্রিনশটের রায় বনাম তাঁর পুরো লেখা: সমালোচনামূলক ডকুমেন্টারি মোশন গ্রাফিক্স।</p>
+  <div class="k"><span>৪:৫ · ১০৮০×১৩৫০</span><span>৮:০৫ ভয়েস + ৬ সেকেন্ড শেষ</span><span>৩০ fps</span><span>১১৫৭টা শব্দের টাইমিং</span><span>৬টা অঙ্ক · ৩৫টা সিন</span></div>
+ </div>
+ <div class="proof"><span class="crop" style="left:-8px;top:52px;border-right:0;border-bottom:0"></span><span class="crop" style="right:-8px;bottom:58px;border-left:0;border-top:0"></span>
+  <span class="dim">কোনো ভগ্নী মস্তক উত্তোলন করিয়াছেন, অমনি ধর্মের দোহাই বা শাস্ত্রের বচন-রূপ অস্ত্রাঘাতে তাঁহার মস্তক চূর্ণ হইয়াছে।</span>
+  <mark>আমাদিগকে অন্ধকারে রাখিবার জন্যে পুরুষগণ এই ধর্মগ্রন্থগুলি ইশ্বরের আদেশ বলিয়া প্রচার করিয়াছেন। এই ধর্মগ্রন্থগুলি পুরুষরচিত বিধিব্যবস্থা ভিন্ন কিছুই নহে।</mark>
+  <span class="dim">মুনিদের বিধানে যে কথা শুনিতে পান, কোনো স্ত্রী-মুনির বিধানে হয়ত তাঁহার বিপরীত নিয়ম দেখিতে পাইতেন।</span>
+  <small>“আমাদের অবনতি”, নবনূর, ভাদ্র ১৩১১ (১৯০৪)। লাল দাগটা ক্রপ; ঝাপসা অংশটা যা বাদ পড়ে। ভিডিওর মূল মোটিফ এটাই।</small></div>
+</div>
+
+<div class="band" style="padding-top:0"><nav class="scroll"><a href="#story">গল্প</a><a href="#facts">তথ্য যাচাই</a><a href="#acts">অঙ্ক ও সিন</a><a href="#key">মূল মুহূর্ত</a><a href="#look">ভিজ্যুয়াল</a><a href="#sound">সাউন্ড</a><a href="#assets">ছবি ও পেপারকাট</a><a href="#ask">আপনার সিদ্ধান্ত</a></nav></div>
+
+<section class="band" id="story">
+<h2>গল্পটা ভেঙে দেখা</h2>
+<div class="box"><b>এক লাইনে থিম:</b> আমরা রোকেয়াকে পদক দিই, ফতোয়া দিই, কালো রঙ মারি — শুধু তাঁর বই খুলে পড়ি না।</div>
+<p><b>মূল দ্বন্দ্ব:</b> দুই শত্রু পক্ষ (“ধর্মভাঙা বিপ্লবী” বনাম “মুরতাদ”) একই অস্ত্র ব্যবহার করে: ১৯০৪-এর একটা প্রবন্ধের ক্রপ করা দুইটা লাইন। বিপরীতে দাঁড়ায় পুরো পাঠ: একই প্যারার “মুনি” শব্দ, মতিচূরে রোকেয়ার নিজের কাটছাঁট, পরের লেখা, আর তাঁর জীবন।</p>
+<p><b>মোড়:</b> ১১০.১ সেকেন্ডে “স্ক্রিনশটটা কোথা থেকে ক্রপ করা হইছে” — ক্রপ ফ্রেমটা খুলে যায়, পুরো পাতা দেখা যায়। দ্বিতীয় মোড় ৪৩৪.১ সেকেন্ডে “সমস্যাটা আমাদের” — ক্রপ ফ্রেম ঘুরে দর্শকের দিকে আসে: ফোনের কালো স্ক্রিনে দর্শকের নিজের প্রতিফলনের জায়গা।</p>
+<p><b>শুরু আর শেষের মোটিফ:</b> শুরু হয় কালো রঙে লেপা দেয়ালচিত্রের মুখ দিয়ে। শেষে সেই কালো রঙ গলে কালি হয়ে একটা বইয়ের পাতায় নামে, বইটা খোলে। শেষ শব্দের পর ১.৫ সেকেন্ড কালো পর্দা, তারপর এন্ড কার্ড। শেষ ফ্রেম আবার কালো দেয়ালচিত্রে মেশে, তাই রিলটা লুপ হয়।</p>
+</section>
+
+<section class="band" id="facts">
+<h2>তথ্য যাচাই</h2>
+<p>প্রতিটা তথ্য সংবাদপত্র, রোকেয়ার মূল লেখা বা প্রকাশিত বইয়ের সাথে মিলিয়েছি। <span class="ok">মিলেছে</span> মানে উৎসে হুবহু পাওয়া গেছে। <span class="wa">আংশিক</span> মানে উৎসে আছে কিন্তু স্ক্রিপ্টের কথার সাথে পুরো মেলে না। <span class="no">পাইনি</span> মানে অনলাইনে কোনো নির্ভরযোগ্য উৎস পাইনি — ভিডিওতে বসানোর আগে আপনার উৎস দরকার।</p>
+<div class="box"><b>সবচেয়ে বড় ঝুঁকি দুটো:</b><br>১. <b>“God Gives, Man Robs”</b>: The Daily Star-এর পুনর্মুদ্রণ বলছে লেখাটা প্রথম ছাপা হয় <i>The Mussalman</i>-এ, ১০ ফেব্রুয়ারি ১৯১১; উইকিপিডিয়া বলছে ১৯২৭। আর পুরো লেখাটা পড়ে “দশ মাস না পাঁচ মাস” বা “বুকের দুধ অর্ধেক” যুক্তিটা পাইনি। ভয়েসে এটা ১৮৭–২০৩ সেকেন্ডে আছে। এর উৎস না পেলে স্ক্রিনে এই যুক্তির কোনো উদ্ধৃতি দেখাব না; শুধু যা যাচাই হয়েছে সেটুকু দেখাব।<br>২. <b>“ধ্বংসের পথে বঙ্গীয় মুসলিম” (১৯৩১), “রাহে নাজাত”, “সোনাভানের পুঁথি”</b>: অনলাইনে কোনো উৎসে পাইনি। রোকেয়া রচনাবলীর পাতার ছবি পেলে সেটাই পেপারকাট হিসেবে বসাব।</div>
+<table class="stack"><thead><tr><th>সময়</th><th>স্ক্রিপ্টের দাবি</th><th>ফল</th><th>উৎস ও মন্তব্য</th></tr></thead><tbody>
+<tr><td class="t">০:০৪</td><td>নভেম্বর ২০২৪, শামসুন নাহার হলে রোকেয়ার দেয়ালচিত্রের মুখে কালো রং; শিক্ষার্থী ক্ষমা চায়</td><td class="ok">মিলেছে</td><td><a href="https://www.dhakatribune.com/bangladesh/365735/begum-rokeya-graffiti-defaced-du-student">Dhaka Tribune, ২০ নভেম্বর ২০২৪</a>; হল প্রভোস্ট জানান শিক্ষার্থী ক্ষমা চেয়েছেন। পরদিন শিক্ষার্থীরা ছবিটা ঠিক করেন (<a href="https://www.dhakatribune.com/bangladesh/dhaka/365750/du-students-restore-defaced-graffiti-of-begum">Dhaka Tribune</a>)।</td></tr>
+<tr><td class="t">০:১৪</td><td>৯ ডিসেম্বর ২০২৫, চার নারীর হাতে রোকেয়া পদক</td><td class="ok">মিলেছে</td><td><a href="https://bangla.thedailystar.net/news/bangladesh/news-721456">ডেইলি স্টার বাংলা</a>, <a href="https://www.banglatribune.com/national/925704/%E0%A6%AC%E0%A7%87%E0%A6%97%E0%A6%AE-%E0%A6%B0%E0%A7%8B%E0%A6%95%E0%A7%87%E0%A7%9F%E0%A6%BE-%E0%A6%AA%E0%A6%A6%E0%A6%95-%E0%A6%AA%E0%A7%87%E0%A6%B2%E0%A7%87%E0%A6%A8-%E0%A6%9A%E0%A6%BE%E0%A6%B0-%E0%A6%AC%E0%A6%BF%E0%A6%B6%E0%A6%BF%E0%A6%B7%E0%A7%8D%E0%A6%9F-%E0%A6%A8%E0%A6%BE%E0%A6%B0%E0%A7%80">বাংলা ট্রিবিউন</a>: রুভানা রাকিব, কল্পনা আক্তার, নাবিলা ইদ্রিস, ঋতুপর্ণা চাকমা; প্রধান উপদেষ্টা পদক তুলে দেন।</td></tr>
+<tr><td class="t">০:১৯</td><td>রাবির পদার্থবিজ্ঞান বিভাগের সহযোগী অধ্যাপক, ক্যাপশন “আজ মুরতাদ কাফির বেগম রোকেয়ার জন্মদিন”</td><td class="ok">মিলেছে</td><td><a href="https://www.prothomalo.com/bangladesh/district/v0yft2urj1">প্রথম আলো</a>, <a href="https://bangla.bdnews24.com/samagrabangladesh/e0f453a40caa">বিডিনিউজ২৪</a>, <a href="https://www.ittefaq.com.bd/765321">ইত্তেফাক</a>। পত্রিকায় নাম “খোন্দকার মাহমুদুল হাসান”; স্ক্রিপ্টের “মুহাম্মদ” অংশটা পত্রিকায় পাইনি।</td></tr>
+<tr><td class="t">০:৩৩</td><td>“সত্যতা যাচাই করতে চাইলে ভালো আলেমের কাছে”</td><td class="ok">মিলেছে</td><td>বিডিনিউজ২৪: “আমার বক্তব্যের সত্যতা যাচাই করতে চাইলে কোনো ভালো আলেমের কাছে জানতে পারেন।”</td></tr>
+<tr><td class="t">০:৪১</td><td>২০২৬-এ ১৪৬তম জন্মদিন, ৯৪তম মৃত্যুবার্ষিকী</td><td class="ok">মিলেছে</td><td>২০২৫-এ ছিল ১৪৫তম ও ৯৩তম (ইত্তেফাক, আইটিভি)।</td></tr>
+<tr><td class="t">১:১৩</td><td>১৯০৪, নবনূর, “আমাদের অবনতি”; ২৪ বছর বয়স</td><td class="ok">মিলেছে</td><td>হুমায়ুন আজাদ, “নারী”, অধ্যায় ২১: “(নবনূর : ১৩১১, ভাদ্র)”; বাংলা উইকিপিডিয়া: নবনূর, আগস্ট-সেপ্টেম্বর ১৯০৪। জন্ম ১৮৮০।</td></tr>
+<tr><td class="t">১:২২</td><td>১৯০৩, ব্রাহ্মসমাজের “মহিলা” পত্রিকায় “অলঙ্কার না Badge of Slavery?”</td><td class="no">পাইনি</td><td>“মহিলা” পত্রিকায় রোকেয়া লিখতেন (ইংরেজি উইকিপিডিয়া), কিন্তু এই শিরোনাম আর সাল কোথাও পাইনি। উৎস দরকার।</td></tr>
+<tr><td class="t">১:২৮</td><td>ধর্মগ্রন্থ “ঈশ্বরের আদেশপত্র”, “পুরুষ-রচিত বিধি-ব্যবস্থা”</td><td class="ok">মিলেছে</td><td>বাংলা উইকিপিডিয়ার উদ্ধৃতি, আর আজাদের “নারী”-তে হুবহু।</td></tr>
+<tr><td class="t">১:৩৮</td><td>হুমায়ুন আজাদ রোকেয়াকে বলছেন “মূর্তিভাঙা”</td><td class="wa">আংশিক</td><td>আজাদ রোকেয়াকে নয়, <b>প্রবন্ধটাকে</b> বলেছেন: “১৯০৪-এ বেরোয় রোকেয়ার মূর্তিভাঙা প্রবন্ধ ‘আমাদের অবনতি’”। স্ক্রিনে হুবহু এই লাইনটা দেখাব।</td></tr>
+<tr><td class="t">১:৫২</td><td>একই প্যারায় “মুনি”, “স্ত্রী-মুনি”</td><td class="ok">মিলেছে</td><td>“মুনিদের বিধানে যে কথা শুনিতে পান, কোনো স্ত্রী-মুনির বিধানে হয়ত তাঁহার বিপরীত নিয়ম দেখিতে পাইতেন।” (বাংলা উইকিপিডিয়া)</td></tr>
+<tr><td class="t">২:২০</td><td>মতিচূরে “স্ত্রীজাতির অবনতি” নামে ছাপার সময় ধর্মগ্রন্থের অংশ বাদ</td><td class="ok">মিলেছে</td><td>মতিচূরের পাঠে অংশটা নেই, পাদটীকায় লেখা: “কিন্তু এস্থলে আমরা ধর্মগ্রন্থের কোন মতামত লইয়া আলোচনা করিব না” (<a href="https://www.ebanglalibrary.com/lessons/%e0%a6%b8%e0%a7%8d%e0%a6%a4%e0%a7%8d%e0%a6%b0%e0%a7%80%e0%a6%9c%e0%a6%be%e0%a6%a4%e0%a6%bf%e0%a6%b0-%e0%a6%85%e0%a6%ac%e0%a6%a8%e0%a6%a4%e0%a6%bf/">ইবাংলা লাইব্রেরি</a>)। মতিচূর ১ম খণ্ড: উইকিপিডিয়া ১৯০৪, আজাদ ১৯০৫।</td></tr>
+<tr><td class="t">২:৪১</td><td>“একশ বাইশ বছর পর”</td><td class="wa">আংশিক</td><td>১৯০৪ থেকে আজ ২০২৬ = ১২২ বছর ঠিক। শিক্ষকের পোস্ট ২০২৫-এ, তখন ছিল ১২১। “আজকের হিসাবে” ধরলে ঠিক।</td></tr>
+<tr><td class="t">২:৫৬</td><td>“God Gives, Man Robs”, ১৯২৭; পাঁচ মাস/দুধ অর্ধেক যুক্তি</td><td class="no">পাইনি</td><td>উপরে বড় ঝুঁকি ১ দেখুন। <a href="https://www.thedailystar.net/node/59436">The Daily Star-এর পুরো পাঠ</a> (The Mussalman, ১০ ফেব্রুয়ারি ১৯১১)। লেখায় আছে: “Our great Prophet has said…”, “Can they quote from the holy Quran or Hadis any injunction prohibiting women from obtaining knowledge?”</td></tr>
+<tr><td class="t">৩:৩৪</td><td>১৯২৬, কলকাতা, বঙ্গীয় নারী শিক্ষা সম্মেলনে সভাপতির ভাষণ</td><td class="wa">আংশিক</td><td>ইংরেজি উইকিপিডিয়া ও একটি আর্কাইভ: ১৯২৬ (“First Bengal Women's Education Conference”); বাংলা উইকিপিডিয়া: ফেব্রুয়ারি ১৯২৭। ভাষণের যে কথাগুলো স্ক্রিপ্টে আছে, তার হুবহু পাঠ পাইনি।</td></tr>
+<tr><td class="t">৩:৫৮</td><td>১৯৩১, “ধ্বংসের পথে বঙ্গীয় মুসলিম”; “রাহে নাজাত”, “সোনাভানের পুঁথি”</td><td class="no">পাইনি</td><td>উপরে বড় ঝুঁকি ২ দেখুন।</td></tr>
+<tr><td class="t">৪:২৯</td><td>১৯৩১, “অবরোধবাসিনী”; ৪৭টা সত্য ঘটনা; আগুন; স্টেশন প্ল্যাটফর্ম</td><td class="wa">আংশিক</td><td>১৯৩১ মিলেছে (উইকিপিডিয়া)। ৪৭ সংখ্যা আর ঘটনা দুটো কোনো উৎসে পাইনি; বইয়ের পাতা পেলে সেটাই দেখাব।</td></tr>
+<tr><td class="t">৪:৪২</td><td>“বোরকা” প্রবন্ধ: উন্নতি কি বোরকার বাইরেই; মেমদের হ্যাট</td><td class="ok">মিলেছে</td><td>“উন্নতি জিনিষটা কি ? তাহা কি কেবল বোরকার বাহিরেই থাকে?”; “ইংরাজ মহিলাদের প্রকাণ্ড প্রকাণ্ড হ্যাট অপেক্ষা আমাদের বোরকা অধিক ভারী নহে।” (<a href="https://www.ebanglalibrary.com/lessons/%e0%a6%ac%e0%a7%8b%e0%a6%b0%e0%a6%95%e0%a6%be/">মতিচূর</a>)</td></tr>
+<tr><td class="t">৪:৫৬</td><td>সারা জীবন বোরকা; ছাত্রীদের ঢাকা গাড়ি; ১৯১৬ আঞ্জুমান-এ-খাওয়াতিন-এ-ইসলাম; মিটিং কোরআন তেলাওয়াত দিয়ে শুরু</td><td class="wa">আংশিক</td><td>১৯১৬ আর সংগঠনের নাম মিলেছে (উইকিপিডিয়া)। বাকি তিনটা পাইনি।</td></tr>
+<tr><td class="t">৫:৩৬</td><td>১৮৮০ পায়রাবন্দ; ভাই ইব্রাহিম সাবের, বোন করিমুন্নেসা; ১৮৯৮ বিয়ে</td><td class="ok">মিলেছে</td><td>উইকিপিডিয়া (বাংলা ও ইংরেজি): ১৬ বছর বয়সে, ৩৮ বছরের সাখাওয়াত হোসেনের সাথে।</td></tr>
+<tr><td class="t">৫:৫৭</td><td>১৯০৫ “সুলতানাস ড্রিম”; ১৯০৯ স্বামীর মৃত্যু; ১০ হাজার টাকা; পাঁচ মাস পর ৫ ছাত্রী নিয়ে ভাগলপুরে স্কুল</td><td class="wa">আংশিক</td><td>৫ ছাত্রী, পাঁচ মাস পর, ১ অক্টোবর ১৯০৯ মিলেছে। ১০ হাজার টাকা পাইনি।</td></tr>
+<tr><td class="t">৬:১৫</td><td>১৯১১ কলকাতা, সাখাওয়াত মেমোরিয়াল গার্লস স্কুল; ২১ বছর</td><td class="ok">মিলেছে</td><td>১৬ মার্চ ১৯১১, ১৩ নম্বর ওয়ালিউল্লাহ লেন, ৮ জন ছাত্রী (বাংলা উইকিপিডিয়া)। ১৯১১–১৯৩২ = ২১ বছর।</td></tr>
+<tr><td class="t">৬:৩১</td><td>৯ ডিসেম্বর ১৯৩২ মৃত্যু; ভোর সাড়ে পাঁচটা; স্কুলেই; “নারীর অধিকার” অসমাপ্ত</td><td class="wa">আংশিক</td><td>তারিখ আর অসমাপ্ত “নারীর অধিকার” মিলেছে (ইংরেজি উইকিপিডিয়া: “an unfinished essay”)। সময় আর জায়গা পাইনি।</td></tr>
+<tr><td class="t">৬:৪১</td><td>সোদপুর, পানিহাটি; অমলেন্দু দে; ৯ ডিসেম্বর ১৯৯৭ স্মৃতিফলক</td><td class="ok">মিলেছে</td><td>বাংলা উইকিপিডিয়া: “১৯৯৭ সালের ৯ ডিসেম্বর বদরুদ্দীন উমর রোকেয়ার কবরে স্মৃতিফলক উন্মোচন করেন।” কবর পানিহাটি বালিকা উচ্চ বিদ্যালয় প্রাঙ্গণে।</td></tr>
+<tr><td class="t">৬:৫৯</td><td>শাহ আবদুল হান্নান রোকেয়াকে ইসলামি সংস্কারক হিসাবে পড়াতেন</td><td class="no">পাইনি</td><td>উৎস দরকার (তাঁর লেখা বা বক্তৃতার রেফারেন্স)।</td></tr>
+</tbody></table>
+<p class="mute">উৎসের লিংকগুলো ভিডিওর ডেসক্রিপশনেও যাবে। ভয়েসে যা বলা হয়েছে তা বদলাচ্ছি না; যেখানে উৎস নেই, সেখানে স্ক্রিনে উদ্ধৃতি বা পেপারকাট দেখাব না, শুধু ইলাস্ট্রেশন থাকবে।</p>
+</section>
+
+<section class="band" id="acts">
+<h2>অঙ্ক ও সিন</h2>
+<p>সব সময় ভয়েসের শব্দ-টাইমিং থেকে। প্রতিটা সিন শুরু আর শেষ হয় ভয়েসের বিরতিতে। <span class="hook">লাল লেখা</span> = কাইনেটিক হুক শব্দ, ঠিক যে মুহূর্তে বলা হয়।</p>
+
+<h3>অঙ্ক ১ · প্রমাণের ফাইল (০:০০–০:৫৭)</h3>
+<table class="stack"><thead><tr><th>সময়</th><th>ভয়েস</th><th>পর্দায়</th><th>হুক শব্দ</th><th>সাউন্ড</th></tr></thead><tbody>
+<tr><td class="t">০:০০–০:০২.৭</td><td>প্যাটার্ন খেয়াল করছেন?</td><td>কোল্ড ওপেন: কালো রঙে লেপা দেয়ালচিত্রের মুখ, ক্লোজআপ। ক্যালেন্ডারের দুটো “ডিসেম্বর” পাতা লাল কলমে গোল।</td><td class="hook">প্যাটার্ন?</td><td>নিচু ড্রোন শুরু</td></tr>
+<tr><td class="t">০:০৪–০:১৪</td><td>শামসুন নাহার হল, কালো রঙ, ক্ষমা</td><td>Dhaka Tribune-এর আসল পেপারকাট টেপ দিয়ে লাগানো; স্প্রে-ক্যানের কালো দাগ মুখে।</td><td class="hook">কালো রঙ · ক্ষমা</td><td>স্প্রে-ক্যান হিস (দাগ পড়ার ফ্রেমে)</td></tr>
+<tr><td class="t">০:১৪–০:৩২</td><td>৯ ডিসেম্বর ২০২৫: পদক, একই দিনে পোস্ট</td><td>স্প্লিট: বাঁয়ে পদকের সোনালি গোল, ডানে ফোনের ফেসবুক পোস্টের কাটআউট (পত্রিকার ছবি থেকে)। মাঝে তারিখের সিল।</td><td class="hook">পদক · মুরতাদ কাফির</td><td>পদকের ধাতব টুং; সিলের ঠক</td></tr>
+<tr><td class="t">০:৩৩–০:৪০</td><td>“ভালো আলেমের কাছে যাইতে পারেন”</td><td>প্রথম আলো/বিডিনিউজের উদ্ধৃতির পেপারকাট, লাল আন্ডারলাইন।</td><td class="hook">ভালো আলেম</td><td>কলমের খসখস (আন্ডারলাইনে)</td></tr>
+<tr><td class="t">০:৪১–০:৪৮</td><td>আজ ২০২৬, ১৪৬তম জন্মদিন, ৯৪তম মৃত্যুবার্ষিকী</td><td>লেটারপ্রেস তারিখ-স্ট্যাম্প: ৯ ডিসেম্বর ২০২৬। দুইটা সংখ্যা ছাপা হয়।</td><td class="hook">১৪৬ · ৯৪</td><td>লেটারপ্রেস ছাপার ধুপ (প্রতি সংখ্যায়)</td></tr>
+<tr><td class="t">০:৪৯–০:৫৭</td><td>ধর্মীয় বিতর্ক না; স্ক্রিনশট যুগে বই না পড়ে রায়</td><td>বই বন্ধ, তার ওপর ফোন। ফোনের স্ক্রিনশট-ফ্ল্যাশ। শিরোনাম কার্ড: “কেস স্টাডি”।</td><td class="hook">স্ক্রিনশট · রায়</td><td>শাটার ক্লিক (ফ্ল্যাশে)</td></tr>
+</tbody></table>
+
+<h3>অঙ্ক ২ · ক্রপ করা স্ক্রিনশট (০:৫৭–২:৫৫)</h3>
+<table class="stack"><thead><tr><th>সময়</th><th>ভয়েস</th><th>পর্দায়</th><th>হুক শব্দ</th><th>সাউন্ড</th></tr></thead><tbody>
+<tr><td class="t">০:৫৭–১:০২</td><td>যত বেশি তর্ক, তত কম পড়ি</td><td>দুইটা মিটার: তর্ক ওঠে, পড়া নামে।</td><td class="hook">তর্ক ↑ পড়ি ↓</td><td>—</td></tr>
+<tr><td class="t">১:০২–১:১৩</td><td>দুই চরম পক্ষ, একই অস্ত্র</td><td>দুই দিকের কাগজের মুখোশ-সিলুয়েট, মাঝখানে একটা ক্রপ করা কাগজের টুকরো দুই হাতে টানাটানি।</td><td class="hook">বিপ্লবী · মুরতাদ · অস্ত্র একটাই</td><td>কাগজ টানার শব্দ</td></tr>
+<tr><td class="t">১:১৪–১:৩৭</td><td>১৯০৪, নবনূর, আমাদের অবনতি; ঈশ্বরের আদেশপত্র</td><td>নবনূরের পাতা (লেটারপ্রেস রিকনস্ট্রাকশন, “পুনর্নির্মাণ” লেবেল সহ) — উপরের লাল ক্রপ ফ্রেম শুধু দুই লাইনে।</td><td class="hook">১৯০৪ · দুইটা লাইন · আদেশপত্র</td><td>ক্রপ টুলের ক্লিক</td></tr>
+<tr><td class="t">১:৩৮–১:৫২</td><td>আজাদ: মূর্তিভাঙা; শিক্ষক: মুরতাদ; কোথা থেকে ক্রপ?</td><td>একই ক্রপ টুকরো দুই লেবেলে ছাপা হয়। <b>মোড়:</b> “ক্রপ” শব্দে ফ্রেম খুলে পুরো পাতা দেখা যায়।</td><td class="hook">মূর্তিভাঙা · মুরতাদ · ক্রপ</td><td>ক্রপ খোলার কাগজ-স্লাইড</td></tr>
+<tr><td class="t">১:৫২–২:১৫</td><td>একই প্যারায় “মুনি”; মনুসংহিতা; ধর্মের সিল</td><td>“মুনি” শব্দে লাল বৃত্ত। মনুসংহিতা, শাস্ত্র, পুঁথির স্তূপ; ঘরের কোণে মেয়েদের সিলুয়েট, ওপরে সিল পড়ে।</td><td class="hook">মুনি · স্ত্রী-মুনি · সিল</td><td>সিলের ঠক</td></tr>
+<tr><td class="t">২:১৫–২:২০</td><td>দ্বিতীয় ফ্যাক্ট আরও সোজা</td><td>খালি পাতায় “২” সংখ্যা।</td><td class="hook">আরও সোজা</td><td>—</td></tr>
+<tr><td class="t">২:২০–২:৪৮</td><td>মতিচূরে নিজেই বাদ দিলেন; বাতিল ড্রাফট; উদ্দেশ্যমূলক কাটছাঁট</td><td>মতিচূরের পাতা: ওই প্যারা রোকেয়ার নিজের হাতে কাটা (লাল দাগ), পাদটীকাটা হুবহু। শেষে কাঁচি।</td><td class="hook">নিজেই বাদ · বাতিল ড্রাফট · কাটছাঁট</td><td>কলমে কাটা; কাঁচি</td></tr>
+<tr><td class="t">২:৪৮–২:৫৫</td><td>আসল পজিশন: ১৯২৬ আর ১৯২৭</td><td>টাইমলাইন: ১৯০৪ ধূসর হয়ে সরে যায়, ১৯২৬/১৯২৭ জ্বলে।</td><td class="hook">আসল পজিশন</td><td>—</td></tr>
+</tbody></table>
+
+<h3>অঙ্ক ৩ · রোকেয়ার নিজের যুক্তি (২:৫৬–৪:২৩)</h3>
+<table class="stack"><thead><tr><th>সময়</th><th>ভয়েস</th><th>পর্দায়</th><th>হুক শব্দ</th><th>সাউন্ড</th></tr></thead><tbody>
+<tr><td class="t">২:৫৬–৩:০৪</td><td>God Gives, Man Robs</td><td>ইংরেজি শিরোনাম টাইপরাইটারে; নিচে বাংলা অনুবাদ।</td><td class="hook">God Gives, Man Robs · কেড়ে নেয়</td><td>টাইপরাইটারের চাবি (প্রতি অক্ষরে)</td></tr>
+<tr><td class="t">৩:০৪–৩:২৩</td><td>দশ মাস না পাঁচ মাস; দুধ অর্ধেক; আল্লাহ ন্যায়বিচারক</td><td>দাঁড়িপাল্লা: দুই পাশে সমান। <b>উৎস না পেলে কোনো উদ্ধৃতি নয়</b>, শুধু দাঁড়িপাল্লার ইলাস্ট্রেশন।</td><td class="hook">ন্যায়বিচারক</td><td>দাঁড়িপাল্লার ধাতব ক্লিক</td></tr>
+<tr><td class="t">৩:২৪–৩:৩৩</td><td>নাস্তিকের যুক্তি না; পুরুষদের দালালি এক্সপোজ</td><td>দাঁড়িপাল্লার পেছনে একটা মুখোশ পড়ে যায়।</td><td class="hook">দালালি</td><td>মুখোশ পড়ার কাঠের শব্দ</td></tr>
+<tr><td class="t">৩:৩৪–৩:৫৫</td><td>১৯২৬, বঙ্গীয় নারী শিক্ষা সম্মেলন</td><td>সম্মেলনের মঞ্চ, মাইক, পোডিয়ামে পর্দানশীন বক্তার সিলুয়েট।</td><td class="hook">সমান শিক্ষা · কেন যাবে?</td><td>হলরুমের হালকা গুঞ্জন</td></tr>
+<tr><td class="t">৩:৫৬–৪:২৩</td><td>১৯৩১, রাহে নাজাত, সোনাভান; জাল সিল; মিডলম্যান</td><td>বাজারের সস্তা পুঁথির দোকান, পুঁথির গায়ে নকল সিল। চাবুক পড়ে পুঁথির স্তূপে, বইয়ে না।</td><td class="hook">সস্তা পুঁথি · জাল সিল · মিডলম্যান</td><td>চাবুকের শব্দ (একবার)</td></tr>
+</tbody></table>
+
+<h3>অঙ্ক ৪ · পর্দা আর কারাগার (৪:২৩–৫:৩২)</h3>
+<table class="stack"><thead><tr><th>সময়</th><th>ভয়েস</th><th>পর্দায়</th><th>হুক শব্দ</th><th>সাউন্ড</th></tr></thead><tbody>
+<tr><td class="t">৪:২৩–৪:২৬</td><td>বোরকা নিয়া দ্বিমুখী অস্বস্তি</td><td>বোরকার কাপড়ের ভাঁজ, দুই দিকে দুই প্রশ্নবোধক।</td><td class="hook">দ্বিমুখী</td><td>—</td></tr>
+<tr><td class="t">৪:২৭–৪:৪২</td><td>অবরোধবাসিনী, ৪৭টা ঘটনা, আগুন, প্ল্যাটফর্ম</td><td>খাঁচার শিক; ঘরে আগুনের কমলা আলো; স্টেশন প্ল্যাটফর্মে পড়ে থাকা কাপড়ের পুঁটলি।</td><td class="hook">৪৭টা · খাঁচা</td><td>আগুনের ছ্যাঁৎ; দূরের ট্রেনের হুইসেল</td></tr>
+<tr><td class="t">৪:৪২–৪:৫৫</td><td>“বোরকা” প্রবন্ধ: উন্নতি কি বাইরে; মেমদের হ্যাট</td><td>দাঁড়িপাল্লায় একদিকে বিশাল ইংরেজি হ্যাট, অন্যদিকে বোরকা — সমান। মূল লাইনের পেপারকাট।</td><td class="hook">উন্নতি · হ্যাট</td><td>দাঁড়িপাল্লার ক্লিক</td></tr>
+<tr><td class="t">৪:৫৬–৫:১৫</td><td>সারা জীবন বোরকা; গলিতে গলিতে; ঢাকা গাড়ি; ১৯১৬ আঞ্জুমান</td><td>কলকাতার গলির কাটআউট, বোরকা পরা একজন দরজায় দরজায়; ঢাকা ঘোড়ার গাড়ি চলে যায়।</td><td class="hook">গলিতে গলিতে · ১৯১৬</td><td>ঘোড়ার খুরের শব্দ (গাড়ি চলার সময়)</td></tr>
+<tr><td class="t">৫:১৫–৫:৩২</td><td>পর্দা আর কারাগারের পার্থক্য; একশ বছর পরও মানতে পারি না</td><td>একটা পর্দা হাওয়ায় নড়ে; পাশে একটা খাঁচার দরজা বন্ধ হয়। দুইটা শব্দ পাশাপাশি।</td><td class="hook">পর্দা ≠ কারাগার</td><td>লোহার দরজা বন্ধের ধাতব শব্দ</td></tr>
+</tbody></table>
+
+<h3>অঙ্ক ৫ · একটা জীবন (৫:৩২–৬:৫৮)</h3>
+<table class="stack"><thead><tr><th>সময়</th><th>ভয়েস</th><th>পর্দায়</th><th>হুক শব্দ</th><th>সাউন্ড</th></tr></thead><tbody>
+<tr><td class="t">৫:৩২–৫:৪৯</td><td>১৮৮০, পায়রাবন্দ; পর্দা; লুকিয়ে পড়া</td><td>জমিদার বাড়ির কাটআউট; রাতে মোমবাতির আলোয় দুই ভাইবোনের সিলুয়েট, বই।</td><td class="hook">১৮৮০ · লুকায়ে</td><td>মোমবাতির শিখা, ঝিঁঝিঁ</td></tr>
+<tr><td class="t">৫:৪৯–৬:১০</td><td>১৮৯৮ বিয়ে; ১৯০৫ সুলতানাস ড্রিম; ১৯০৯; ১০ হাজার; ৫ জন ছাত্রী</td><td>ভাগলপুর; “Sultana's Dream”-এর পাতা; পাঁচটা ছোট চেয়ার একে একে আসে।</td><td class="hook">১৯০৫ · ৫ জন</td><td>প্রতিটা চেয়ারে কাঠের ঠক</td></tr>
+<tr><td class="t">৬:১১–৬:৩০</td><td>ভাগলপুর ছাড়া; ১৯১১ শূন্য থেকে; ২১ বছর; “ধর্মছাড়া” গালি</td><td>চেয়ারগুলো বাক্সে; কলকাতায় নতুন সাইনবোর্ড: সাখাওয়াত মেমোরিয়াল গার্লস স্কুল।</td><td class="hook">শূন্য · একুশ বছর · ধর্মছাড়া</td><td>সাইনবোর্ড পেরেকে ঠোকা</td></tr>
+<tr><td class="t">৬:৩১–৬:৪১</td><td>৯ ডিসেম্বর ১৯৩২; নারীর অধিকার; অসমাপ্ত</td><td>টেবিল, কলম, অসমাপ্ত বাক্য। <b>মূল মুহূর্ত</b> (নিচে)।</td><td class="hook">অসমাপ্ত</td><td>ঘড়ির টিক → নীরবতা</td></tr>
+<tr><td class="t">৬:৪১–৬:৫৮</td><td>পানিহাটি; হারানো কবর; অমলেন্দু দে; ১৯৯৭ স্মৃতিফলক</td><td>দেশভাগের রেখা মানচিত্রে; ঘাসে ঢাকা জায়গা; স্মৃতিফলক উঠে আসে।</td><td class="hook">হারানো কবর · ১৯৯৭</td><td>কোদালে মাটি; পাথরে ফলক বসার শব্দ</td></tr>
+</tbody></table>
+
+<h3>অঙ্ক ৬ · আয়না (৬:৫৯–৮:০৫)</h3>
+<table class="stack"><thead><tr><th>সময়</th><th>ভয়েস</th><th>পর্দায়</th><th>হুক শব্দ</th><th>সাউন্ড</th></tr></thead><tbody>
+<tr><td class="t">৬:৫৯–৭:১৪</td><td>তিনজন মানুষ, তিনটা আলাদা রোকেয়া</td><td>একই প্রতিকৃতি তিনটা রঙের কাচের পেছনে: সবুজ (সংস্কারক), লাল (বিদ্রোহী), কালো (মুরতাদ)।</td><td class="hook">তিনটা আলাদা রোকেয়া</td><td>কাচ নামানোর তিনটা শব্দ</td></tr>
+<tr><td class="t">৭:১৪–৭:৪২</td><td>সমস্যাটা আমাদের; ফেরেশতা না শয়তান; রেডিমেড বাক্স</td><td><b>দ্বিতীয় মোড়:</b> ক্রপ ফ্রেম ঘুরে দর্শকের দিকে; ফোনের কালো স্ক্রিন। দুইটা বাক্স: “ফেরেশতা” আর “শয়তান”; প্রতিকৃতিটা কোনো বাক্সে ঢোকে না।</td><td class="hook">সমস্যাটা আমাদের · ফেরেশতা · শয়তান · বাক্স</td><td>বাক্সের ঢাকনা বন্ধ হয় না — শুধু কাগজের ঘষা</td></tr>
+<tr><td class="t">৭:৪২–৭:৫৫</td><td>বিশ্ববিদ্যালয়, হল, পদক, আবার কপি-পেস্ট করে কাফির</td><td>নামফলক, পদক, তারপর কপি-পেস্টের কার্সর।</td><td class="hook">পদক দিই · কাফিরও বানাই</td><td>কপি-পেস্টের দুই ক্লিক</td></tr>
+<tr><td class="t">৭:৫৫–৮:০৫</td><td>পদক, ফতোয়া, কালো রঙ জানি; পড়ার সময় হয় না</td><td>হঠাৎ নীরবতা (৭:৫৫)। কালো রঙ গলে কালি হয়ে একটা খোলা বইয়ে নামে। “পড়ার” শব্দে বইয়ের পাতা ওল্টায়।</td><td class="hook">পদক · ফতোয়া · কালো রঙ · পড়ার</td><td>শেষে একটা পিয়ানো নোট</td></tr>
+<tr><td class="t">৮:০৫–৮:০৬.৫</td><td>—</td><td>কালো পর্দা ১.৫ সেকেন্ড।</td><td></td><td>নীরবতা</td></tr>
+<tr><td class="t">৮:০৬.৫–৮:১১</td><td>—</td><td>এন্ড কার্ড: “সোহানুর রহমান” আর এক লাইন: “শেষ কবে রোকেয়ার একটা বই খুলেছেন?”</td><td></td><td>পিয়ানো নোটের রেশ</td></tr>
+</tbody></table>
+</section>
+
+<section class="band" id="key">
+<h2>মূল মুহূর্ত</h2>
+<div class="box"><b>৬:৪০.১ — “অসমাপ্ত”:</b> কলম বাক্যের মাঝখানে থেমে যায়। “গেছে” শব্দের পর (৪০১.০৯ সেকেন্ড) পুরো ফ্রেম ১ সেকেন্ড জমে যায়, ব্র্যান্ড ছাড়া সব থামে, সব শব্দ বন্ধ। এই জায়গায় ভয়েসে ০.৮৮ সেকেন্ডের বিরতি আছে; ১ সেকেন্ডের নীরবতা পুরো করতে বিরতিটা ০.৬ সেকেন্ড লম্বা করব (ভয়েসের স্পিড বা পিচ বদলাবে না)। শেষে ভিডিও হবে ৮:১১.৫।</div>
+<p><b>শেষ লাইনের আগে হঠাৎ নীরবতা:</b> ৭:৫৪.৯-এ মিউজিক আর সব এফেক্ট কেটে যায়, শুধু ভয়েস। শেষ শব্দের পর একটা পিয়ানো নোট।</p>
+</section>
+
+<section class="band" id="look">
+<h2>ভিজ্যুয়াল ভাষা</h2>
+<p><b>ডার্ক নেভি সিনেমাটিক + কাট-আউট পেপার/লেটারপ্রেস।</b> পেছনে গাঢ় নেভি, ওপরে কাগজের টেক্সচারের টুকরো, ছেঁড়া কিনারা, টেপ, লাল এডিটরের দাগ। আসল পেপারকাটগুলো এই কাগজের ওপর টেপ দিয়ে লাগানো। চরিত্ররা সমতল কাগজ-কাটা সিলুয়েট, মুখ ছাড়া (রোকেয়ার আসল প্রতিকৃতি শুধু ছবির ফ্রেমে)। ফিল্ম গ্রেন হালকা।</p>
+<div class="sw"><div style="background:#0d1730">নেভি #0d1730</div><div style="background:#efe6d2;color:#1b1a17">কাগজ #efe6d2</div><div style="background:#c8372d">লাল কালি #c8372d</div><div style="background:#1b1a17">কালি #1b1a17</div><div style="background:#c9a24a">পদক সোনালি #c9a24a</div></div>
+<h3 style="margin-top:22px">ফন্ট</h3>
+<div class="spec"><div class="a">পদক দিতে জানি, পড়তে জানি না</div><div class="b">হেডলাইন: Li Subha Letterpress (আপনার দেওয়া)। ছোট লেখা: শহীদ আবু সাঈদ (আগের ভিডিওতে আপনার বাছাই)। ইংরেজি শিরোনাম টাইপরাইটার ধাঁচে।</div></div>
+<p><b>লেআউট নিয়ম:</b> উপরে ২২০px, নিচে ৩৭০px, ডানে ১২০px ফাঁকা। ব্র্যান্ড “সোহানুর রহমান” উপরে বামে, বাকি তিন কোণা ফাঁকা। প্রথম ফ্রেমেই থাম্বনেইলের বক্তব্য: “পদক দিই, পড়ি না”।</p>
+</section>
+
+<section class="band" id="sound">
+<h2>সাউন্ড</h2>
+<ul>
+<li><b>ভয়েস সবার ওপরে।</b> ভয়েস চলার সময় মিউজিক −৯ dB, এফেক্ট −২ dB নামে। লাউডনেস −১৪ LUFS।</li>
+<li><b>মিউজিক কোডে বানানো</b> (কপিরাইট-মুক্ত): অঙ্ক ১–২ ঠান্ডা ড্রোন আর ধীর পালস; অঙ্ক ৩ হালকা স্ট্রিং প্যাড; অঙ্ক ৪ প্রায় চুপ; অঙ্ক ৫ নরম পিয়ানো মোটিফ; অঙ্ক ৬ ড্রোন ফিরে আসে, শেষে একটা পিয়ানো নোটে সমাধান।</li>
+<li><b>এফেক্ট: Freesound CC0 রেকর্ডিং।</b> প্রতিটা এফেক্টের পেছনে পর্দায় একটা ঘটনা থাকবে; কারণ ছাড়া কোনো হুশ বা রাইজার নয়। CC BY কিছু নিলে ডেসক্রিপশনে ক্রেডিট।</li>
+<li><b>নীরবতা:</b> ৬:৪১-এ ১ সেকেন্ডের পুরো নীরবতা; ৭:৫৫-এ শেষ লাইনের আগে মিউজিক কাট; এন্ড কার্ডের আগে ১.৫ সেকেন্ড কালো আর নীরব।</li>
+</ul>
+</section>
+
+<section class="band" id="assets">
+<h2>ছবি ও পেপারকাট</h2>
+<h3>আমি সংগ্রহ করব (অনলাইন থেকে, উৎস লেখাসহ)</h3>
+<ol>
+<li>পত্রিকার শিরোনামের স্ক্রিনশট: Dhaka Tribune (দেয়ালচিত্র), প্রথম আলো/বাংলা ট্রিবিউন (রাবি শিক্ষক), ডেইলি স্টার বাংলা (রোকেয়া পদক), বিডিনিউজ২৪ (“ভালো আলেমের” উদ্ধৃতি), ডেইলি স্টার বাংলা (শিক্ষার্থীদের প্রতিক্রিয়া)।</li>
+<li>রোকেয়ার পরিচিত প্রতিকৃতি (পাবলিক ডোমেইন, উইকিমিডিয়া কমন্স)।</li>
+<li>মতিচূর, Sultana's Dream, অবরোধবাসিনীর প্রথম সংস্করণের প্রচ্ছদ, যদি কমন্স বা আর্কাইভে পাওয়া যায়।</li>
+<li>পানিহাটির কবর ও স্মৃতিফলকের ছবি, যদি কমন্সে থাকে।</li>
+</ol>
+<h3>আপনার কাছে চাইব (অনলাইনে নির্ভরযোগ্য কপি পাইনি)</h3>
+<ol>
+<li>শিক্ষকের ফেসবুক পোস্টের স্ক্রিনশট (পত্রিকায় ছাপা ছবি হলেও চলবে)।</li>
+<li>শামসুন নাহার হলের কালো রঙ লাগানো দেয়ালচিত্রের ছবি।</li>
+<li>“God Gives, Man Robs”-এর যে পাঠে “পাঁচ মাস/দুধ অর্ধেক” যুক্তিটা আছে, তার পাতা।</li>
+<li>রোকেয়া রচনাবলী থেকে “ধ্বংসের পথে বঙ্গীয় মুসলিম” আর “অবরোধবাসিনী”-র ভূমিকা/সূচির পাতা (৪৭টা ঘটনা)।</li>
+<li>১৯০৩ সালের “মহিলা” পত্রিকা আর শাহ আবদুল হান্নানের মতের রেফারেন্স।</li>
+<li>রোকেয়া পদক অনুষ্ঠানের ছবি (প্রেস ছবি; অনুমতি থাকলে)।</li>
+</ol>
+<p class="mute">“নবনূর” ১৯০৪-এর আসল পাতার ছবি পাইনি। ওই পাতাটা মূল পাঠ থেকে লেটারপ্রেস ধাঁচে নতুন করে সেট করব, আর স্ক্রিনে ছোট করে লিখে দেব “পাঠ থেকে পুনর্নির্মাণ”, যাতে কেউ এটাকে আসল পত্রিকার ছবি না ভাবে।</p>
+</section>
+
+<section class="band" id="ask">
+<h2>আপনার সিদ্ধান্ত</h2>
+<ol>
+<li>স্টোরিবোর্ড আর ভিজ্যুয়াল ভাষা (নেভি + কাট-আউট পেপার/লেটারপ্রেস) ঠিক আছে?</li>
+<li>যাচাই না হওয়া তথ্যগুলোর উৎস দেবেন, নাকি যেখানে উৎস নেই সেখানে স্ক্রিনে শুধু ইলাস্ট্রেশন রাখব (উদ্ধৃতি ছাড়া)?</li>
+<li>মূল মুহূর্তে ৪০১ সেকেন্ডের বিরতি ০.৬ সেকেন্ড লম্বা করার অনুমতি?</li>
+<li>এন্ড কার্ডের লাইন: “শেষ কবে রোকেয়ার একটা বই খুলেছেন?” — রাখব?</li>
+</ol>
+<p>অনুমোদন পেলে প্রথমে ২–৩টা স্টাইল-ফ্রেম দেখাব, তারপর পুরো ভিডিও।</p>
+</section>
+</body></html>
