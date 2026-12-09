@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="utf-8"><title>Rokeya style frames</title>
+<style>
+@font-face{font-family:LP;src:url(fonts/LiSubhaLetterpress.ttf)}
+@font-face{font-family:SA;src:url(fonts/ShohidAbuSayed.woff2)}
+:root{--navy:#0d1730;--navy2:#14213f;--paper:#efe6d2;--paper2:#e4d8bd;--red:#c8372d;--ink:#1b1a17;--gold:#c9a24a}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1350px;overflow:hidden;background:var(--navy)}
+#stage{position:relative;width:1080px;height:1350px;overflow:hidden;background:radial-gradient(120% 80% at 50% 35%,#16244a 0%,#0d1730 55%,#070d1e 100%)}
+#grain{position:absolute;inset:0;opacity:.16;mix-blend-mode:overlay;pointer-events:none;z-index:50}
+.brand{position:absolute;left:56px;top:58px;font:400 34px LP;color:var(--paper);letter-spacing:.5px;z-index:60;opacity:.92}
+.brand:before{content:"";display:inline-block;width:12px;height:12px;background:var(--red);margin-right:12px;vertical-align:4px}
+.paper{position:absolute;background:var(--paper);box-shadow:0 18px 40px rgba(0,0,0,.45),0 2px 0 rgba(0,0,0,.2);}
+.paper::after{content:"";position:absolute;inset:0;background:url(#);pointer-events:none}
+.photo{position:absolute;background:#f4efe3;padding:16px 16px 16px;box-shadow:0 22px 50px rgba(0,0,0,.55)}
+.photo img{display:block;width:100%;height:100%;object-fit:cover}
+.tape{position:absolute;width:150px;height:44px;background:rgba(232,220,190,.78);box-shadow:0 2px 4px rgba(0,0,0,.2)}
+.src{position:absolute;font:400 22px SA;color:#a9b3c9;letter-spacing:.3px}
+.src b{color:var(--paper);font-weight:400}
+.tag{display:inline-block;background:var(--red);color:var(--paper);font:400 24px SA;padding:6px 14px 4px}
+.kin{position:absolute;font-family:LP;color:var(--paper);line-height:1;white-space:nowrap}
+.mark{position:absolute;width:40px;height:40px;border-color:var(--red);border-style:solid;opacity:.9}
+.stamp{position:absolute;font:400 110px LP;color:var(--red);border:8px solid var(--red);padding:18px 34px 6px;transform:rotate(-8deg);mix-blend-mode:multiply;opacity:.92}
+.hl{position:absolute;background:rgba(200,55,45,.35);mix-blend-mode:multiply}
+.rule{position:absolute;height:3px;background:var(--red)}
+.cap{position:absolute;font:400 30px SA;color:var(--paper);line-height:1.45}
+</style></head>
+<body><div id="stage"></div>
+<svg width="0" height="0" style="position:absolute">
+ <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="3" seed="7"/><feDisplacementMap in="SourceGraphic" scale="9"/></filter>
+ <filter id="ink"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.6 1.25" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in"/></filter>
+ <filter id="old"><feColorMatrix type="matrix" values=".42 .5 .1 0 .03  .38 .48 .1 0 .02  .3 .4 .1 0 0  0 0 0 1 0"/></filter>
+</svg>
+<script>
+const W=1080,H=1350,stage=document.getElementById('stage');
+// deterministic RNG
+function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+// torn-edge clip path (percent polygon)
+function torn(seed,amp=1.2,sides='tblr'){const r=rng(seed),p=[];const n=28;
+ for(let i=0;i<=n;i++)p.push([i/n*100, sides.includes('t')?r()*amp*2:0]);
+ for(let i=1;i<=n;i++)p.push([100-(sides.includes('r')?r()*amp:0), i/n*100]);
+ for(let i=n-1;i>=0;i--)p.push([i/n*100, 100-(sides.includes('b')?r()*amp*2:0)]);
+ for(let i=n-1;i>0;i--)p.push([sides.includes('l')?r()*amp:0, i/n*100]);
+ return 'polygon('+p.map(([x,y])=>x.toFixed(2)+'% '+y.toFixed(2)+'%').join(',')+')'}
+function el(tag,cls,css,html){const e=document.createElement(tag);if(cls)e.className=cls;Object.assign(e.style,css||{});if(html!=null)e.innerHTML=html;stage.appendChild(e);return e}
+function px(o){const r={};for(const k in o)r[k]=typeof o[k]==='number'&&!['opacity','zIndex'].includes(k)?o[k]+'px':o[k];return r}
+function clip(src,x,y,w,rot,seed,extra={}){ // newspaper clipping
+ const d=el('div','paper',px({left:x,top:y,width:w,transform:`rotate(${rot}deg)`,clipPath:torn(seed,1.1),padding:'14px 14px 10px',...extra}));
+ const i=document.createElement('img');i.src=src;i.style.cssText='display:block;width:100%;filter:contrast(1.08) saturate(.85)';d.appendChild(i);return d}
+function photo(src,x,y,w,h,rot,opt={}){const d=el('div','photo',px({left:x,top:y,width:w,height:h,transform:`rotate(${rot}deg)`,clipPath:opt.torn?torn(opt.torn,.8):'none'}));
+ const i=document.createElement('img');i.src=src;if(opt.filter)i.style.filter=opt.filter;if(opt.pos)i.style.objectPosition=opt.pos;d.appendChild(i);return d}
+function tape(x,y,rot){return el('div','tape',px({left:x,top:y,transform:`rotate(${rot}deg)`}))}
+function marks(x,y,w,h){const s=40;[[x,y,'4px 0 0 4px'],[x+w-s,y,'4px 4px 0 0'],[x,y+h-s,'0 0 4px 4px'],[x+w-s,y+h-s,'0 4px 4px 0']].forEach(([l,t,b])=>el('div','mark',px({left:l,top:t,borderWidth:b})))}
+function grain(){const c=document.createElement('canvas');c.width=540;c.height=675;const g=c.getContext('2d'),im=g.createImageData(540,675),r=rng(11);for(let i=0;i<im.data.length;i+=4){const v=r()*255;im.data[i]=im.data[i+1]=im.data[i+2]=v;im.data[i+3]=255}g.putImageData(im,0,0);c.id='grain';c.style.width='1080px';c.style.height='1350px';stage.appendChild(c)}
+
+const F=+(new URLSearchParams(location.search).get('f')||1);
+el('div','brand',{},'সোহানুর রহমান');
+
+if(F===1){ // HOOK — t≈8.6 "কালো"
+ el('div','src',px({left:60,top:226}),'<span class="tag">ঘটনা ১</span>&nbsp;&nbsp;ঢাবি · শামসুন নাহার হল · নভেম্বর ২০২৪');
+ clip('assets/news/mural_head.jpg',64,280,880,-1.0,21);
+ photo('assets/news/mural_photo.jpg',150,452,720,410,1.8,{});
+ tape(440,432,-4);
+ marks(118,430,784,456);
+ el('div','src',px({left:120,top:900}),'ছবি: <b>জুমবাংলা</b>, ২১ নভেম্বর ২০২৪');
+ const strip=el('div','paper',px({left:560,top:845,width:390,height:128,transform:'rotate(-3deg)',clipPath:torn(33,1.6)}));
+ el('div','kin',px({left:560,width:390,textAlign:'center',top:846,fontSize:118,color:'#0b0b0b',transform:'rotate(-3deg)',filter:'url(#rough)'}),'কালো');
+}
+if(F===2){ // t≈30.1 "মুরতাদ"
+ el('div','paper',px({left:60,top:226,width:900,height:620,transform:'rotate(-.6deg)'}));
+ clip('assets/news/bdn_logo.jpg',290,240,420,0,4,{boxShadow:'none',padding:'6px'});
+ clip('assets/news/bdn_head.jpg',84,330,830,-.4,5,{boxShadow:'none'});
+ clip('assets/news/bdn_quote.jpg',76,640,860,1.1,9);
+ el('div','hl',px({left:326,top:790,width:520,height:38,transform:'rotate(1.1deg)'}));
+ el('div','stamp',px({left:540,top:470,fontSize:96}),'মুরতাদ');
+ el('div','src',px({left:64,top:878,width:900,lineHeight:1.5}),'সূত্র: <b>বিডিনিউজ২৪</b>, ৯ ডিসেম্বর ২০২৫ · একই খবর প্রথম আলো ও জাগো নিউজে');
+}
+if(F===3){ // t≈338 "পায়রাবন্দের"
+ photo('assets/photo/payra1.jpg',330,262,610,420,2.5,{filter:'url(#old) contrast(1.1)'});
+ photo('assets/photo/rokeya.jpg',60,236,330,450,-3.5,{filter:'grayscale(1) contrast(1.15) sepia(.25)'});
+ tape(150,218,-6); tape(780,248,8);
+ el('div','src',px({left:64,top:706}),'বেগম রোকেয়া');
+ el('div','src',px({left:520,top:712}),'পায়রাবন্দে পৈতৃক বাড়ির ধ্বংসাবশেষ');
+ el('div','rule',px({left:60,top:760,width:900}));
+ el('div','kin',px({left:56,top:786,fontSize:150,color:'#c8372d'}),'১৮৮০');
+ el('div','kin',px({left:470,top:796,fontSize:62,color:'#efe6d2'}),'পায়রাবন্দ, রংপুর');
+ el('div','cap',px({left:472,top:878,width:490,fontSize:28,color:'#a9b3c9'}),'কড়া রক্ষণশীল জমিদার বাড়ি।<br>পাঁচ বছর বয়স থেকে পর্দা।');
+}
+// debug safe zones: ?safe=1
+if(new URLSearchParams(location.search).get('safe')){el('div','',{position:'absolute',left:0,top:0,width:'1080px',height:'220px',background:'rgba(255,0,0,.18)',zIndex:99});el('div','',{position:'absolute',left:0,top:'975px',width:'1080px',height:'375px',background:'rgba(255,0,0,.18)',zIndex:99});el('div','',{position:'absolute',left:'960px',top:0,width:'120px',height:'1350px',background:'rgba(255,0,0,.18)',zIndex:99})}
+grain();
+window.READY=document.fonts.ready.then(()=>Promise.all([...document.images].map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r}))));
+</script></body></html>
