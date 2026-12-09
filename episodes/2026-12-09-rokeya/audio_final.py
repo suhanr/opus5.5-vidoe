@@ -21,8 +21,8 @@ import scorelib as S
 from scorelib import SR, hp, lp, bp, tt, piano, riser, kick, tom, hit, swell, section, MIN, MIN2, MAJ
 
 VOICE, OUTD = sys.argv[1], Path(sys.argv[2]); OUTD.mkdir(parents=True, exist_ok=True)
-SPEED = float(sys.argv[3]) if len(sys.argv) > 3 else 1.12
-CAP = 0.42                     # longest ordinary pause after tightening (original seconds)
+SPEED = float(sys.argv[3]) if len(sys.argv) > 3 else 1.10
+CAP = float(sys.argv[4]) if len(sys.argv) > 4 else 0.35                    # longest ordinary pause after tightening (original seconds)
 KEEP = [(401.0, 402.1), (474.9, 475.8)]   # pauses that carry meaning: the unfinished sentence, the sudden silence
 OLD_INS, INS = 401.53, 0.6     # old timeline: 0.6 s inserted at 401.53 (original voice time)
 
@@ -61,13 +61,14 @@ bx, by = np.array(bk).T
 def orig2tight(t): return float(np.interp(t, bx, by))
 
 
-# ---------------------------------------------------------------- 2. stretch with rubberband (pitch kept)
+# ---------------------------------------------------------------- 2. stretch with atempo / WSOLA (pitch kept)
 with tempfile.TemporaryDirectory() as d:
     sf.write(f'{d}/a.wav', vt.astype(np.float32), SR)
     subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', f'{d}/a.wav', '-af',
-                    f'rubberband=tempo={SPEED}:pitch=1:transients=crisp:detector=compound:phase=laminar:window=standard:formant=preserved:pitchq=quality',
+                    f'atempo={SPEED}',   # WSOLA: keeps pitch and the voice's own timbre (rubberband sounded phasey)
                     f'{d}/b.wav'], check=True)
-    vs, _ = sf.read(f'{d}/b.wav')
+    vs, vsr2 = sf.read(f'{d}/b.wav')
+    assert vsr2 == SR, vsr2
 if vs.ndim > 1: vs = vs.mean(1)
 INS_AT = orig2tight(OLD_INS) / SPEED
 i = int(INS_AT * SR)
