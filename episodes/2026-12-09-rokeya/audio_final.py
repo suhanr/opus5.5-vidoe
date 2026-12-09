@@ -174,16 +174,16 @@ gr = np.ones(len(vb)); gr[spk] = np.clip(tgt / ve1[spk], 10 ** (-5 / 20), 10 ** 
 vb = vb * uniform_filter1d(gr, int(0.4 * SR))[:, None]
 vref = np.median(rms_env(vb, .05)[spk[:len(vb)]])
 
-EV = json.load(open(EP / 'render' / 'events.json'))
+EV = json.load(open(EP / 'render' / 'events_v2.json'))   # new timeline, exactly as rendered
 cues = []
-for kind, t0, info in EV:
-    if t0 < 0.5: continue
-    t = M(t0)
-    if kind == 'stamp':   place(smp('stamp', .6), t + .10, -1); cues.append((t + .1, 'stamp'))
+for kind, t, info in EV:
+    if t < 0.5: continue
+    if kind == 'stamp':   place(smp('stamp', .6), t + .02, -1); cues.append((t, 'stamp'))
     elif kind == 'clip':  place(smp('paper', .5), t, -9); cues.append((t, 'clip'))
     elif kind == 'photo': place(smp('slide', .45), t, -10); cues.append((t, 'photo'))
-    elif kind == 'strike': place(smp('pen', .45), t, -8); cues.append((t, 'strike'))
-    elif kind == 'ring':  place(smp('pencil', .6), t, -9); cues.append((t, 'ring'))
+    elif kind in ('st', 'strike'): place(smp('pen', .45), t, -8); cues.append((t, 'strike'))
+    elif kind in ('ul', 'uline', 'hl', 'hlBox'): place(smp('pen', .4), t, -11); cues.append((t, 'mark'))
+    elif kind in ('ring', 'ringBox'): place(smp('pencil', .6), t, -9); cues.append((t, 'ring'))
     elif kind == 'label': place(S.A.click(2600, .02, .6), t, -14); cues.append((t, 'label'))
     elif kind == 'typeT':
         place(smp('typing', 1.6 / SPEED), t, -10); cues.append((t, 'type'))
@@ -198,15 +198,21 @@ place(smp('pen', KEY_A - .08 - M(397.991)), M(397.991), -10)
 for t0 in (M(167.494), M(167.494) + .2): place(S.A.click(3200, .015, .5) + 0, t0, -8)
 place(smp('page', .6), W2s(26, 'পড়ার'), -4)
 place(S.A.thud(.5), ENDCARD, -6)
-# transitions: a whoosh on every scene cut (acts already get riser + hit in the score)
-starts = json.load(open(EP / 'render' / 'scene_starts.json'))
-acts_new = set(round(a, 1) for a in ACT)
-for k, a in enumerate(starts[1:-2]):
-    t = M(a)
-    if round(t, 1) in acts_new or KEY_A - .5 <= t < KEY_B + .2: continue
-    w = smp('whoosh_card', .5) if k % 3 else S.A.whoosh(.42, 300, 5000)
-    pk = np.argmax(np.abs(w if w.ndim == 1 else w.mean(1)))
-    place(w, t, -6, lead=pk / SR); cues.append((t, 'whoosh'))
+# transitions, from the renderer's own cut list: whip = whoosh peaking on the fastest frame,
+# zoom = short whoosh + low thump on the cut, slice = glitch ticks, flash (act starts) = score riser/hit already
+for c in json.load(open(EP / 'render' / 'cuts_v2.json')):
+    t, kind = c['t'], c['kind']
+    if kind in ('none', 'flash') or KEY_A - .5 <= t < KEY_B + .2: continue
+    if kind in ('whip', 'whipv'):
+        w = smp('whoosh_card', .5) if c['i'] % 2 else S.A.whoosh(.42, 300, 5000)
+        pk = np.argmax(np.abs(w if w.ndim == 1 else w.mean(1)))
+        place(w, t + .02, -6, lead=pk / SR); cues.append((t, 'whip'))
+    elif kind == 'zoom':
+        w = S.A.whoosh(.3, 500, 6000); pk = np.argmax(np.abs(w if w.ndim == 1 else w.mean(1)))
+        place(w, t, -8, lead=pk / SR); place(S.A.thud(.35), t + .01, -9); cues.append((t, 'zoom'))
+    elif kind == 'slice':
+        for q in range(4): place(S.A.click(1500 + 900 * q, .012, .7), t - .14 + q * .085, -12)
+        place(S.A.whoosh(.25, 1200, 7000), t - .1, -12); cues.append((t, 'glitch'))
 
 # ---------------------------------------------------------------- 5. mix
 n = int(END * SR)

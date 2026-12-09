@@ -13,50 +13,114 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#000}
 </style></head>
 <body><div id="stage"><div id="bg"></div><div id="scene"></div><div id="loop"></div><div id="grain"></div><div id="brand">সোহানুর রহমান</div></div>
 <script src="words.js"></script>
-<script>const END=491.5;</script>
+<script src="timing.js"></script>
+<script src="imgsize.js"></script>
 <script src="lib.js"></script>
 <script src="scenes.js"></script>
 <script>
-const KEY_A=401.30,KEY_B=402.30;           // 1 s total freeze after "গেছে।"
 // grain tile
 (function(){const c=document.createElement('canvas');c.width=c.height=270;const g=c.getContext('2d'),im=g.createImageData(270,270),r=rng(5);
  for(let i=0;i<im.data.length;i+=4){const v=r()*255;im.data[i]=im.data[i+1]=im.data[i+2]=v;im.data[i+3]=255}g.putImageData(im,0,0);
  document.getElementById('grain').style.backgroundImage=`url(${c.toDataURL()})`;})();
 function sceneIdx(t){for(let i=0;i<SC.length;i++)if(t>=SC[i].a&&t<SC[i].b)return i;return -1}
-function wrap(s,t,op=1){const k=clamp((t-s.a)/Math.max(1,s.b-s.a));
- return `<div style="position:absolute;inset:0;opacity:${op};transform:scale(${(1+.018*k).toFixed(4)});transform-origin:50% 45%">${s.f(t)}</div>`}
+/* ── camera: every scene pushes in and drifts; stamps punch the frame ── */
+const PUNCH=[];            // [time, strength] filled at load from stamp()/ring() cue times
+function punch(t){let v=0;for(const [p,k] of PUNCH){const d=t-p;if(d>=0&&d<.35)v=Math.max(v,k*Math.exp(-d*14)*(d<.03?d/.03:1))}return v}
+/* long scenes: the "editor" re-frames every ~3.6 s (quick eased digital zoom to a new framing) */
+const RF=[[1,0,0],[1.045,6,-18],[1.02,-8,10],[1.05,0,-26],[1.03,10,14]];
+function rfB(s){if(s.rfb)return s.rfb;const out=[];for(let k=1;s.a+3.6*k<s.b-1.5;k++){const g=s.a+3.6*k;let best=g,bd=.9;
+  for(const w of WD){const d=Math.abs(w[2]-g);if(d<bd){bd=d;best=w[2]}}out.push(best-.12)}return s.rfb=out}
+function reframe(s,t,i){if(s.b-s.a<7)return [1,0,0];const B=rfB(s);let q=0;while(q<B.length&&t>=B[q])q++;
+ const fr=q=>q===0?RF[0]:RF[1+((q-1+i)%(RF.length-1))];if(q===0)return RF[0];
+ const k=eIO(clamp((t-B[q-1])/.42));const P=fr(q-1),Q=fr(q);return [lerp(P[0],Q[0],k),lerp(P[1],Q[1],k),lerp(P[2],Q[2],k)]}
+function cam(s,t,i){const k=clamp((t-s.a)/Math.max(1,s.b-s.a));const rf=reframe(s,t,i);const z=(1+.025*eIO(k))*rf[0];
+ const dx=8*Math.sin(t*.33+i*1.7),dy=5*Math.cos(t*.27+i*.9);
+ const p=punch(t);const r=rng(Math.floor(t*30)*7+3);const sx=p*14*(r()-.5),sy=p*14*(r()-.5);
+ return {z:z*(1+.045*p),x:dx+sx+rf[1],y:dy+sy+rf[2]}}
+function wrap(s,t,i,{op=1,tx=0,ty=0,sc=1,blur=0,bg=null,clipY=null,tt=null}={}){
+ const c=cam(s,tt??t,i);const f=s.f(tt??t);
+ return `<div style="position:absolute;inset:0;opacity:${op};${bg?'background:'+bg+';':''}${blur?`filter:blur(${blur.toFixed(1)}px);`:''}${clipY?`clip-path:inset(${clipY[0]}px 0 ${1350-clipY[1]}px 0);`:''}transform:translate(${(c.x+tx).toFixed(1)}px,${(c.y+ty).toFixed(1)}px) scale(${(c.z*sc).toFixed(4)});transform-origin:50% 44%">${f}</div>`}
 /* hold: while a new scene has nothing on screen yet, the previous scene stays (and its act colours) */
 function holdInfo(t){const i=sceneIdx(t);if(i<1)return {i,hold:false};const s=SC[i],he=(s.fc??s.a)-.1;
  if(t>=he||he-s.a<.25||i===33||i===34)return {i,hold:false};
- const same=act(s.a)===act(SC[i-1].b-.01);return {i,hold:true,he,same}}
-function compose(t){const h=holdInfo(t);if(h.i<0)return '';const s=SC[h.i];
- if(!h.hold)return wrap(s,t);
- const op=h.same?1-seg(t,h.he-.3,h.he):1;return wrap(SC[h.i-1],t,op)+wrap(s,t)}
-function actAt(t){const h=holdInfo(t);return h.hold&&!h.same?act(SC[h.i-1].b-.01):act(t)}
+ return {i,hold:true,he}}
+/* the cut of scene i: when the new scene takes the frame */
+function cutT(i){const s=SC[i];const he=(s.fc??s.a)-.1;return (he-s.a<.25)?s.a:he}
+const TR_IN=.16,TR_OUT=.2;
+function trKind(i){if(i===32||i===33||i===34||i===35)return 'none';const A0=ACTS.some(A=>Math.abs(A.a-SC[i].a)<.05);if(A0)return 'flash';return ['whip','zoom','slice','whipv'][i%4]}
+window.CUTS=[];
+function compose(t){const i=sceneIdx(t);if(i<0)return '';
+ /* inside a transition window around cut of scene i or i+1 */
+ for(const j of [i,i+1]){if(j<1||j>=SC.length)continue;const tc=cutT(j);if(t<tc-TR_IN||t>=tc+TR_OUT)continue;const kind=trKind(j);if(kind==='none')continue;
+  const P0=SC[j-1],N0=SC[j];const tp=Math.min(t,P0.b-.02);const bgP=act(P0.b-.01).bg,bgN=act(N0.a+.01).bg;
+  const u=(t-(tc-TR_IN))/(TR_IN+TR_OUT);           // 0..1 over the transition
+  if(kind==='whip'||kind==='whipv'){const k=eIO(u);const W=kind==='whip'?1080:1350;const bl=26*Math.sin(Math.PI*u);
+   const o=kind==='whip'?[-W*k,0,W*(1-k),0]:[0,-W*k,0,W*(1-k)];
+   return wrap(P0,t,j-1,{tx:o[0],ty:o[1],blur:bl,bg:bgP,tt:tp})+wrap(N0,t,j,{tx:o[2],ty:o[3],blur:bl,bg:bgN})}
+  if(kind==='zoom'){if(t<tc){const k=(t-(tc-TR_IN))/TR_IN;return wrap(P0,t,j-1,{sc:1+.35*k*k,blur:14*k*k,bg:bgP,tt:tp})}
+   const k=(t-tc)/TR_OUT;return wrap(N0,t,j,{sc:.86+.14*eOut(k),blur:10*(1-k),bg:bgN})+`<div style="position:absolute;inset:0;background:#fff;opacity:${(.5*(1-k)*(1-k)).toFixed(3)}"></div>`}
+  if(kind==='flash'){if(t<tc){const k=(t-(tc-TR_IN))/TR_IN;return wrap(P0,t,j-1,{sc:1+.08*k,bg:bgP,tt:tp})+`<div style="position:absolute;inset:0;background:#fff;opacity:${(k*k).toFixed(3)}"></div>`}
+   const k=(t-tc)/TR_OUT;return wrap(N0,t,j,{bg:bgN})+`<div style="position:absolute;inset:0;background:#fff;opacity:${(1-eOut(k)).toFixed(3)}"></div>`}
+  if(kind==='slice'){const r=rng(Math.floor(t*30)+j*11);let h='';const n=7;const before=t<tc;const S0=before?P0:N0;const bgS=before?bgP:bgN;
+   const amp=before?(t-(tc-TR_IN))/TR_IN:1-(t-tc)/TR_OUT;
+   for(let q=0;q<n;q++){const y0=q*1350/n,y1=(q+1)*1350/n;h+=wrap(S0,t,before?j-1:j,{tx:(r()-.5)*260*amp,bg:bgS,clipY:[y0,y1],tt:before?tp:null})}
+   h+=`<div style="position:absolute;left:0;right:0;top:${(r()*1300).toFixed(0)}px;height:${(6+r()*20).toFixed(0)}px;background:${C.red};opacity:${(.8*amp).toFixed(2)}"></div>`;
+   return h}}
+ const h=holdInfo(t);const s=SC[i];
+ if(!h.hold)return wrap(s,t,i);
+ return wrap(SC[i-1],t,i-1,{tt:Math.min(t,SC[i-1].b-.02)})+wrap(s,t,i)}
+function actAt(t){const i=sceneIdx(t);if(i<1)return act(t);const tc=cutT(i);return t<tc?act(SC[i-1].b-.01):act(t)}
+/* chapter strip at act starts (news lower-third style, inside the safe area) */
+const CH=[null,['০২','ক্রপ করা স্ক্রিনশট'],['০৩','রোকেয়ার নিজের যুক্তি'],['০৪','পর্দা আর কারাগার'],['০৫','একটা জীবন'],['০৬','আয়না']];
+function chapter(t){for(let k=1;k<CH.length;k++){const A0=ACTS[k];const i0=SC.findIndex(s=>Math.abs(s.a-A0.a)<.05);const t0=(i0>0?cutT(i0):A0.a)+.05;
+  if(t<t0||t>t0+2.6)continue;const kin=E(t,t0,.35,eOut),kout=E(t,t0+2.25,.3,eIO);const x=lerp(-700,0,kin)-lerp(0,760,kout);
+  const dark=A0.bg!==C.paper&&A0.bg!==C.warm;const fg=dark?C.paper:C.ink;
+  return `<div style="position:absolute;left:${56+x}px;top:138px;height:54px;display:flex;align-items:stretch;font-family:LP;white-space:nowrap">
+   <div style="background:${C.red};color:#fff;font-size:30px;padding:8px 16px 0">অধ্যায় ${CH[k][0]}</div>
+   <div style="background:${dark?'rgba(255,255,255,.1)':'rgba(0,0,0,.07)'};color:${fg};font-size:32px;padding:7px 22px 0;border-bottom:3px solid ${C.red}">${CH[k][1]}</div></div>`}
+ return ''}
+/* moving hairline grid behind everything (news-desk texture) */
+function bgGrid(t,a){const dark=a.bg!==C.paper&&a.bg!==C.warm;const c=dark?'rgba(255,255,255,.045)':'rgba(0,0,0,.05)';
+ return `repeating-linear-gradient(0deg,${c} 0 1px,transparent 1px 54px),repeating-linear-gradient(90deg,${c} 0 1px,transparent 1px 54px)`}
 window.renderAt=function(t){
  let tf=t;const frozen=t>=KEY_A&&t<KEY_B;if(frozen)tf=KEY_A;
- const a=actAt(tf);
- document.getElementById('bg').style.background=a.bg;
+ const a=actAt(tf);const B=document.getElementById('bg');
+ B.style.backgroundColor=a.bg;
+ const blk=tf>=BLACK[0]&&tf<BLACK[1];
+ B.style.backgroundImage=blk?'none':bgGrid(tf,a);B.style.backgroundPosition=`${(-tf*9)%54}px ${(-tf*6)%54}px`;
  document.getElementById('scene').style.color=a.fg;
- document.getElementById('scene').innerHTML=compose(tf);
+ document.getElementById('scene').innerHTML=compose(tf)+chapter(tf);
  const dark=a.bg!==C.paper&&a.bg!==C.warm||darkScene(tf);
  document.getElementById('brand').style.color=dark?C.paper:C.ink;
- document.getElementById('brand').style.opacity=(t>=485.6&&t<487.1)?0:.92;
+ document.getElementById('brand').style.opacity=blk?0:.92;
  const f=Math.floor(tf*30);const r=rng(f+1);
  document.getElementById('grain').style.backgroundPosition=`${Math.floor(r()*270)}px ${Math.floor(r()*270)}px`;
  const lp=seg(t,END-.6,END);
- const L=document.getElementById('loop');
- if(lp>0){L.style.background=C.navy;L.innerHTML=SC[0].f(0);L.style.opacity=lp;}else{L.innerHTML='';L.style.opacity=0;}
+ const Lp=document.getElementById('loop');
+ if(lp>0){Lp.style.background=C.navy;Lp.innerHTML=SC[0].f(0);Lp.style.opacity=lp;}else{Lp.innerHTML='';Lp.style.opacity=0;}
 };
 function darkScene(t){return typeof DARK!=='undefined'&&DARK.some(([a,b])=>t>=a&&t<b)}
 /* first moment each scene shows something visible */
 function measureFC(){const box=document.getElementById('scene');
  for(const s of SC){s.fc=s.a;for(let t=s.a;t<Math.min(s.b,s.a+6);t+=1/30){box.innerHTML=s.f(t);let ok=false,area=0;
-  for(const el of box.querySelectorAll('img,svg,div')){if(el.tagName==='DIV'&&!([...el.childNodes].some(n=>n.nodeType===3&&n.textContent.trim())))continue;
+  for(const el of box.querySelectorAll('img,svg,div,span')){if((el.tagName==='DIV'||el.tagName==='SPAN')&&!([...el.childNodes].some(n=>n.nodeType===3&&n.textContent.trim())))continue;
    const r=el.getBoundingClientRect();if(r.width<4||r.height<4)continue;let o=1,e=el;while(e&&e!==box){o*=+getComputedStyle(e).opacity;e=e.parentElement}
    if(o>.35){area+=Math.min(r.width,1080)*Math.min(r.height,1350);if(area>3000){ok=true;break}}}
   if(ok){s.fc=t;break}}}
- box.innerHTML='';window.FC=SC.map(s=>+(s.fc-s.a).toFixed(2));}
+ box.innerHTML='';window.FC=SC.map(s=>+(s.fc-s.a).toFixed(2));
+ /* anchors: first appearance + .8 s (settled), no camera */
+ for(const s of SC){const seen={};for(let t=s.a;t<s.b;t+=.2){box.innerHTML=s.f(t);
+   for(const el of box.querySelectorAll('[data-a]')){const n=el.dataset.a;if(ANCH[n])continue;
+    if(seen[n]==null)seen[n]=t;if(t>=seen[n]+.8||t+.2>=s.b){const r=el.getBoundingClientRect();ANCH[n]={x:r.left,y:r.top,w:r.width,h:r.height}}}}}
+ box.innerHTML='';window.ANCH=ANCH;
+ /* punch cues: stamps hit hard, rings softly */
+ const st=window.stamp,rg=window.ring;
+ for(const s of SC){const seen=new Set();window.stamp=function(){const t0=arguments[5];if(t0>=s.a-.5&&t0<s.b)seen.add('s'+t0);return st.apply(this,arguments)};
+  window.ring=function(){const t0=arguments[5];if(t0>=s.a-.5&&t0<s.b)seen.add('r'+t0);return rg.apply(this,arguments)};
+  try{s.f((s.a+s.b)/2);s.f(s.b-.05)}catch(e){}
+  for(const k of seen)PUNCH.push([+k.slice(1)+.04,k[0]==='s'?1:.35])}
+ window.stamp=st;window.ring=rg;
+ window.CUTS=SC.map((s,i)=>i?{i,t:cutT(i),kind:trKind(i)}:null).filter(Boolean);}
 window.ready=Promise.all(['LP','SA'].map(f=>document.fonts.load(`40px ${f}`,'অআকখ'))).then(()=>document.fonts.ready)
  .then(()=>Promise.all([...new Set([...document.querySelectorAll('img')].map(i=>i.src))]))
  .then(()=>{ // preload every image used

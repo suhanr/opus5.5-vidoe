@@ -8,14 +8,14 @@ const L=60,R=960,TOP=220,BOT=975;
 /* acts: background + text colour (colour script from the research) */
 const ACTS=[
  {a:0,     bg:C.navy, fg:C.paper, mute:C.mute},
- {a:57.0,  bg:C.paper,fg:C.ink,   mute:C.muteP},
- {a:174.9, bg:C.navy, fg:C.paper, mute:C.mute},
- {a:263.0, bg:C.char, fg:'#d9d6cf',mute:'#8d9099'},
- {a:332.4, bg:C.warm, fg:C.ink,   mute:C.muteP},
- {a:419.4, bg:C.navy, fg:C.paper, mute:C.mute},
- {a:434.5, bg:C.paper,fg:C.ink,   mute:C.muteP},
- {a:485.6, bg:'#000', fg:C.paper, mute:C.mute},
- {a:487.1, bg:C.navy, fg:C.paper, mute:C.mute},
+ {a:MT(57.0),  bg:C.paper,fg:C.ink,   mute:C.muteP},
+ {a:MT(174.9), bg:C.navy, fg:C.paper, mute:C.mute},
+ {a:MT(263.0), bg:C.char, fg:'#d9d6cf',mute:'#8d9099'},
+ {a:MT(332.4), bg:C.warm, fg:C.ink,   mute:C.muteP},
+ {a:MT(419.4), bg:C.navy, fg:C.paper, mute:C.mute},
+ {a:MT(434.5), bg:C.paper,fg:C.ink,   mute:C.muteP},
+ {a:BLACK[0], bg:'#000', fg:C.paper, mute:C.mute},
+ {a:BLACK[1], bg:C.navy, fg:C.paper, mute:C.mute},
 ];
 function act(t){let i=0;for(let k=0;k<ACTS.length;k++)if(t>=ACTS[k].a)i=k;return ACTS[i]}
 
@@ -28,20 +28,19 @@ S(0,T(1,'২০২৪'),t=>{
  return photo(N+'mural_photo.jpg',130,330,820,470,t,-1,{rot:1.5,pos:'50% 40%'})
  +div(98,300,884,530,'border:4px solid '+C.red+';border-width:4px 0 0 4px;width:40px;height:40px')
  +calCard('ডিসেম্বর','২০২৪',130,236,t,tDec,-3)+calCard('ডিসেম্বর','২০২৫',560,236,t,tDec+.18,2.5)
- +ring(110,222,400,104,t,tPat-.05,{d:.35})+ring(540,222,400,104,t,tPat+.12,{d:.35,rot:3})
+ +ringA('cal24',t,tPat-.05,{d:.35,pad:16})+ringA('cal25',t,tPat+.12,{d:.35,rot:3,pad:16})
  +panel(150,826,780,140,t,-1,{rot:-1.5,seed:41,amp:1.2})
  +kin('পদক দিই, পড়ি না',150,846,92,C.ink,t,-1,{w:780,align:'center',pop:false,out:tPat-.12})
  +kin('প্যাটার্ন?',150,846,96,C.redP,t,tPat,{w:780,align:'center'})});
 function calCard(m,y,x,yy,t,t0,rot){return panel(x,yy,360,80,t,t0,{rot,seed:7+x,amp:.6,
- inner:`<div style="font:400 34px SA;color:${C.ink};padding:16px 0 0 26px">${m} <span style="font-family:LP;font-size:44px">${y}</span></div>`})}
+ inner:`<div data-a="cal${y.slice(-2)}" style="height:100%;font:400 34px SA;color:${C.ink};padding:16px 0 0 26px">${m} <span style="font-family:LP;font-size:44px">${y}</span></div>`})}
 
 S(T(1,'২০২৪'),T(1,'ঠিক'),t=>{const tK=T(1,'কালো'),tQ=T(1,'ক্ষমা'),tS=T(1,'শামসুন');
  return label('ঘটনা ১ · নভেম্বর ২০২৪',L,232,t,T(1,'২০২৪'),{size:25})
  +clip(N+'mural_head.jpg',64,284,880,t,T(1,'নভেম্বরে'),{rot:-1,seed:21})
- +photo(N+'mural_photo.jpg',150,456,720,410,t,T(1,'ঢাকা'),{rot:1.8,tape:true})
+ +photo(N+'mural_photo.jpg',150,456,720,410,t,T(1,'ঢাকা'),{rot:1.8,tape:true,mk:[['ring',[.35,.08,.69,.68],tK,{th:7}]]})
  +label('ঢাবি · শামসুন নাহার হল',600,410,t,tS,{bg:C.ink,size:24})
- +ring(410,500,300,250,t,tK,{d:.4})
- +src('ছবি: <b>জুমবাংলা</b>, ২১ নভেম্বর ২০২৪',120,900,t,T(1,'দেয়ালচিত্রের'),{color:C.mute})
+  +src('ছবি: <b>জুমবাংলা</b>, ২১ নভেম্বর ২০২৪',120,900,t,T(1,'দেয়ালচিত্রের'),{color:C.mute})
  +panel(560,852,390,120,t,tK-.08,{rot:-3,seed:33,amp:1.5})
  +kin('কালো রঙ',560,866,92,C.ink,t,tK,{w:390,align:'center',rot:-3,out:tQ-.1})
  +kin('ক্ষমা',560,860,104,C.redP,t,tQ,{w:390,align:'center',rot:-3})});
@@ -65,9 +64,8 @@ S(T(1,'সেইদিনই'),T(1,'সাংবাদিকরা'),t=>{const t
  +panel(L,300,900,560,t,T(1,'পদার্থবিজ্ঞান'),{rot:-.6,seed:9,amp:.4})
  +clip(N+'bdn_logo.jpg',290,316,420,t,T(1,'পদার্থবিজ্ঞান'),{seed:4,shadow:false,pad:6})
  +clip(N+'bdn_head.jpg',84,404,830,t,T(1,'খন্দকার'),{rot:-.4,seed:5,shadow:false})
- +clip(N+'bdn_quote.jpg',76,690,860,t,T(1,'ফেসবুকে'),{rot:1.1,seed:9})
- +div(326,840,520,40,`background:rgba(200,55,45,.32);mix-blend-mode:multiply;transform:rotate(1.1deg);transform-origin:0 50%;width:${520*E(t,tq,.9,eIO)}px`)
- +stamp('মুরতাদ',540,540,96,t,tm)
+ +clip(N+'bdn_quote.jpg',76,690,860,t,T(1,'ফেসবুকে'),{rot:1.1,seed:9,over:hlBox([.37,.74,.93,.99],t,tq,{d:.9})})
+  +stamp('মুরতাদ',540,540,96,t,tm)
  +src('সূত্র: <b>বিডিনিউজ২৪</b>, ৯ ডিসেম্বর ২০২৫ · একই খবর প্রথম আলো, জাগো নিউজে',L+4,900,t,T(1,'ক্যাপশন'),{color:C.mute})});
 
 S(T(1,'সাংবাদিকরা'),T(2,'আজ'),t=>{const t0=T(1,'সাংবাদিকরা'),ta=T(1,'ভালো');
@@ -75,8 +73,7 @@ S(T(1,'সাংবাদিকরা'),T(2,'আজ'),t=>{const t0=T(1,'সা�
  +src('ছবি: জাগো নিউজ',L,494,t,t0,{color:C.mute,size:19})
  +kin('সাংবাদিকরা প্রশ্ন করলে',430,262,40,C.mute,t,t0,{font:'SA'})
  +kin('তাঁর জবাব:',430,318,52,C.paper,t,T(1,'বললেন'))
- +panel(L,540,900,330,t,T(1,'ব্যাখ্যা'),{seed:12,rot:.8,amp:.6,inner:`<div style="padding:44px 52px;font:400 44px SA;line-height:1.55;color:${C.ink}">“আমার বক্তব্যের সত্যতা যাচাই করতে চাইলে কোনো <span style="color:${C.redP}">ভালো আলেমের</span> কাছে জানতে পারেন।”</div>`})
- +uline(L+460,712,300,t,ta,{color:C.red,th:7,d:.5})
+ +panel(L,540,900,330,t,T(1,'ব্যাখ্যা'),{seed:12,rot:.8,amp:.6,inner:`<div style="padding:44px 52px;font:400 44px SA;line-height:1.55;color:${C.ink}">“আমার বক্তব্যের সত্যতা যাচাই করতে চাইলে কোনো <span style="color:${C.redP}">${mk('ভালো আলেমের',t,ta,{type:'ul',color:C.red,th:7})}</span> কাছে জানতে পারেন।”</div>`})
  +src('সূত্র: <b>বিডিনিউজ২৪</b>-কে দেওয়া বক্তব্য, ৯ ডিসেম্বর ২০২৫',L+4,900,t,T(1,'ব্যাখ্যা'),{color:C.mute})});
 
 S(T(2,'আজ'),T(3,'এইটা'),t=>{const t0=T(2,'আজ'),t1=T(2,'১৪৬তম'),t2=T(2,'৯৪তম');
@@ -89,8 +86,7 @@ S(T(2,'আজ'),T(3,'এইটা'),t=>{const t0=T(2,'আজ'),t1=T(2,'১৪৬
 
 S(T(3,'এইটা'),T(4,'আমাদের'),t=>{const t0=T(3,'এইটা'),tn=T(3,'না।'),ts=T(3,'স্ক্রিনশট'),tr=T(3,'রায়'),tc=T(3,'কেস');
  const flash=t>=ts&&t<ts+.12?`<div style="position:absolute;inset:0;background:#fff;opacity:${(1-(t-ts)/.12)*.8}"></div>`:'';
- return kin('ধর্মীয় বিতর্ক',L,250,110,C.paper,t,T(3,'ধর্মীয়'),{out:ts-.15})
- +strike(L-10,320,640,t,tn,{out:ts-.15,color:C.red})
+ return kin(mk('ধর্মীয় বিতর্ক',t,tn,{type:'st',color:C.red,th:10}),L,250,110,C.paper,t,T(3,'ধর্মীয়'),{out:ts-.15})
  +svgEl(140,420,300,220,t,ts-.4,SIL.book(C.paper2),{})
  +svgEl(260,330,260,500,t,ts-.25,SIL.phone('#2b3550')+`<text x="130" y="260" text-anchor="middle" font-family="SA" font-size="26" fill="${C.mute}">স্ক্রিনশট</text>`,{rot:8})
  +kin('স্ক্রিনশট',560,420,74,C.paper,t,ts)
@@ -123,14 +119,15 @@ const NAB=[
  {txt:'আমাদিগকে অন্ধকারে রাখিবার জন্যে পুরুষগণ এই'},
  {txt:'ধর্মগ্রন্থগুলি <span class="k1">ইশ্বরের আদেশ</span> বলিয়া প্রচার করিয়াছেন।'},
  {txt:'এই ধর্মগ্রন্থগুলি পুরুষরচিত বিধিব্যবস্থা ভিন্ন কিছুই নহে।'},
- {txt:'… <span class="k2">মুনিদের</span> বিধানে যে কথা শুনিতে পান, কোনো', blur:1},
- {txt:'<span class="k3">স্ত্রী-মুনির</span> বিধানে হয়ত তাঁহার বিপরীত নিয়ম', blur:1},
+ {txt:'… <span class="k2" data-a="muni">মুনিদের</span> বিধানে যে কথা শুনিতে পান, কোনো', blur:1},
+ {txt:'<span class="k3" data-a="smuni">স্ত্রী-মুনির</span> বিধানে হয়ত তাঁহার বিপরীত নিয়ম', blur:1},
  {txt:'দেখিতে পাইতেন। …', blur:1},
 ];
+function CROP(){const a=AR('nab3'),b=AR('nab5');if(!a||!b)return {x:L+34,y:560,w:832,h:150};return {x:a.x-16,y:a.y-8,w:Math.max(a.w,b.w)+32,h:b.y+b.h-a.y+16}}
 function nabanur(t,t0,{reveal=0,dimAll=0}={}){
  // reveal 0: only crop (lines 3-5) sharp; 1: everything sharp
  const lines=NAB.map((l,i)=>({...l,blur:l.blur&&reveal<1?1:0,st:l.blur?`opacity:${lerp(.25,1,reveal)};filter:blur(${lerp(3,0,reveal)}px);`:''}));
- const html=`<div style="padding:30px 44px"><div style="font:400 30px LP;color:${C.ink};text-align:center;border-bottom:3px double ${C.ink};padding-bottom:8px;margin-bottom:12px">নবনূর · ভাদ্র ১৩১১ (১৯০৪)</div><div style="font:400 44px LP;text-align:center;color:${C.ink};margin-bottom:10px">আমাদের অবনতি</div>${NAB.map((l,i)=>`<div style="font:400 29px SA;line-height:1.62;color:${C.ink};${l.blur?`opacity:${lerp(.28,1,reveal)};filter:blur(${lerp(3.2,0,reveal).toFixed(2)}px)`:''}">${l.txt}</div>`).join('')}<div style="font:400 19px SA;color:${C.muteP};margin-top:14px;text-align:right">পাঠ থেকে পুনর্নির্মাণ · মূল পত্রিকার ছবি নয়</div></div>`;
+ const html=`<div style="padding:30px 44px"><div style="font:400 30px LP;color:${C.ink};text-align:center;border-bottom:3px double ${C.ink};padding-bottom:8px;margin-bottom:12px">নবনূর · ভাদ্র ১৩১১ (১৯০৪)</div><div style="font:400 44px LP;text-align:center;color:${C.ink};margin-bottom:10px">আমাদের অবনতি</div>${NAB.map((l,i)=>`<div ${i===3?'data-a="nab3"':i===5?'data-a="nab5"':''} style="font:400 29px SA;line-height:1.62;color:${C.ink};${l.blur?`opacity:${lerp(.28,1,reveal)};filter:blur(${lerp(3.2,0,reveal).toFixed(2)}px)`:''}">${l.txt}</div>`).join('')}<div style="font:400 19px SA;color:${C.muteP};margin-top:14px;text-align:right">পাঠ থেকে পুনর্নির্মাণ · মূল পত্রিকার ছবি নয়</div></div>`;
  return panel(L+10,268,880,700,t,t0,{bg:'#f6efdc',seed:55,amp:.5,inner:html,rot:-.5})}
 
 S(T(4,'১৯০৪'),T(6,'হুমায়ুন'),t=>{const t0=T(4,'১৯০৪'),tl=T(4,'দুইটা',1),td=T(5,'আদেশপত্র');
@@ -138,8 +135,8 @@ S(T(4,'১৯০৪'),T(6,'হুমায়ুন'),t=>{const t0=T(4,'১৯�
  return nabanur(t,T(4,'নবনূর'))
  +kin('১৯০৪',L,228,64,C.redP,t,t0,{out:T(4,'নবনূর')+.3})
  +label('২৪ বছর বয়সী রোকেয়া',640,232,t,T(4,'চব্বিশ'),{bg:C.ink,color:C.paper,size:26})
- +(t>=tl?div(L+34,lerp(268,560,crop),lerp(880,832,crop),lerp(700,150,crop),`border:6px solid ${C.red};box-shadow:0 0 0 2000px rgba(239,230,210,${(.55*crop).toFixed(2)})`):'')
- +(t>=tl?label('ক্রপ',L+34,522,t,tl+.3,{size:24}):'')
+ +(t>=tl?(()=>{const c=CROP();return div(lerp(L+10,c.x,crop),lerp(268,c.y,crop),lerp(880,c.w,crop),lerp(700,c.h,crop),`border:6px solid ${C.red};box-shadow:0 0 0 2000px rgba(239,230,210,${(.55*crop).toFixed(2)})`)
+   +label('ক্রপ',c.x,c.y-44,t,tl+.3,{size:24})})():'')
  +div(0,0,0,0,'',`<style>.k1{background:linear-gradient(transparent 60%, rgba(200,55,45,${(.45*E(t,td,.5)).toFixed(2)}) 60%)}</style>`)});
 
 S(T(6,'হুমায়ুন'),T(7,'একই'),t=>{const t0=T(6,'হুমায়ুন'),tm=T(6,'‘মূর্তিভাঙা’'),tt=T(6,'ফেসবুকের'),tr=T(6,'‘মুরতাদ’'),tc=T(6,'ক্রপ');
@@ -155,13 +152,13 @@ S(T(6,'হুমায়ুন'),T(7,'একই'),t=>{const t0=T(6,'হুম�
  +kin('কোথা থেকে ক্রপ করা?',L,860,46,C.redP,t,T(6,'স্ক্রিনশটটা'),{font:'LP'});
  // the turn: the crop frame opens to the whole page
  return nabanur(t,tc-1,{reveal:op})
- +div(lerp(L+34,L+16,op),lerp(560,262,op),lerp(832,868,op),lerp(150,712,op),`border:6px solid ${C.red};opacity:${1-op*.85}`)
+ +(()=>{const c=CROP();return div(lerp(c.x,L+16,op),lerp(c.y,262,op),lerp(c.w,868,op),lerp(c.h,712,op),`border:6px solid ${C.red};opacity:${1-op*.85}`)})()
  +kin('ক্রপ',700,226,56,C.redP,t,tc,{out:tc+1.1})});
 
 S(T(7,'একই'),T(8,'আর'),t=>{const tmu=T(7,'‘মুনি’।'),tst=T(7,'স্ত্রী'),tmn=T(7,'মনুসংহিতা'),tsi=T(7,'সিল');
  const pageOut=tmn-.4;
  return (t<pageOut+.4?div(0,0,1080,1350,`opacity:${1-E(t,pageOut,.4)}`,nabanur(t,-5,{reveal:1})
-   +ring(L+26,812,230,70,t,tmu,{d:.4})+ring(L+20,858,300,70,t,tst,{d:.4})):'')
+   +ringA('muni',t,tmu,{d:.4,pad:12})+ringA('smuni',t,tst,{d:.4,pad:12})):'')
  +(t>=tmu&&t<pageOut?label('একই প্যারার নিচেই',640,232,t,T(7,'একই'),{bg:C.ink,color:C.paper,size:26}):'')
  +kin('কোরআনের বেলায় কেউ ‘মুনি’ বলে না',L,232,40,C.ink,t,T(7,'কোরআনের'),{font:'SA',out:pageOut})
  +(t>=tmn?manu(t,tmn,tsi):'')});
@@ -181,16 +178,15 @@ S(T(9,'ওই'),T(10,'রোকেয়ার'),t=>{const t0=T(9,'ওই'),tb=T
  const yrs=Math.round(lerp(1904,2026,E(t,t122,1.2,eIO))).toString().replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
  const cut=E(t,tk,.6,eIO);
  return panel(L+10,240,880,600,t,t0,{bg:'#f6efdc',seed:77,amp:.5,rot:.6,inner:`<div style="padding:28px 44px"><div style="font:400 26px LP;color:${C.ink};text-align:center">মতিচূর · প্রথম খণ্ড</div><div style="font:400 44px LP;text-align:center;color:${C.ink};margin:4px 0 14px">স্ত্রীজাতির অবনতি</div>`
-   +`<div style="font:400 28px SA;line-height:1.6;color:${C.ink};opacity:.85">… আমাদিগকে অন্ধকারে রাখিবার জন্যে পুরুষগণ এই ধর্মগ্রন্থগুলি ইশ্বরের আদেশ বলিয়া প্রচার করিয়াছেন …</div>`
-   +`<div style="font:400 24px SA;line-height:1.5;color:${C.ink};margin-top:26px;border-top:1px solid ${C.muteP};padding-top:10px">পাদটীকা: “কিন্তু এস্থলে আমরা ধর্মগ্রন্থের কোন মতামত লইয়া আলোচনা করিব না।”</div></div>`})
- +strike(L+50,392,800,t,tb,{color:C.red})+strike(L+50,438,800,t,tb+.15,{color:C.red})+strike(L+50,484,500,t,tb+.3,{color:C.red})
- +label('নিজেই বাদ দিলেন',L+500,500,t,T(9,'নিজেই'),{size:28})
- +ring(L+30,560,860,140,t,T(9,'দিছিলেন।'),{d:.5,color:C.gold,th:5,rot:-1})
+   +`<div style="font:400 28px SA;line-height:1.6;color:${C.ink};opacity:.85">${mk('… আমাদিগকে অন্ধকারে রাখিবার জন্যে পুরুষগণ এই ধর্মগ্রন্থগুলি ইশ্বরের আদেশ বলিয়া প্রচার করিয়াছেন …',t,tb,{type:'st',color:C.red,th:8,d:.9})}</div>`
+   +`<div data-a="foot" style="font:400 24px SA;line-height:1.5;color:${C.ink};margin-top:26px;border-top:1px solid ${C.muteP};padding-top:10px">পাদটীকা: “কিন্তু এস্থলে আমরা ধর্মগ্রন্থের কোন মতামত লইয়া আলোচনা করিব না।”</div></div>`})
+ +label('নিজেই বাদ দিলেন',L+560,800,t,T(9,'নিজেই'),{size:30,out:tq-.25})
+ +ringA('foot',t,T(9,'দিছিলেন।'),{d:.5,color:C.gold,th:5,rot:-1,pad:16})
  +kin('কেন? চাপে, নাকি ভুল ব্যাখ্যার ভয়ে?',L,870,40,C.ink,t,tq,{font:'SA',out:t122-.2})
  +kin('লিখে যান নাই',L,930,34,C.muteP,t,T(9,'লিখে'),{font:'SA',out:t122-.2})
  +kin(yrs,L,860,96,C.ink,t,t122,{pop:false,out:tk-.2})+kin('বছর পর',L+260,900,44,C.ink,t,T(9,'বছর',1),{out:tk-.2})
  +stamp('বাতিল ড্রাফট',560,860,56,t,tx,{rot:-6,color:C.redP,out:tk-.2})
- +(t>=tk?div(0,lerp(560,560,cut),1080,6,`background:${C.red};width:${1080*cut}px`)+svgEl(lerp(-60,1000,cut),520,170,100,t,tk,SIL.scissors(C.ink),{dy:0}):'')
+ +(t>=tk?(()=>{const y=(AR('foot')||{y:574}).y-14;return div(0,y,1080,6,`background:${C.red};width:${1080*cut}px`)+svgEl(lerp(-60,1000,cut),y-40,170,100,t,tk,SIL.scissors(C.ink),{dy:0})})():'')
  +kin('উদ্দেশ্যমূলক কাটছাঁট',L,870,74,C.redP,t,tk)});
 
 S(T(10,'রোকেয়ার'),T(11,'১৯২৭'),t=>{const t0=T(10,'রোকেয়ার'),t04=T(10,'১৯০৪'),t26=T(10,'১৯২৬'),t27=T(10,'১৯২৭');
@@ -218,8 +214,7 @@ function typeT(s,x,y,size,t,t0,d){if(t<t0)return '';const n=Math.floor(clamp((t-
 S(T(12,'এইটা'),T(13,'এর'),t=>{const t0=T(12,'এইটা'),tn=T(12,'না।'),td=T(12,'দালালিটা');
  const fall=E(t,td-.2,.7,k=>k*k);
  return svgEl(340,380,300,320,t,-1,SIL.scale(C.paper,0),{vb:'-20 0 340 320'})
- +kin('নাস্তিকের যুক্তি',L,240,70,C.paper,t,T(12,'নাস্তিক'),{out:T(12,'এইটা',1)})
- +strike(L-6,282,520,t,tn,{color:C.redN,out:T(12,'এইটা',1)})
+ +kin(mk('নাস্তিকের যুক্তি',t,tn,{type:'st',color:C.redN,th:9}),L,240,70,C.paper,t,T(12,'নাস্তিক'),{out:T(12,'এইটা',1)})
  +kin('আল্লাহর ন্যায়বিচার সামনে রেখে',L,240,46,C.mute,t,T(12,'আল্লাহর'),{font:'SA'})
  +svgEl(400,lerp(400,700,fall),180,130,t,t0+1,SIL.mask('#3a4566'),{rot:fall*40,dy:0})
  +kin('দালালি',L,800,130,C.redN,t,td,{w:900,align:'center'})
@@ -370,7 +365,7 @@ S(T(22,'প্রয়াত'),T(24,'আসলে'),t=>{const t0=T(22,'প্�
 
 S(T(24,'আসলে'),T(25,'তাই'),t=>{const t0=T(24,'আসলে'),tu=T(24,'আমাদের।'),tp=T(24,'প্যাকেজ'),tf=T(24,'ফেরেশতা'),ts=T(24,'শয়তান'),tc=T(24,'চব্বিশ'),tb=T(24,'রেডিমেড');
  const turn=E(t,T(24,'সমস্যাটা',1)-.2,.9,eIO);
- if(t<tp) return div(lerp(300,40,turn),lerp(420,240,turn),lerp(480,1000,turn),lerp(360,760,turn),`border:8px solid ${C.red};transform:perspective(900px) rotateY(${lerp(55,0,turn)}deg)`)
+ if(t<tp) return div(lerp(300,L,turn),lerp(420,240,turn),lerp(480,900,turn),lerp(360,740,turn),`border:8px solid ${C.red};transform:perspective(900px) rotateY(${lerp(55,0,turn)}deg)`)
   +kin('সমস্যাটা রোকেয়ার না',L,460,64,C.muteP,t,T(24,'সমস্যাটা'),{w:900,align:'center',out:T(24,'সমস্যাটা',1)})
   +kin('সমস্যাটা',L,470,70,C.ink,t,T(24,'সমস্যাটা',1),{w:900,align:'center'})
   +kin('আমাদের',L,560,170,C.redP,t,tu,{w:900,align:'center'})
@@ -378,7 +373,7 @@ S(T(24,'আসলে'),T(25,'তাই'),t=>{const t0=T(24,'আসলে'),tu=T(
  const traits=[['২৪-এ লেখা লাইন, ২৫-এ নিজেই কাটা',tc],['সারা জীবন বোরকা',T(24,'সারা')],['হাদিস দিয়া পুরুষতন্ত্রকে ঘুষি',T(24,'হাদিস')],['ইসলামের নামে সংগঠন',T(24,'ইসলামের')]];
  const bounce=t>=tb?Math.abs(Math.sin((t-tb)*7))*40*(1-E(t,tb,1.2)):0;
  return svgEl(80,560,260,220,t,tf-.5,SIL.box(C.ink,0))+kin('ফেরেশতা',80,800,46,C.ink,t,tf,{w:260,align:'center'})
-  +svgEl(740,560,260,220,t,ts-.5,SIL.box(C.ink,0))+kin('শয়তান',740,800,46,C.ink,t,ts,{w:260,align:'center'})
+  +svgEl(690,560,260,220,t,ts-.5,SIL.box(C.ink,0))+kin('শয়তান',690,800,46,C.ink,t,ts,{w:260,align:'center'})
   +kin('সহজ প্যাকেজ',L,236,56,C.ink,t,tp)
   +photo(P+'rokeya.jpg',410,400-bounce,250,320,t,tc-.4,{rot:-3,filter:OLD,pad:10})
   +traits.map(([s,tt],i)=>label(s,i%2?560:L,320+i*0,t,tt,{bg:C.ink,color:C.paper,size:26,out:traits[i+1]?traits[i+1][1]-.05:null})).join('')
@@ -395,7 +390,7 @@ S(T(25,'তাই'),T(26,'আমরা'),t=>{const t0=T(25,'তাই'),tu=T(25,
  +stamp('কাফিরও',600,860,80,t,tk,{color:C.redP,rot:-7})});
 
 /* final: sudden silence, the black paint becomes ink, the book opens */
-S(T(26,'আমরা'),485.6,t=>{const tp=T(26,'পদক'),tf=T(26,'ফতোয়া'),tk=T(26,'কালো'),tb=T(26,'বইগুলা'),tr=T(26,'পড়ার');
+S(T(26,'আমরা'),BLACK[0],t=>{const tp=T(26,'পদক'),tf=T(26,'ফতোয়া'),tk=T(26,'কালো'),tb=T(26,'বইগুলা'),tr=T(26,'পড়ার');
  const drip=E(t,tk+.6,2.2,eIO),open=E(t,tr,.7,eIO);
  return kin('পদক দিতে জানি',L,240,64,C.ink,t,tp)
  +kin('ফতোয়া দিতে জানি',L,330,64,C.ink,t,tf)
@@ -408,8 +403,8 @@ S(T(26,'আমরা'),485.6,t=>{const tp=T(26,'পদক'),tf=T(26,'ফতো�
  +kin('পড়ার সময় হয় না',L,880,90,C.redP,t,tr,{w:900,align:'center'})});
 
 /* black, then end card; last 0.6 s returns to the opening frame for the loop */
-S(485.6,487.1,t=>'');
-S(487.1,END,t=>{const t0=487.1;
+S(BLACK[0],BLACK[1],t=>'');
+S(BLACK[1],END,t=>{const t0=BLACK[1];
  return kin('শেষ কবে রোকেয়ার',L,470,74,C.paper,t,t0+.2,{w:900,align:'center'})
  +kin('একটা বই খুলেছেন?',L,560,90,C.gold,t,t0+.5,{w:900,align:'center'})
  +div(L+300,690,300,6,`background:${C.red};${ent(t,t0+.8)}`)

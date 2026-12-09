@@ -23,23 +23,28 @@ function T(p,w,n=0){let c=0;for(const x of WD){if(x[1]===p&&x[0].includes(w)){if
 function TE(p,w,n=0){let c=0;for(const x of WD){if(x[1]===p&&x[0].includes(w)){if(c===n)return x[3];c++}}throw new Error('word not found p'+p+' '+w)}
 
 /* entrance: returns style string for an element entering at t0 */
-function ent(t,t0,{d=.45,dy=28,dx=0,s0=1,rot=0,out=null,od=.3}={}){
- const k=E(t,t0,d);let o=clamp((t-t0)/(d*.5));
+function ent(t,t0,{d=.34,dy=40,dx=0,s0=.94,rot=0,out=null,od=.22}={}){
+ const k=E(t,t0,d,eBack);let o=clamp((t-t0)/(d*.4));
  if(out!=null){const q=E(t,out,od,eIO);o*=1-q;}
  return `opacity:${o.toFixed(3)};transform:translate(${(dx*(1-k)).toFixed(1)}px,${(dy*(1-k)).toFixed(1)}px) scale(${lerp(s0,1,k).toFixed(4)}) rotate(${rot}deg);`}
 function vis(t,t0,out){return t>=t0&&(out==null||t<out+.4)}
 
 /* primitives */
 function div(x,y,w,h,style,inner=''){return `<div style="position:absolute;left:${x}px;top:${y}px;${w!=null?`width:${w}px;`:''}${h!=null?`height:${h}px;`:''}${style}">${inner}</div>`}
-function clip(src,x,y,w,t,t0,{rot=0,seed=1,out=null,pad=12,shadow=true,amp=1.1,dy=30}={}){
+function clip(src,x,y,w,t,t0,{rot=0,seed=1,out=null,pad=12,shadow=true,amp=1.1,dy=44,over=''}={}){
  if(!vis(t,t0,out))return '';
  return div(x,y,w,null,`background:${C.paper};padding:${pad}px;clip-path:${torn(seed,amp)};${shadow?'filter:drop-shadow(0 14px 22px rgba(0,0,0,.45));':''}${ent(t,t0,{dy,rot,out})}`,
- `<img src="${src}" style="display:block;width:100%;filter:contrast(1.06) saturate(.8)">`)}
-function photo(src,x,y,w,h,t,t0,{rot=0,out=null,filter='',pos='50% 50%',pad=14,tape=false,s0=1.04,dy=34}={}){
+ `<div style="position:relative"><img src="${src}" style="display:block;width:100%;filter:contrast(1.06) saturate(.8)">${over}</div>`)}
+function photo(src,x,y,w,h,t,t0,{rot=0,out=null,filter='',pos='50% 50%',pad=14,tape=false,s0=.92,dy=46,over='',kb=.07,mk=[]}={}){
  if(!vis(t,t0,out))return '';
  const tp=tape?`<div style="position:absolute;left:${w/2-70}px;top:-18px;width:140px;height:40px;background:rgba(232,220,190,.8);transform:rotate(${-rot*1.6-3}deg)"></div>`:'';
+ /* marks in image fractions -> fractions of the visible (object-fit:cover) box */
+ let ov=over;if(mk.length&&typeof IMG!=='undefined'&&IMG[src]){const [IW,IH]=IMG[src],iw=w-2*pad,ih=h-2*pad,sc=Math.max(iw/IW,ih/IH),DW=IW*sc,DH=IH*sc;
+  const [px,py]=pos.split(' ').map(v=>parseFloat(v)/100),ox=(iw-DW)*px,oy=(ih-DH)*py;
+  const cv=f=>[(ox+f[0]*DW)/iw,(oy+f[1]*DH)/ih,(ox+f[2]*DW)/iw,(oy+f[3]*DH)/ih];
+  for(const [ty,f,tm,o] of mk)ov+=(ty==='ring'?ringBox:hlBox)(cv(f),t,tm,o||{})}
  return div(x,y,w,h,`background:#f4efe3;padding:${pad}px;box-shadow:0 20px 44px rgba(0,0,0,.5);${ent(t,t0,{dy,rot,out,s0})}`,
- `<img src="${src}" style="display:block;width:100%;height:100%;object-fit:cover;object-position:${pos};filter:${filter}">${tp}`)}
+ `<div style="width:100%;height:100%;overflow:hidden;position:relative"><div style="position:absolute;inset:0;transform:scale(${(1+kb*clamp((t-t0)/9)).toFixed(4)});transform-origin:${pos}"><img src="${src}" style="display:block;width:100%;height:100%;object-fit:cover;object-position:${pos};filter:${filter}">${ov}</div></div>${tp}`)}
 function kin(text,x,y,size,color,t,t0,{w=null,align='left',font='LP',out=null,rot=0,pop=true,lh=1.05,ls=0,weight=400,shadow=''}={}){
  if(!vis(t,t0,out))return '';
  const k=E(t,t0,.22);const s=pop?lerp(1.12,1,k):1;let o=t>=t0?1:0;
@@ -97,3 +102,23 @@ const SIL={
  box:(c,lid=0)=>`<g fill="${c}"><rect x="0" y="40" width="260" height="170"/><rect x="-10" y="${20-lid}" width="280" height="30" transform="rotate(${-lid} 0 40)"/></g>`,
  podium:(c)=>`<g fill="${c}"><path d="M30 150 h160 l-20 160 h-120z"/><rect x="20" y="130" width="180" height="24"/><line x1="140" y1="130" x2="170" y2="60" stroke="${c}" stroke-width="6"/><circle cx="172" cy="56" r="10"/></g>`,
 };
+
+/* ── marks that belong to what they mark ── */
+/* inside a photo/clip: box in image fractions [x0,y0,x1,y1] */
+function hlBox(f,t,t0,{color='rgba(229,90,74,.42)',d=.55}={}){if(t<t0)return '';const k=E(t,t0,d,eIO);
+ return `<div style="position:absolute;left:${f[0]*100}%;top:${f[1]*100}%;width:${(f[2]-f[0])*100*k}%;height:${(f[3]-f[1])*100}%;background:${color};mix-blend-mode:multiply"></div>`}
+function ringBox(f,t,t0,{color=C.red,th=6,d=.45}={}){if(t<t0)return '';const k=E(t,t0,d,eIO);
+ return `<svg viewBox="0 0 100 100" preserveAspectRatio="none" style="position:absolute;left:${f[0]*100}%;top:${f[1]*100}%;width:${(f[2]-f[0])*100}%;height:${(f[3]-f[1])*100}%;overflow:visible"><ellipse cx="50" cy="50" rx="50" ry="50" pathLength="1" fill="none" stroke="${color}" stroke-width="${th}" vector-effect="non-scaling-stroke" stroke-dasharray="1 1" stroke-dashoffset="${(1-k).toFixed(3)}" transform="rotate(-90 50 50)"/></svg>`}
+/* inline text marks: highlighter / underline / strike, drawn on the words themselves (multi-line safe) */
+function mk(text,t,t0,{type='hl',color=null,d=.5,name=null,th=null}={}){
+ const k=t<t0?0:E(t,t0,d,eIO);const c=color||(type==='hl'?'rgba(229,90,74,.38)':C.red);
+ const pos=type==='hl'?'0 88%':type==='ul'?'0 96%':'0 56%';const h=type==='hl'?'48%':`${th||(type==='ul'?6:7)}px`;
+ return `<span ${name?`data-a="${name}"`:''} style="background-image:linear-gradient(${c},${c});background-repeat:no-repeat;background-position:${pos};background-size:${(k*100).toFixed(1)}% ${h};-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 2px">${text}</span>`}
+/* anchors: any element with data-a="name" is measured once (settled, no camera) and marks can use its box */
+const ANCH={};
+function AR(n){return ANCH[n]||null}
+function ringA(n,t,t0,{pad=14,color=C.red,th=6,d=.45,rot=-3,out=null}={}){const r=AR(n);if(!r)return '';
+ return ring(r.x-pad,r.y-pad,r.w+2*pad,r.h+2*pad,t,t0,{color,th,d,rot,out})}
+function boxA(n,t,t0,{pad=10,color=C.red,th=6,d=.4,out=null}={}){const r=AR(n);if(!r||!vis(t,t0,out))return '';const k=E(t,t0,d,eOut);
+ let o=1;if(out!=null)o=1-E(t,out,.25);
+ return div(r.x-pad,r.y-pad,r.w+2*pad,r.h+2*pad,`border:${th}px solid ${color};opacity:${o*clamp((t-t0)/.12)};transform:scale(${lerp(1.15,1,k).toFixed(3)})`)}
