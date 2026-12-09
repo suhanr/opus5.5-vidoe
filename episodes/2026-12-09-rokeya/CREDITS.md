@@ -53,4 +53,4 @@
 
 ## শব্দ
 - সংগীত: কোডে তৈরি (কোনো রেকর্ডেড সংগীত নয়)।
-- সাউন্ড ইফেক্ট: Freesound.org, সব CC0 — তালিকা `out/mix.credits.txt` ও `final/publish_text.md`-এ।
+- সাউন্ড ইফেক্ট: Freesound.org, সব CC0 — তালিকা `final/sfx_credits.txt`-এ। ব্যাকগ্রাউন্ড মিউজিক কোডে তৈরি (নিজস্ব)।

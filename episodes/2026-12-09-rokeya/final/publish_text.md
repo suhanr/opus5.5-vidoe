@@ -12,7 +12,7 @@
 
 যে লাইন দেখিয়ে একদল তাঁকে "মূর্তিভাঙা" বলে আর আরেকদল "মুরতাদ", ১৯০৪ সালের সেই লাইনগুলো রোকেয়া নিজেই পরে তাঁর বই 'মতিচূর'-এ ছাপানোর সময় বাদ দিয়েছিলেন। দুই পক্ষই এই তথ্যটা চেপে যায়।
 
-১৯২৭-এর 'God Gives, Man Robs', ১৯২৬-এর নারী শিক্ষা সম্মেলনের ভাষণ, 'অবরোধবাসিনী', আর ২১ বছর ধরে একটা স্কুল চালানো: আট মিনিটে একজন জটিল মানুষকে তাঁর নিজের লেখা দিয়ে দেখার চেষ্টা।
+১৯২৭-এর 'God Gives, Man Robs', ১৯২৬-এর নারী শিক্ষা সম্মেলনের ভাষণ, 'অবরোধবাসিনী', আর ২১ বছর ধরে একটা স্কুল চালানো: সাত মিনিটে একজন জটিল মানুষকে তাঁর নিজের লেখা দিয়ে দেখার চেষ্টা।
 
 আজ তাঁর ১৪৬তম জন্মদিন, ৯৪তম মৃত্যুবার্ষিকী।
 শেষ কবে রোকেয়ার একটা বই খুলেছেন?
@@ -44,12 +44,12 @@
 
 **টাইমস্ট্যাম্প**
 0:00 দুই ডিসেম্বরের প্যাটার্ন
-0:57 ক্রপ করা স্ক্রিনশট: যে লাইন নিয়ে তর্ক
-2:55 রোকেয়ার নিজের যুক্তি (১৯২৬, ১৯২৭, ১৯৩১)
-4:23 পর্দা আর কারাগার
-5:33 একটা জীবন: পায়রাবন্দ থেকে কলকাতা
-7:00 তিনজন মানুষ, তিনটা আলাদা রোকেয়া
-8:07 শেষ প্রশ্ন
+0:45 ক্রপ করা স্ক্রিনশট: যে লাইন নিয়ে তর্ক
+2:27 রোকেয়ার নিজের যুক্তি (১৯২৬, ১৯২৭, ১৯৩১)
+3:41 পর্দা আর কারাগার
+4:41 একটা জীবন: পায়রাবন্দ থেকে কলকাতা
+5:54 তিনজন মানুষ, তিনটা আলাদা রোকেয়া
+6:50 শেষ প্রশ্ন
 
 **সংবাদসূত্র**
 - জুমবাংলা, ২১ নভেম্বর ২০২৪ (দেয়ালচিত্রে কালো রঙ, শিক্ষার্থীর ক্ষমা চাওয়া)
@@ -74,21 +74,27 @@
 সংগীত কোডে তৈরি। সাউন্ড ইফেক্ট Freesound.org থেকে (সব CC0):
 - stamp: "15FPanska_KristynaHaupt" — https://freesound.org/people/15FPanska_KristynaHaupt/sounds/461888/ (CC0)
 - pen: "Anthousai" — https://freesound.org/people/Anthousai/sounds/337087/ (CC0)
-- paper_tap: "Captaingerbear" — https://freesound.org/people/Captaingerbear/sounds/155626/ (CC0)
 - stamp: "I.fekry" — https://freesound.org/people/I.fekry/sounds/470710/ (CC0)
-- paper_tap: "IENBA" — https://freesound.org/people/IENBA/sounds/834340/ (CC0)
-- paper_tap: "JelloApocalypse" — https://freesound.org/people/JelloApocalypse/sounds/802604/ (CC0)
+- pencil: "JellyDaisies" — https://freesound.org/people/JellyDaisies/sounds/761665/ (CC0)
 - chain: "Roxis_Boy" — https://freesound.org/people/Roxis_Boy/sounds/401622/ (CC0)
 - paper: "Spaghetto87" — https://freesound.org/people/Spaghetto87/sounds/731484/ (CC0)
 - coin: "VSokorelos" — https://freesound.org/people/VSokorelos/sounds/346168/ (CC0)
 - page: "amholma" — https://freesound.org/people/amholma/sounds/344359/ (CC0)
+- whoosh_card: "brokenmachinery" — https://freesound.org/people/brokenmachinery/sounds/730078/ (CC0)
+- slide: "buzzatsea" — https://freesound.org/people/buzzatsea/sounds/468035/ (CC0)
 - shutter: "darranambler" — https://freesound.org/people/darranambler/sounds/350641/ (CC0)
 - stamp: "eddies2000" — https://freesound.org/people/eddies2000/sounds/448474/ (CC0)
+- whoosh_card: "eyesonlegs" — https://freesound.org/people/eyesonlegs/sounds/464302/ (CC0)
 - pen: "growlerr" — https://freesound.org/people/growlerr/sounds/333028/ (CC0)
+- pencil: "jay_mar" — https://freesound.org/people/jay_mar/sounds/561312/ (CC0)
+- whoosh_card: "jorgemt" — https://freesound.org/people/jorgemt/sounds/789465/ (CC0)
 - paper: "keweldog" — https://freesound.org/people/keweldog/sounds/181774/ (CC0)
+- slide: "khenshom" — https://freesound.org/people/khenshom/sounds/842492/ (CC0)
+- slide: "kyles" — https://freesound.org/people/kyles/sounds/451411/ (CC0)
 - pen: "redsedona" — https://freesound.org/people/redsedona/sounds/540567/ (CC0)
 - paper: "rsellick" — https://freesound.org/people/rsellick/sounds/545532/ (CC0)
 - typing: "stu556" — https://freesound.org/people/stu556/sounds/450282/ (CC0)
+- pencil: "toddcircle" — https://freesound.org/people/toddcircle/sounds/451646/ (CC0)
 
 **ট্যাগ (১৬টা)**
 বেগম রোকেয়া, রোকেয়া দিবস, Begum Rokeya, Rokeya Sakhawat Hossain, রোকেয়া সাখাওয়াত হোসেন, অবরোধবাসিনী, মতিচূর, God Gives Man Robs, নারী শিক্ষা, বাংলা ডকুমেন্টারি, বাংলাদেশ, রোকেয়া পদক, সাখাওয়াত মেমোরিয়াল স্কুল, পায়রাবন্দ, নারী অধিকার, সোহানুর রহমান
