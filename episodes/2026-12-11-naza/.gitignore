@@ -3,3 +3,7 @@ out/*.wav
 *.f32
 assets/stills/
 storyboard/png/
+render/clips/
+out/*.mp4
+out/*.log
+final/*.mp4

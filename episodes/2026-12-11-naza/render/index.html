@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="utf-8"><title>NAZA</title>
+<style>
+@font-face{font-family:LP;src:url(fonts/LiSubhaLetterpress.ttf)}
+@font-face{font-family:SA;src:url(fonts/ShohidAbuSayed.woff2)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#0a0a0b}
+#stage{position:relative;width:1080px;height:1350px;overflow:hidden;background:#0a0a0b;color:#ece7df}
+#scene,#grain,#fx{position:absolute;inset:0}
+#grain{pointer-events:none;mix-blend-mode:overlay;opacity:.12;background-size:540px 540px}
+#brand{position:absolute;left:56px;top:58px;font:400 34px LP;white-space:nowrap;color:#ece7df;text-shadow:0 2px 14px rgba(0,0,0,.8)}
+#brand:before{content:"";display:inline-block;width:12px;height:12px;background:#c8372d;margin-right:12px;vertical-align:4px}
+</style></head>
+<body><svg width="0" height="0" style="position:absolute"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="4"/><feDisplacementMap in="SourceGraphic" scale="9"/></filter></svg>
+<div id="stage"><div id="scene"></div><div id="fx"></div><div id="grain"></div><div id="brand">সোহানুর রহমান</div></div>
+<script src="words.js"></script><script src="clips.js"></script>
+<script src="lib.js"></script><script src="naza.js"></script><script src="scenes.js"></script>
+<script>
+(function(){const c=document.createElement('canvas');c.width=c.height=270;const g=c.getContext('2d'),im=g.createImageData(270,270),r=rng(5);
+ for(let i=0;i<im.data.length;i+=4){const v=r()*255;im.data[i]=im.data[i+1]=im.data[i+2]=v;im.data[i+3]=255}g.putImageData(im,0,0);
+ document.getElementById('grain').style.backgroundImage=`url(${c.toDataURL()})`;})();
+function sceneIdx(t){for(let i=0;i<SC.length;i++)if(t>=SC[i].a&&t<SC[i].b)return i;return SC.length-1}
+const FD=.45,BD=.32;
+function layer(i,t,op=1){return `<div style="position:absolute;inset:0;opacity:${op.toFixed(3)}">${SC[i].f(t)}</div>`}
+function compose(t){const i=sceneIdx(t);let h='',fx=0;
+ const s=SC[i];
+ if(s.tr==='fade'&&i>0&&t<s.a+FD){const k=(t-s.a)/FD;h=layer(i-1,Math.min(t,SC[i-1].b-.02))+layer(i,t,eIO(k))}
+ else h=layer(i,t);
+ /* dip to black around cuts marked 'black' (this scene's start, or the next scene's start) */
+ if(s.tr==='black'&&t<s.a+BD)fx=Math.max(fx,1-(t-s.a)/BD);
+ const n=SC[i+1];if(n&&n.tr==='black'&&t>n.a-BD)fx=Math.max(fx,(t-(n.a-BD))/BD);
+ return [h,fx]}
+window.renderAt=function(t){const [h,fx]=compose(t);
+ document.getElementById('scene').innerHTML=h;
+ document.getElementById('fx').style.background=`rgba(0,0,0,${(fx*.92).toFixed(3)})`;
+ const blk=t>=BLACK0&&t<CARD+.6;document.getElementById('brand').style.opacity=blk?Math.max(0,(t-CARD)/.6)*.92:.92;
+ const r=rng(Math.floor(t*30)+1);document.getElementById('grain').style.backgroundPosition=`${Math.floor(r()*270)}px ${Math.floor(r()*270)}px`;};
+window.ready=Promise.all(['LP','SA'].map(f=>document.fonts.load(`40px ${f}`,'অআকখ'))).then(()=>document.fonts.ready);
+</script></body></html>
