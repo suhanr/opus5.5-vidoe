@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="utf-8"><title>NAZA storyboard frames</title>
+<style>
+@font-face{font-family:LP;src:url(fonts/LiSubhaLetterpress.ttf)}
+@font-face{font-family:SA;src:url(fonts/ShohidAbuSayed.woff2)}
+:root{--bg:#0a0a0b;--ink:#ece7df;--mute:#8d8880;--red:#c3261f;--paper:#efe9df}
+*{box-sizing:border-box;margin:0}
+body{background:#222;font-family:SA,sans-serif;color:var(--ink)}
+.f{position:relative;width:1080px;height:1350px;overflow:hidden;background:var(--bg);margin:0 0 20px}
+.bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dim:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,11,.75) 0,rgba(10,10,11,.15) 30%,rgba(10,10,11,.25) 55%,rgba(10,10,11,.92) 85%)}
+.brand{position:absolute;left:56px;top:58px;font:400 34px LP;z-index:9;color:var(--ink)}
+.brand:before{content:"";display:inline-block;width:12px;height:12px;background:var(--red);margin-right:12px;vertical-align:4px}
+.src{position:absolute;left:60px;top:930px;font:22px SA;color:var(--mute);z-index:8;letter-spacing:.02em}
+.src:before{content:"▶ ";color:var(--red)}
+.L{position:absolute;z-index:5}
+.h{font-family:LP;line-height:1.12;font-weight:400}
+.red{color:var(--red)}.mute{color:var(--mute)}
+.stamp{display:inline-block;border:5px solid var(--red);color:var(--red);font:400 64px LP;padding:8px 24px;transform:rotate(-4deg)}
+.chip{display:inline-block;background:rgba(236,231,223,.1);border:1px solid rgba(236,231,223,.3);padding:8px 18px;font:28px SA;margin:6px 8px 0 0;border-radius:4px}
+.cut{background:#fff;box-shadow:0 18px 50px rgba(0,0,0,.6);position:absolute;z-index:4}
+.cut img{display:block;width:100%}
+.inset{position:absolute;border:2px solid rgba(236,231,223,.25);box-shadow:0 20px 60px rgba(0,0,0,.7);z-index:3;object-fit:cover}
+.lab{position:absolute;font:24px SA;color:var(--mute);z-index:6}
+.num{font-family:LP;line-height:1}
+.dot{position:absolute;border-radius:50%}
+svg{position:absolute;z-index:4}
+.meta{position:absolute;right:0;top:0;background:var(--red);color:#fff;font:700 26px sans-serif;padding:8px 14px;z-index:20}
+.safe{position:absolute;left:0;top:220px;width:960px;height:755px;outline:2px dashed rgba(0,200,255,.0);z-index:30;pointer-events:none}
+</style></head><body>
+<div id="root"></div>
+<script>
+const S='../assets/stills/',U='../assets/user/',Wb='../assets/web/',N='../assets/news/';
+const F=[];
+const f=(id,html)=>F.push({id,html});
+// F01 HOOK / thumbnail
+f('০১ · ০:০০',`<img class="bgimg" src="${S}g_100.jpg" style="object-position:30% 50%;filter:brightness(1.15)"><div class="dim" style="position:absolute;inset:0"></div>
+<div class="L" style="left:60px;top:560px;width:900px"><div class="h" style="font-size:118px"><span class="red">২৪</span> জন ইসরায়েলি<br>গোয়েন্দা</div>
+<div class="h" style="font-size:58px;margin-top:18px">রাতের ছাদে মুখ খুললেন</div>
+<div style="font-size:34px;margin-top:22px;color:var(--mute)">মুখ আড়াল · কণ্ঠ বদলানো · পরিচয় গোপন</div></div>
+<div class="src">ফুটেজ: NAZA · দ্য গার্ডিয়ান</div>`);
+// F02 directors
+f('০২ · ০:১৪',`<div class="cut" style="left:60px;top:240px;width:600px;transform:rotate(-2deg)"><img src="${N}cut_wunc.png"></div>
+<div class="cut" style="left:430px;top:690px;width:560px;transform:rotate(2.5deg)"><img src="${N}cut_bfi.png"></div>
+<div class="L" style="left:60px;top:1010px"><span class="chip">ইউভাল আব্রাহাম</span><span class="chip">রাচেল সোর</span><span class="chip" style="border-color:var(--red)">অস্কারজয়ী · No Other Land</span></div>`);
+// F03 title
+f('০৩ · ০:৩৩',`<div class="L" style="left:60px;top:300px;width:900px;text-align:left">
+<div style="font:700 190px/1 sans-serif;letter-spacing:.32em">NAZA</div>
+<div style="font:56px/1.2 serif;direction:rtl;text-align:left;color:var(--mute);margin-top:40px">נזק אגבי</div>
+<div class="h" style="font-size:60px;margin-top:24px">নেজেক আগাভি <span class="mute">=</span> <span class="red">কোল্যাটারাল ড্যামেজ</span></div>
+<div style="font-size:36px;line-height:1.5;margin-top:36px;max-width:820px">হামলার আগেই ঠিক করা থাকে—<br>কতজন নিরপরাধ মানুষ মারা যাবে।</div></div>`);
+// F04 sketch + wireframe
+f('০৪ · ০:৫০',`<img class="bgimg" src="${S}g_200.jpg" style="filter:brightness(.55)">
+<svg width="1080" height="1350"><g stroke="#ece7df" stroke-width="3" fill="none" opacity=".95">
+<rect x="380" y="300" width="330" height="560"/>${[...Array(7)].map((_,i)=>`<line x1="380" x2="710" y1="${300+80*i}" y2="${300+80*i}"/>`).join('')}
+${[...Array(7)].map((_,i)=>[0,1,2,3].map(j=>`<rect x="${400+j*78}" y="${318+80*i}" width="46" height="44" opacity=".55"/>`).join('')).join('')}
+<line x1="380" x2="710" y1="900" y2="900" stroke="#c3261f"/><line x1="750" x2="750" y1="780" y2="860" stroke="#c3261f"/></g>
+<rect x="380" y="380" width="330" height="80" fill="rgba(195,38,31,.35)" stroke="#c3261f" stroke-width="4"/></svg>
+<div class="lab" style="left:470px;top:912px;color:var(--ink);font-size:30px">২০ মিটার</div><div class="lab" style="left:768px;top:800px;color:var(--ink);font-size:28px">৩ মি · ১ তলা</div>
+<div class="lab" style="left:730px;top:395px;color:var(--red);font:400 40px LP">৬ তলা</div>
+<div class="L h" style="left:60px;top:240px;font-size:44px;width:300px">জানালা গুনে<br>তলা গোনা</div>
+<div class="src">ফুটেজ: NAZA · দ্য গার্ডিয়ান</div>`);
+// F05 4 naza
+f('০৫ · ১:১০',`<svg width="1080" height="1350"><rect x="90" y="360" width="900" height="260" fill="none" stroke="#c3261f" stroke-width="4"/>
+<circle cx="230" cy="490" r="44" fill="#c3261f"/>${[0,1,2,3].map(i=>`<circle cx="${420+i*150}" cy="490" r="44" fill="#ece7df"/>`).join('')}</svg>
+<div class="lab" style="left:150px;top:640px;color:var(--red)">হামাস সদস্য</div><div class="lab" style="left:470px;top:640px">সাধারণ মানুষ</div>
+<div class="L" style="left:60px;top:250px"><div class="h" style="font-size:44px">৬ তলা</div></div>
+<div class="L" style="left:60px;top:740px"><div class="num" style="font-size:210px"><span class="red">৪</span> নাজা</div></div>`);
+// F06 15 naza
+f('০৬ · ১:২৫',`<div class="L" style="left:60px;top:260px;width:900px">
+<div class="h" style="font-size:62px;color:var(--mute);text-decoration:line-through;text-decoration-color:#c3261f;text-decoration-thickness:6px">‘১৫ জন মানুষ’</div>
+<div class="h" style="font-size:62px;color:var(--mute);margin-top:14px;text-decoration:line-through;text-decoration-color:#c3261f;text-decoration-thickness:6px">‘১৫ জন নারী ও শিশু’</div>
+<div class="num" style="font-size:230px;margin-top:60px">১৫ <span class="red">নাজা</span></div></div>
+<svg width="1080" height="1350">${[...Array(15)].map((_,i)=>`<circle cx="${90+(i%15)*58}" cy="930" r="18" fill="#ece7df" opacity="${1-i*.05}"/>`).join('')}</svg>`);
+// F07 baby
+f('০৭ · ১:৩৪',`<img class="bgimg" src="${U}9.webp" style="object-position:50% 55%;filter:grayscale(1) brightness(.75) contrast(1.1)"><div class="dim" style="position:absolute;inset:0"></div>
+<div class="L" style="left:60px;top:250px"><div class="h" style="font-size:44px">একটি দুধের শিশু</div></div>
+<div class="L" style="left:560px;top:760px"><span class="stamp" style="font-size:96px">১ নাজা</span></div>
+<div class="src" style="color:#bbb">ছবি: গাজা</div>`);
+// F08 1967
+f('০৮ · ১:৩৮',`<img class="inset" src="${S}c_410.jpg" style="left:60px;top:250px;width:620px;height:465px;filter:grayscale(1)">
+<img class="inset" src="${S}c_450.jpg" style="left:520px;top:520px;width:500px;height:375px;filter:grayscale(1)">
+<div class="L" style="left:60px;top:740px"><div class="num" style="font-size:150px">১৯৬৭</div><div style="font-size:30px;color:var(--mute)">গাজার ফোন লাইন বানাল দখলদাররাই</div></div>
+<div class="L" style="left:60px;top:1010px;font:400 40px LP;width:900px">“নিজেকে অনেকটা <span class="red">ঈশ্বরের</span> মতো মনে হয়।”</div>
+<div class="src">আর্কাইভ: NAZA · দ্য গার্ডিয়ান</div>`);
+// F09 Oct 7
+f('০৯ · ২:০২',`<img class="bgimg" src="${S}g_486.9.jpg" style="filter:brightness(.8)"><div class="dim" style="position:absolute;inset:0"></div>
+<div class="L" style="left:60px;top:250px"><div class="h" style="font-size:52px">৭ অক্টোবর ২০২৩</div>
+<div style="display:flex;gap:60px;margin-top:30px"><div><div class="num" style="font-size:120px">১,২০০</div><div class="mute" style="font-size:28px">ইসরায়েলি নিহত</div></div><div><div class="num" style="font-size:120px">৯০০</div><div class="mute" style="font-size:28px">তার মধ্যে বেসামরিক</div></div></div></div>
+<div class="L" style="left:60px;top:760px;width:900px"><div class="h" style="font-size:60px">‘গাজায় কোনো <span style="border-bottom:6px solid var(--red)">নিরপরাধ</span> মানুষ নেই’</div></div>
+<div class="src">ফুটেজ: NAZA · দ্য গার্ডিয়ান</div>`);
+// F10 factory
+f('১০ · ২:২০',`<svg width="1080" height="1350"><g fill="none" stroke="#ece7df" stroke-width="3">
+<line x1="0" x2="1080" y1="720" y2="720"/><line x1="0" x2="1080" y1="740" y2="740" stroke-dasharray="20 14"/>
+${[0,1,2,3,4].map(i=>`<rect x="${60+i*200}" y="${560-((i*37)%3)*40}" width="120" height="${160+((i*37)%3)*40}"/><circle cx="${120+i*200}" cy="${640}" r="34" stroke="#c3261f" stroke-width="4"/><line x1="${80+i*200}" x2="${160+i*200}" y1="640" y2="640" stroke="#c3261f"/><line x1="${120+i*200}" x2="${120+i*200}" y1="600" y2="680" stroke="#c3261f"/>`).join('')}</g></svg>
+<div class="L" style="left:60px;top:260px;width:900px"><div class="h" style="font-size:70px">‘টার্গেট তৈরির<br><span class="red">কারখানা</span>’</div></div>`);
+// F11 Lavender
+f('১১ · ২:৩১',`<img class="bgimg" src="${S}g_920.jpg" style="filter:brightness(.45)">
+<div class="L" style="left:60px;top:240px;width:540px;background:rgba(10,10,11,.85);border:1px solid #444;padding:26px 30px">
+<div style="font:700 30px sans-serif;letter-spacing:.1em;color:#b9a6d8">LAVENDER</div><div class="mute" style="font-size:24px;margin:4px 0 18px">স্কোর শিট</div>
+<div style="font-size:28px;line-height:1.9">হামাস সদস্যের সঙ্গে ফোনে কথা <b class="red" style="float:right">+২</b><br>ফোনবুকে নাম সেভ <b class="red" style="float:right">+৩</b><br>একই গ্রুপে থাকা <b class="red" style="float:right">+১</b></div></div>
+<div class="L" style="left:60px;top:700px"><div class="mute" style="font-size:30px">২০ লাখ মানুষের ফোন বিশ্লেষণ →</div><div class="num" style="font-size:132px;margin-top:10px">৬০–৭০ <span style="font-size:70px">হাজার</span></div><div style="font-size:30px">ফোন নম্বর চিহ্নিত</div></div>
+<div class="src">ফুটেজ: NAZA · দ্য গার্ডিয়ান · স্কোরের মান প্রতীকী</div>`);
+// F12 85/15
+f('১২ · ২:৫৮',`<svg width="1080" height="1350"><circle cx="300" cy="500" r="190" fill="none" stroke="#3a3936" stroke-width="70"/>
+<circle cx="300" cy="500" r="190" fill="none" stroke="#c3261f" stroke-width="70" stroke-dasharray="${2*Math.PI*190*.15} 2000" transform="rotate(-90 300 500)"/></svg>
+<div class="L" style="left:205px;top:440px;text-align:center;width:190px"><div class="num" style="font-size:96px" >১৫%</div></div>
+<div class="L" style="left:560px;top:330px;width:420px"><div class="h" style="font-size:44px">সঠিকতা ৮৫%</div><div style="font-size:30px;line-height:1.5;margin-top:14px">অর্থাৎ অন্তত <span class="red">১৫%</span> হামাসের কেউ নন—<br>জেনেশুনেই টার্গেট।</div></div>
+<img class="inset" src="${Wb}gaza_dmg_05.jpg" style="left:60px;top:760px;width:960px;height:280px;filter:grayscale(.4)">
+<div class="src" style="top:1050px">ছবি: উইকিমিডিয়া কমন্স (CC BY-SA)</div>`);
+// F13 small cog
+f('১৩ · ৩:২৫',`<img class="bgimg" src="${S}g_960.jpg" style="filter:brightness(.6)"><div class="dim" style="position:absolute;inset:0"></div>
+<svg width="1080" height="1350"><g transform="translate(820 400)" fill="none" stroke="#c3261f" stroke-width="6"><circle r="70"/>${[...Array(10)].map((_,i)=>`<rect x="-12" y="-98" width="24" height="30" transform="rotate(${i*36})"/>`).join('')}<circle r="24"/></g></svg>
+<div class="L" style="left:60px;top:700px;width:900px"><div class="h" style="font-size:58px">“আমি তো শুধু যন্ত্রের<br><span class="red">ছোট্ট একটি অংশ</span>”</div><div class="mute" style="font-size:30px;margin-top:20px">— অ্যালগরিদম তৈরির দলের সদস্য</div></div>
+<div class="src">ফুটেজ: NAZA · দ্য গার্ডিয়ান</div>`);
+// F14 at night at home
+f('১৪ · ৩:৪৬',`<div class="L" style="left:60px;top:250px;width:440px;height:420px;border:2px solid #333;display:flex;align-items:center;justify-content:center;flex-direction:column"><div class="h mute" style="font-size:52px;text-decoration:line-through;text-decoration-color:#c3261f;text-decoration-thickness:5px">যুদ্ধক্ষেত্রে</div></div>
+<img class="inset" src="${S}g_1150.jpg" style="left:540px;top:250px;width:440px;height:420px">
+<div class="L h" style="left:560px;top:690px;font-size:52px">রাতে, <span class="red">বাড়িতে</span></div>
+<div class="L" style="left:60px;top:820px;font-size:34px;width:900px">কারণ: “সাফল্যের হার বেশি”</div>
+<div class="src">ফুটেজ: NAZA · দ্য গার্ডিয়ান</div>`);
+// F15 night location map + serial
+f('১৫ · ৪:০৩',`<img class="bgimg" src="${S}g_1033.6.jpg" style="filter:brightness(.7)">
+<div class="L" style="left:60px;top:240px;background:rgba(10,10,11,.85);padding:22px 28px;border-left:6px solid var(--red)"><div style="font:700 38px sans-serif;letter-spacing:.06em">ভবন #৬৩৫১ · তলা ৭</div><div class="mute" style="font-size:26px">প্রতিটি ভবনের আলাদা সিরিয়াল নম্বর</div></div>
+<div class="L" style="left:60px;top:760px;width:900px"><div class="h" style="font-size:46px">৬ মাসের রাতের সিগন্যাল → <span class="red">বাড়ির ঠিকানা</span></div></div>
+<div class="src">ফুটেজ: NAZA · দ্য গার্ডিয়ান</div>`);
+// F16 where's daddy phone
+f('১৬ · ৪:২০',`<div class="L" style="left:250px;top:240px;width:420px;height:700px;border:10px solid #2a2a2a;border-radius:44px;background:#111;padding:60px 26px">
+<div style="background:#2b5f3f;color:#fff;font-size:34px;padding:18px 22px;border-radius:22px 22px 4px 22px;margin-left:30px">মা, বাবা বাসায় ফিরেছে</div>
+<div style="margin-top:220px;border:4px solid var(--red);color:var(--red);font:700 36px sans-serif;padding:14px;text-align:center;letter-spacing:.05em">ALERT · WHERE'S DADDY</div></div>
+<div class="L" style="left:60px;top:990px;font-size:32px;width:900px">১২ বছরের মেয়ের ফোন হ্যাক করা হতো</div>`);
+// F17 listening
+f('১৭ · ৪:৪০',`<img class="bgimg" src="${S}g_3330.jpg" style="filter:brightness(.9)"><div class="dim" style="position:absolute;inset:0"></div>
+<svg width="1080" height="1350"><g stroke="#ece7df" stroke-width="5" stroke-linecap="round">${[...Array(46)].map((_,i)=>{const h=10+Math.abs(Math.sin(i*1.7)*Math.cos(i*.6))*110;return `<line x1="${70+i*20}" x2="${70+i*20}" y1="${330-h/2}" y2="${330+h/2}"/>`}).join('')}</g></svg>
+<div class="L" style="left:60px;top:740px;width:900px"><span class="chip">টিভি চলছে</span><span class="chip">কেউ নামাজ পড়ছে</span><span class="chip">স্বামী-স্ত্রীর কথা</span><span class="chip" style="border-color:var(--red)">শিশুর কান্না</span>
+<div class="h" style="font-size:56px;margin-top:30px">তবুও <span class="red">বোমা</span> ফেলা হতো।</div></div>
+<div class="src">ফুটেজ: NAZA · দ্য গার্ডিয়ান</div>`);
+// F18 selfie
+f('১৮ · ৫:০০',`<div class="L" style="left:290px;top:240px;width:500px;height:660px;border:10px solid #2a2a2a;border-radius:44px;overflow:hidden;background:linear-gradient(#36495e,#c9a27a)">
+<svg width="480" height="640" style="position:static"><rect x="0" y="420" width="480" height="20" fill="#222"/>${[0,1,2,3,4,5,6,7].map(i=>`<rect x="${20+i*58}" y="440" width="8" height="200" fill="#222"/>`).join('')}
+<g fill="#1b1b1b"><circle cx="170" cy="300" r="46"/><rect x="128" y="340" width="84" height="120" rx="30"/><circle cx="300" cy="320" r="38"/><rect x="266" y="352" width="70" height="108" rx="26"/></g></svg></div>
+<div class="L" style="left:60px;top:930px;width:900px"><div class="h" style="font-size:44px">দুই মেয়ে · বয়স <span class="red">৩–৬</span> বছর</div><div class="mute" style="font-size:26px;margin-top:8px">প্রতীকী চিত্র — আসল ছবি দেখানো হচ্ছে না</div></div>`);
+// F19 counters
+f('১৯ · ৫:২১',`<img class="bgimg" src="${S}g_1720.jpg" style="filter:brightness(.35)">
+<div class="L" style="left:60px;top:240px;width:900px">
+<div style="display:flex;align-items:baseline;gap:30px"><div class="num" style="font-size:120px">২০</div><div style="font-size:30px">নাজা · সাধারণ সদস্যের জন্য</div></div>
+<div style="display:flex;align-items:baseline;gap:30px;margin-top:10px"><div class="num" style="font-size:150px">২০০</div><div style="font-size:30px">জ্যেষ্ঠ নেতার জন্য</div></div>
+<div style="display:flex;align-items:baseline;gap:30px;margin-top:10px"><div class="num red" style="font-size:200px">৫০০</div><div style="font-size:30px">একজনের জন্য — এক ঘটনায়</div></div></div>
+<div class="L" style="left:60px;top:900px"><span class="stamp" style="font-size:48px">‘ভিডিও গেম’</span></div>
+<div class="src" style="top:1010px">ফুটেজ: NAZA · দ্য গার্ডিয়ান</div>`);
+// F20 burning
+f('২০ · ৫:৪৭',`<img class="bgimg" src="${U}21.webp" style="object-position:48% 50%;filter:brightness(.85)"><div class="dim" style="position:absolute;inset:0"></div>
+<div class="L" style="left:60px;top:250px;width:900px"><div class="h" style="font-size:52px">একের পর এক বাড়ি পোড়ানো</div></div>
+<div class="L" style="left:60px;top:740px"><div class="num" style="font-size:180px">০৮<span class="mute">:</span>০০</div><div style="font-size:32px">মিনিটে একটি বাড়ি — ‘রেকর্ড’</div></div>
+<div class="src" style="top:1010px;color:#bbb">ছবি: গাজা</div>`);
+// F21 grid map
+f('২১ · ৬:১০',`<svg width="1080" height="1350"><g transform="translate(470 230) rotate(-35)">${[...Array(9)].map((_,r)=>[...Array(4)].map((_,c)=>{const v=(r*3+c*5)%7;const col=v<2?'#2f7d4a':v<4?'#c9a227':v<6?'#b8321f':'#6c3a8e';return `<rect x="${c*70}" y="${r*70}" width="66" height="66" fill="${col}" opacity=".85"/>`}).join('')).join('')}</g></svg>
+<div class="L" style="left:60px;top:250px;width:420px"><div class="h" style="font-size:46px">গাজাকে গ্রিডে ভাগ করে রঙিন ম্যাপ</div>
+<div style="margin-top:30px;font-size:30px;line-height:1.7"><span style="color:#5fbf7a">■</span> ৭৫% সরে গেছে<br><span class="red">■</span> বাকি ২৫% তখনো ভেতরে</div></div>
+<div class="L" style="left:60px;top:860px"><div class="num" style="font-size:96px">৫–১০ <span style="font-size:54px">মিনিটে পুরো ভবন</span></div></div>
+<div class="src" style="top:1010px">ম্যাপ: প্রতীকী, সাক্ষ্যের ভিত্তিতে</div>`);
+// F22 imaginary line
+f('২২ · ৬:৩১',`<img class="bgimg" src="${S}g_3270.jpg" style="filter:brightness(.5) grayscale(.3)">
+<svg width="1080" height="1350"><path d="M-20 760 C 300 700, 600 820, 1100 690" stroke="#c3261f" stroke-width="6" stroke-dasharray="26 18" fill="none"/>
+<g stroke="#ece7df" stroke-width="2" fill="none" opacity=".8"><rect x="430" y="420" width="220" height="160"/><line x1="540" x2="540" y1="400" y2="600"/><line x1="410" x2="670" y1="500" y2="500"/></g></svg>
+<div class="L" style="left:60px;top:250px;width:900px"><div class="h" style="font-size:52px">অদৃশ্য ‘কাল্পনিক রেখা’</div><div class="mute" style="font-size:30px;margin-top:10px">কোথায় রেখা—গাজার মানুষ জানত না</div></div>
+<div class="L" style="left:600px;top:840px"><span class="stamp" style="font-size:54px">‘সন্ত্রাসী’</span></div>
+<div class="src" style="top:1010px">ফুটেজ: NAZA · দ্য গার্ডিয়ান</div>`);
+// F23 starvation
+f('২৩ · ৬:৫৪',`<img class="bgimg" src="${U}18.webp" style="object-position:45% 50%;filter:grayscale(.5) brightness(.6)"><div class="dim" style="position:absolute;inset:0"></div>
+<div class="L" style="left:60px;top:250px;width:900px"><div class="h" style="font-size:50px">ত্রাণের লাইন থেকে একটু সরলেই—<span class="red">গুলি</span></div></div>
+<div class="L" style="left:60px;top:700px;display:flex;gap:70px"><div><div class="num" style="font-size:130px">১৬–২০</div><div style="font-size:30px">জন · দিনে</div></div><div><div class="num red" style="font-size:130px">১০+</div><div style="font-size:30px">জন · এক ঘণ্টায়</div></div></div>
+<div class="src" style="top:1010px;color:#bbb">ছবি: গাজা · ক্ষুধার্ত মানুষের ভিড় (রেফারেন্স ছবি বদলাবে)</div>`);
+// F24 tel aviv elite
+f('২৪ · ৭:১৭',`<img class="bgimg" src="${Wb}tlv_night_05.jpg" style="filter:brightness(.7)"><div class="dim" style="position:absolute;inset:0"></div>
+<div class="L" style="left:60px;top:250px;width:900px"><span class="chip">তেল আবিব</span><span class="chip">উচ্চমধ্যবিত্ত</span><span class="chip">‘উদারপন্থী’</span><span class="chip">‘বামপন্থী’</span></div>
+<div class="L" style="left:60px;top:700px;width:900px"><div class="h" style="font-size:56px">তবুও তাঁরাই সবচেয়ে বেশি<br>ফিলিস্তিনি হত্যার পরিকল্পনা করেছেন</div><div style="font-size:34px;margin-top:20px">‘মিশন পূরণের <span class="red">মজা</span>’</div></div>
+<div class="src" style="top:1010px">ছবি: উইকিমিডিয়া কমন্স</div>`);
+// F25 poland
+f('২৫ · ৭:৪৯',`<div class="L" style="left:60px;top:320px;width:900px"><div class="mute" style="font-size:32px">স্কুলের পোল্যান্ড সফর · নাৎসি ইতিহাস</div>
+<div class="h" style="font-size:66px;margin-top:40px;line-height:1.3">“সকালে বোমা ফেলে,<br>বিকেলে <span class="red">ক্লিনিক্যাল সাইকোলজি</span><br>পড়তে বাড়ি ফেরে।”</div></div>`);
+// F26 Bibi's dept
+f('২৬ · ৮:০৯',`<img class="bgimg" src="${S}g_3914.jpg" style="filter:brightness(.6)">
+<div class="cut" style="left:60px;top:250px;width:640px;transform:rotate(-2deg)"><img src="${N}cut_mee.png"></div>
+<div class="cut" style="left:380px;top:690px;width:620px;transform:rotate(2deg)"><img src="${N}cut_icc.png"></div>
+<div class="L" style="left:60px;top:960px"><span class="stamp" style="font:700 46px sans-serif;letter-spacing:.08em">PEACE THWARTING</span></div>`);
+// F27 trust the system
+f('২৭ · ৮:৪৭',`<img class="bgimg" src="${S}g_4127.jpg" style="filter:brightness(1.1)"><div class="dim" style="position:absolute;inset:0"></div>
+<div class="L" style="left:60px;top:250px"><div style="font:700 34px sans-serif;letter-spacing:.2em" class="mute">HOMELAND</div><div class="mute" style="font-size:28px">নজরদারি ব্যবস্থা</div></div>
+<div class="L" style="left:60px;top:720px;width:900px"><div class="h" style="font-size:64px;line-height:1.25">“তোমাকে <span class="red">সিস্টেমকে</span><br>বিশ্বাস করতেই হবে।”</div></div>
+<div class="src" style="top:1010px">ফুটেজ: NAZA · দ্য গার্ডিয়ান</div>`);
+// F28 ending
+f('২৮ · ৯:১৬',`<img class="bgimg" src="${S}c_4420.jpg" style="filter:blur(30px) brightness(.35);transform:scale(1.2)">
+<img class="inset" src="${S}c_4420.jpg" style="left:290px;top:230px;width:500px;height:756px">
+<div class="L" style="left:60px;top:1010px;width:900px;font:400 52px LP">সালমা <span class="mute">·</span> সাঈদ</div>
+<div class="src" style="top:1090px">ফুটেজ: গাজা, অক্টোবর–নভেম্বর ২০২৩ · NAZA</div>`);
+// F29 end card
+f('২৯ · ৯:৩৪',`<div class="L" style="left:60px;top:420px;width:900px"><div class="h" style="font-size:64px;line-height:1.3">গাজায় বেসামরিক মানুষ হত্যা<br><span class="red">এখনো চলছে।</span></div>
+<div class="mute" style="font-size:28px;margin-top:60px;line-height:1.6">মূল প্রামাণ্যচিত্র: NAZA — ইউভাল আব্রাহাম ও রাচেল সোর<br>প্রযোজনা: দ্য গার্ডিয়ান ডকুমেন্টারিজ · JW Films</div></div>`);
+document.getElementById('root').innerHTML=F.map(x=>`<div class="f"><div class="brand">সোহানুর রহমান</div>${x.html}<div class="meta">${x.id}</div></div>`).join('');
+</script></body></html>

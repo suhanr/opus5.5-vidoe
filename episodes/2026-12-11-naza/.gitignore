@@ -1,0 +1,5 @@
+src/
+out/*.wav
+*.f32
+assets/stills/
+storyboard/png/
