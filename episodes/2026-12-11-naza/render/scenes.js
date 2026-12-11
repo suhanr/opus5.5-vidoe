@@ -11,11 +11,9 @@ const G=(s)=>`grayscale(${s})`;
 /* ═════ কোল্ড ওপেন হুক: “মা, বাবা বাসায় ফিরেছে” ═════ */
 S(0,t=>{const tM=T(-1,'“মা'),tA=T(-1,'অ্যালার্ট'),tX=T(-1,'এরপর'),tB=T(-1,'বোমা'),tD=T(-1,'শিশুটিও');
  const blk=clamp((t-(tB+.35))/.08);
- const inner=(t>=tM?`<div style="margin:70px 22px 0 50px;background:#2b5f3f;color:#fff;font:400 36px/1.35 SA;padding:20px 24px 14px;border-radius:24px 24px 6px 24px;${ent(t,tM,{dy:20,d:.3})}">মা, বাবা বাসায় ফিরেছে</div>`:'')
-  +(t>=tA?`<div style="margin:170px 26px 0;border:4px solid ${C.red};color:${C.redN};font:700 32px 'DejaVu Sans',sans-serif;padding:16px 8px;text-align:center;letter-spacing:.04em;opacity:${(Math.floor((t-tA)*4)%2?.55:1)}">ALERT<br>WHERE'S DADDY</div>`:'');
  const phoneOut=t>=tX?E(t,tX,.35,eIO):0;
  return foot('k18h',t,0,{z0:1.0,z1:1.12,filter:`brightness(${lerp(1.0,1.25,clamp((t-tX)/.5))})`})+shade(.3,.05,.7)
- +(phoneOut<1?`<div style="opacity:${1-phoneOut}">`+phone(330,250,420,640,inner,t,-1)+'</div>':'')
+ +(phoneOut<1?`<div style="opacity:${1-phoneOut}">`+chatPhone(t,{t0:.15,tM,tA})+'</div>':'')
  +B('মেয়েটি মাকে মেসেজ দিত…',L,905,36,t,-1,{w:960,align:'center',color:'#d4cec4',out:tX})
  +(t>=tX?crosshair(560,560,90,t,T(-1,'বাড়িতে')):'')
  +veil(blk)
@@ -258,9 +256,7 @@ S(T(10,'কর্মকর্তারা'),t=>{const a=T(10,'কর্মকর
  +say(10,'এমনকি',0,'এমনকি *১২ *বছরের *মেয়ের ফোনও',L,170,48,t,{W:960,font:'SA',align:'center',lead:.2})});
 S(T(10,'মেয়েটি'),t=>{const a=T(10,'মেয়েটি');const tM=T(10,'“মা'),tA=T(10,'অ্যালার্ট'),tX=T(10,'এরপর',1),tD=T(10,'শিশুটিও');
  const blackK=fadeIn(t,tX+.6,.5);
- const inner=(t>=tM?`<div style="margin:70px 22px 0 50px;background:#2b5f3f;color:#fff;font:400 36px/1.35 SA;padding:20px 24px 14px;border-radius:24px 24px 6px 24px;${ent(t,tM,{dy:20,d:.3})}">মা, বাবা বাসায় ফিরেছে</div>`:'')
-  +(t>=tA?`<div style="margin:170px 26px 0;border:4px solid ${C.red};color:${C.redN};font:700 32px 'DejaVu Sans',sans-serif;padding:16px 8px;text-align:center;letter-spacing:.04em;opacity:${(Math.floor((t-tA)*4)%2?.55:1)}">ALERT<br>WHERE'S DADDY</div>`:'');
- return phone(330,250,420,640,inner,t,a-.2)
+ return chatPhone(t,{t0:a-.2,tM,tA})
  +veil(.98*blackK)
  +(t>=tD?div(0,600,1080,null,`text-align:center;font:400 58px LP;color:${C.ink};opacity:${fadeIn(t,tD,.6)}`,'আর ওই শিশুটিও মারা যেত।'):'')});
 

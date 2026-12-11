@@ -75,3 +75,51 @@ function wave(x,y,w,h,t,t0,{c=C.ink,n=48,seed=3,amp=1}={}){if(t<t0)return '';con
 function phone(x,y,w,h,inner,t,t0,{out=null}={}){if(t<t0)return '';return div(x,y,w,h,`${ent(t,t0,{dy:40,out})}border:12px solid #2b2b2e;border-radius:48px;background:#0f0f11;box-shadow:0 30px 80px rgba(0,0,0,.7);overflow:hidden`,inner)}
 function papercut(src,x,y,w,t,t0,{rot=0,out=null,seed=1}={}){return clip(src,x,y,w,t,t0,{rot,seed,out,pad:10,amp:.8})}
 function fact(text,x,y,t,t0,{w=900,size=34,out=null}={}){return rise(`<div style="border-left:6px solid ${C.red};padding:6px 0 2px 22px;font:400 ${size}px/1.45 SA;color:${C.ink};${SH}">${text}</div>`,x,y,t,t0,{w,out})}
+
+/* ── realistic chat phone + interception HUD (hook and P10) ── */
+const SEG=(typeof Intl!=='undefined'&&Intl.Segmenter)?new Intl.Segmenter('bn',{granularity:'grapheme'}):null;
+const graphemes=s=>SEG?Array.from(SEG.segment(s),x=>x.segment):Array.from(s);
+function chatPhone(t,{t0,tM,tA,x=330,y=236,w=420,h=640,msg='মা, বাবা বাসায় ফিরেছে'}){
+ if(t<t0)return '';
+ const kIn=E(t,t0,.55,eOut), sh=t>=tA?E(t,tA,.6,eIO):0;
+ const px=x-175*sh, bob=Math.sin((t-t0)*1.3)*4;
+ const rot=lerp(-7,-3,kIn)+4*sh;
+ // typing in the composer before the message is sent
+ const g=graphemes(msg), ty0=tM-1.5, nT=t<ty0?0:t>=tM?0:Math.ceil(g.length*clamp((t-ty0)/1.3));
+ const typed=g.slice(0,nT).join(''), caret=(Math.floor(t*2.2)%2)?'|':'&nbsp;';
+ const sent=t>=tM, read=t>=tM+.7;
+ const tick=`<span style="font:700 17px 'DejaVu Sans',sans-serif;color:${read?'#53bdeb':'#8fa3ad'};margin-left:6px">✓✓</span>`;
+ const bubbleIn=`<div style="align-self:flex-start;max-width:78%;background:#202c33;color:#e9edef;font:400 26px/1.35 SA;padding:12px 16px 8px;border-radius:4px 18px 18px 18px;box-shadow:0 1px 1px rgba(0,0,0,.4)">কোথায় তোমরা? সাবধানে থেকো<div style="text-align:right;font:400 15px 'DejaVu Sans',sans-serif;color:#8696a0;margin-top:2px">21:30</div></div>`;
+ const k=sent?E(t,tM,.32,eBack):0;
+ const red=t>=tA, flash=red?(Math.floor((t-tA)*4)%2?.6:1):0;
+ const bubbleOut=sent?`<div style="align-self:flex-end;max-width:84%;background:#005c4b;color:#fff;font:400 30px/1.35 SA;padding:14px 18px 8px;border-radius:18px 4px 18px 18px;transform:scale(${(.6+.4*k).toFixed(3)});transform-origin:100% 0;opacity:${clamp((t-tM)/.15)};box-shadow:0 1px 1px rgba(0,0,0,.4)${red?`,0 0 0 4px rgba(224,71,59,${flash}),0 0 30px rgba(224,71,59,${.6*flash})`:''}">${msg}<div style="text-align:right;font:400 15px 'DejaVu Sans',sans-serif;color:#b6d6cf;margin-top:2px">21:47${tick}</div></div>`:'';
+ const intercept=red?`<div style="align-self:flex-end;font:700 15px 'DejaVu Sans Mono',monospace;color:#ff5a4d;letter-spacing:.12em;opacity:${flash}">● INTERCEPTED</div>`:'';
+ const scanY=red?clamp((t-tA)/.7)*h:-99;
+ const wall=`background-color:#0b141a;background-image:radial-gradient(rgba(255,255,255,.035) 1.5px,transparent 1.6px),radial-gradient(rgba(255,255,255,.025) 1px,transparent 1.2px);background-size:34px 34px,22px 22px;background-position:0 0,11px 17px`;
+ const status=`<div style="position:absolute;left:34px;top:14px;font:600 19px 'DejaVu Sans',sans-serif;color:#fff">21:47</div>
+  <div style="position:absolute;right:30px;top:16px;display:flex;gap:7px;align-items:flex-end">${[6,9,12,15].map(hh=>`<i style="display:block;width:4px;height:${hh}px;background:#fff;border-radius:1px"></i>`).join('')}<i style="display:block;width:30px;height:14px;border:2px solid #fff;border-radius:4px;margin-left:6px;position:relative"><b style="position:absolute;left:2px;top:2px;bottom:2px;width:9px;background:#ff453a;border-radius:1px"></b></i></div>
+  <div style="position:absolute;left:50%;top:10px;width:116px;height:32px;margin-left:-58px;background:#000;border-radius:20px"></div>`;
+ const header=`<div style="position:absolute;left:0;right:0;top:50px;height:78px;background:#1f2c33;display:flex;align-items:center;gap:14px;padding:0 18px;box-shadow:0 2px 6px rgba(0,0,0,.35)">
+  <span style="font:300 40px 'DejaVu Sans',sans-serif;color:#aebac1;margin-top:-6px">‹</span>
+  <div style="width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#7d5a50,#3e2c28);display:flex;align-items:center;justify-content:center;font:400 26px SA;color:#fff">মা</div>
+  <div><div style="font:400 28px/1.1 SA;color:#e9edef">মা</div><div style="font:400 17px SA;color:#8696a0">${t>=ty0&&!sent?'টাইপ করছে…':'অনলাইন'}</div></div></div>`;
+ const body=`<div style="position:absolute;left:0;right:0;top:128px;bottom:84px;padding:20px 16px;display:flex;flex-direction:column;gap:14px;justify-content:flex-end">
+  <div style="align-self:center;background:#182229;color:#8696a0;font:400 17px SA;padding:5px 14px;border-radius:8px">আজ</div>${bubbleIn}${bubbleOut}${intercept}</div>`;
+ const composer=`<div style="position:absolute;left:12px;right:12px;bottom:16px;height:58px;display:flex;gap:10px;align-items:center">
+  <div style="flex:1;height:58px;border-radius:29px;background:#2a3942;display:flex;align-items:center;padding:0 20px;font:400 25px SA;color:${typed?'#e9edef':'#8696a0'};overflow:hidden;white-space:nowrap">${typed?typed+caret:'মেসেজ'}</div>
+  <div style="width:58px;height:58px;border-radius:50%;background:#00a884;display:flex;align-items:center;justify-content:center;font:700 24px 'DejaVu Sans',sans-serif;color:#fff">➤</div></div>`;
+ const scan=red&&scanY<h?`<div style="position:absolute;left:0;right:0;top:${scanY-90}px;height:90px;background:linear-gradient(180deg,transparent,rgba(224,71,59,.35));border-bottom:3px solid #ff5a4d"></div>`:'';
+ const tint=red?`<div style="position:absolute;inset:0;background:rgba(160,20,15,${.12*flash})"></div>`:'';
+ const screen=`<div style="position:absolute;inset:11px;border-radius:50px;overflow:hidden;${wall}">${status}${header}${body}${composer}${scan}${tint}
+  <div style="position:absolute;inset:0;background:linear-gradient(120deg,rgba(255,255,255,.09) 0%,rgba(255,255,255,0) 32%);pointer-events:none"></div></div>`;
+ const phoneHtml=`<div style="position:absolute;left:${px.toFixed(1)}px;top:${(y+bob+50*(1-kIn)).toFixed(1)}px;width:${w}px;height:${h}px;opacity:${kIn};transform:perspective(1400px) rotateY(${rot.toFixed(2)}deg) rotateZ(${(-1.2+1.2*sh).toFixed(2)}deg);border-radius:60px;background:linear-gradient(145deg,#4a4a50 0%,#1b1b1e 35%,#2c2c31 70%,#5a5a60 100%);box-shadow:0 40px 90px rgba(0,0,0,.75),0 0 0 2px #0c0c0d inset,0 0 0 1px rgba(255,255,255,.12)${red?`,0 0 60px rgba(224,71,59,${.35*flash})`:''}">${screen}</div>`;
+ // interception HUD on the right
+ let hud='';
+ if(red){const kh=E(t,tA+.15,.45,eOut);const ln=(s,i,c='#e9e3d9')=>t>=tA+.35+i*.18?`<div style="font:700 22px/1.6 'DejaVu Sans Mono',monospace;color:${c};opacity:${clamp((t-tA-.35-i*.18)/.12)}">${s}</div>`:'';
+  hud=`<div style="position:absolute;left:${(610+40*(1-kh)).toFixed(1)}px;top:330px;width:350px;opacity:${kh};background:rgba(12,8,8,.86);border:2px solid #c3261f;box-shadow:0 0 40px rgba(195,38,31,.35);padding:20px 22px">
+   <div style="display:flex;align-items:center;gap:12px;font:700 30px 'DejaVu Sans',sans-serif;color:#ff5a4d;letter-spacing:.08em;opacity:${flash}"><i style="display:block;width:16px;height:16px;border-radius:50%;background:#ff3b30;box-shadow:0 0 14px #ff3b30"></i>ALERT</div>
+   <div style="font:700 26px 'DejaVu Sans',sans-serif;color:#fff;margin:8px 0 14px;letter-spacing:.04em">WHERE'S DADDY?</div>
+   <div style="height:2px;background:rgba(195,38,31,.6);margin-bottom:10px"></div>
+   ${ln('KEYWORD  <span style="font:400 26px SA;color:#ff5a4d">“বাবা ফিরেছে”</span>',0)}${ln('TARGET   ████-07',1)}${ln('STATUS   AT HOME',2,'#ff5a4d')}${ln('ACTION   STRIKE',3,'#ff5a4d')}</div>`}
+ return phoneHtml+hud;
+}
