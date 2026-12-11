@@ -125,7 +125,7 @@ def score():
     sw = pad_note(50, 10, att=.5, rel=4, cutoff=1600, amp=.06) + pad_note(57, 10, att=.5, rel=4, cutoff=1600, amp=.05)
     add(m, sw, T(0, 'NAZA') - .1, 1)
     # gentle reverb on everything musical
-    m = np.stack([reverb(m[:, 0], rt=3.2, wet=.28), reverb(m[:, 1], rt=3.2, wet=.28)], 1)[:N]
+    m = reverb(m, rt=3.2, wet=.28)[:N]
     # hard silence while the father's voice plays and through the black
     i0, i1 = int(VO_END * SR), int(ORIG_T * SR)
     f = np.ones(N); f[i0:] = 0; f[int((VO_END - .8) * SR):i0] = np.linspace(1, 0, i0 - int((VO_END - .8) * SR))
