@@ -6,13 +6,15 @@ const SRC0=4382.3, ORIG_T=574.3+OFF;       // Guardian audio: father calling, ma
 const SRC_END=4446.2;                      // end of the father's footage (Guardian src)
 const ORIG_END=SRC_END-SRC0+ORIG_T, BLACK0=ORIG_END, CARD=BLACK0+1.8, END=CARD+8;
 /* the father's words (Guardian src seconds → Bangla) — used in the cold open and in the ending */
-const FATHER=[            // timed from the Guardian audio (voice bursts + Arabic ASR); unclear words are left unsubtitled
- [4381.6,4383.4,'সালমা!'],[4383.6,4386.0,'সালমা!'],[4386.1,4388.5,'সালমা!'],
+const FATHER=[            // Guardian's official English transcript (1:12:47–1:13:42), timed to the father's voice
+ [4381.4,4383.1,'তোমার আওয়াজ পাচ্ছি না, সোনা।'],[4383.2,4384.5,'সালমা!'],[4384.6,4385.9,'সালমা!'],[4386.0,4388.6,'সালমা, আমার সোনা!'],
  [4388.7,4391.1,'সাঈদ!'],[4391.2,4393.1,'সাঈদ!'],[4393.2,4397.5,'সাঈদ!'],[4397.7,4400.6,'সাঈদ!'],
- [4400.8,4404.6,'বাবা আমার… না… বাবা আমার…'],
- [4408.0,4411.2,'সাঈদ… সাঈদ…'],[4415.3,4418.3,'বাবা আমার… সাঈদ…'],[4422.0,4424.3,'সাঈদ…'],
- [4424.5,4431.5,'(বাবার আর্তনাদ)']];
-function fatherSubs(t,map){let h='';for(const [a,b,txt] of FATHER){const A=map(a),B=map(b);if(t>=A-.1&&t<B+.4)h+=subt(txt,t,A,B)}return h}
+ [4400.8,4402.8,'আমি বাবা।'],[4402.9,4405.4,'আমি বাবা। আল্লাহ তাকে শান্তি দিন।'],[4405.5,4408.0,'আমি বাবা। সাঈদ!'],
+ [4408.1,4411.0,'সাঈদ!'],[4411.1,4414.0,'আমি বাবা।'],[4414.1,4418.3,'সাঈদ!'],
+ [4422.0,4431.5,'আমি না তোমাকে বলেছিলাম, বোনের খেয়াল রাখতে?'],
+ [4400.8,4407.0,'(সাঈদ তাঁর ছোট ছেলে)',300]];
+function fatherSubs(t,map){let h='';for(const [a,b,txt,y] of FATHER){const A=map(a),B=map(b);if(!(t>=A-.1&&t<B+.4))continue;
+ if(y)h+=div(0,y,1080,null,`text-align:center;opacity:${Math.min(clamp((t-A)/.3),1-clamp((t-B)/.3))}`,`<span style="font:400 30px SA;color:#e8e2d8;background:rgba(10,10,11,.72);padding:6px 16px 2px">${txt}</span>`);else h+=subt(txt,t,A,B)}return h}
 const SC=[];
 function S(a,f,o={}){SC.push({a,f,...o})}
 const G=(s)=>`grayscale(${s})`;
@@ -20,10 +22,10 @@ const G=(s)=>`grayscale(${s})`;
 /* ═════ কোল্ড ওপেন হুক: ধ্বংসস্তূপে সন্তানদের খুঁজছেন এক বাবা (NAZA ফুটেজ, আসল কণ্ঠ) ═════ */
 S(0,t=>{const HS0=window.HS0,HS1=window.HS1,hd=HS1-HS0;const map=x=>x-HS0;
  const o=1-clamp((t-(hd-.25))/.25);
- let h=foot('k50h',t,0,{filter:'blur(28px) brightness(.35)',z0:1.25,z1:1.25})+foot('k50h',t,0,{x:236,y:300,w:608,h:760,z0:1.0,z1:1.06});
- h+=tag('ফুটেজ: গাজা, ২০২৩ · NAZA / দ্য গার্ডিয়ান',t,.3,{y:262,x:236});
+ let h=foot('k50h',t,0,{z0:1.0,z1:1.05})+shade(.55,.0,.6);
+ h+=tag('ফুটেজ: গাজা, ২০২৩ · NAZA / দ্য গার্ডিয়ান',t,.3,{y:178});
  h+=fatherSubs(t,map);
- h+=(t>=.6?div(60,196,960,null,`text-align:center;font:400 40px SA;color:#fff;opacity:${fadeIn(t,.6,.6)};${SH}`,'ধ্বংসস্তূপের নিচে সন্তানদের ডাকছেন এক বাবা'):'');
+ h+=(t>=.6?div(60,226,960,null,`text-align:center;font:400 40px SA;color:#fff;opacity:${fadeIn(t,.6,.6)};${SH}`,'ধ্বংসস্তূপের নিচে সন্তানদের ডাকছেন এক বাবা'):'');
  return `<div style="opacity:${o}">${h}</div>`});
 S(window.HS1-window.HS0,t=>'');
 /* ═════ P00 · ২৪ জন ═════ */
@@ -441,10 +443,10 @@ S(T(20,'উত্তর'),t=>{const a=T(20,'উত্তর');
 /* ═════ P21 · সালমা, সাঈদ ═════ */
 S(T(21,'পুরো'),t=>{const a=T(21,'পুরো');const t2=T(21,'ধ্বংসস্তূপের');
  const vBg=(k,t0)=>foot(k,t,t0,{filter:'blur(28px) brightness(.35)',z0:1.25,z1:1.25});
- const vFg=(k,t0)=>foot(k,t,t0,{x:200,y:220,w:680,h:850,z0:1,z1:1.04});
+ const vFg=(k,t0)=>foot(k,t,t0,{z0:1,z1:1.04})+shade(.45,0,.6);
  const o=t>=ORIG_END?1-clamp((t-ORIG_END)/.05):1;
- let h=t<t2?vBg('k50a',a)+vFg('k50a',a):vBg('k50',t2)+vFg('k50',t2);
- h+=tag('ফুটেজ: গাজা, অক্টোবর–নভেম্বর ২০২৩ · NAZA / দ্য গার্ডিয়ান',t,a+.4,{y:182,x:190});
+ let h=t<t2?vFg('k50a',a):vFg('k50',t2);
+ h+=tag('ফুটেজ: গাজা, অক্টোবর–নভেম্বর ২০২৩ · NAZA / দ্য গার্ডিয়ান',t,a+.4,{y:178});
  h+=(t>=T(21,'সালমা')&&t<VO_END+.2?div(0,900,1080,null,`text-align:center;font:400 58px LP;opacity:${fadeIn(t,T(21,'সালমা'))*(1-fadeIn(t,VO_END-.1,.3))};${SH}`,'সালমা <span style="color:#777">·</span> সাঈদ'):'');
  /* the father's own voice: Bangla subtitles synced to the Guardian audio */
  const M=s=>s-SRC0+ORIG_T;

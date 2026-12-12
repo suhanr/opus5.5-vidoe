@@ -11,7 +11,7 @@ for i,w in enumerate(W):
         cues.append([(c['s'],c['e'],c['w']) for c in cur]);cur=[]
 import re
 js=open('render/scenes.js').read()
-FATHER=[(float(x),float(y),z) for x,y,z in re.findall(r"\[(\d+\.\d+),(\d+\.\d+),'([^']+)'\]",js[js.index('const FATHER='):js.index('];',js.index('const FATHER='))])]
+FATHER=[(float(x),float(y),z) for x,y,z in re.findall(r"\[(\d+\.\d+),(\d+\.\d+),'([^']+)'(?:,\d+)?\]",js[js.index('const FATHER='):js.index('];',js.index('const FATHER='))])]
 HS0,HS1=D['hook_src']
 M=lambda s:s-4382.3+574.3+OFF
 SRC_END=4446.2
@@ -22,6 +22,6 @@ for k,c in enumerate(cues):
     a=c[0][0];b=c[-1][1]+0.15
     if k+1<len(cues): b=min(b,cues[k+1][0][0]-0.02)
     out.append((a,b,' '.join(x[2] for x in c)))
-out=hook+out+extra
+out=sorted(hook+out+extra)
 open('final/naza.srt','w').write('\n'.join(f"{i}\n{ts(a)} --> {ts(b)}\n{t}\n" for i,(a,b,t) in enumerate(out,1)))
 print(len(out),'cues');print(open('final/naza.srt').read()[:400])
