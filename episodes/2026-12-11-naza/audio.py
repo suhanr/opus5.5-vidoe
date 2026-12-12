@@ -246,8 +246,8 @@ def sfx():
         tm = T(p, '“মা')
         add(s, A.typing(1.3, .35), tm - 1.5, .7)
         add(s, A.vibrate(.5, .5), tm + .05, .7)
-        add(s, A.glitch(.3, .5), T(p, 'অ্যালার্ট') - .05, .6)
-    add(s, A.glitch(.45, .6), T(10, 'হ্যাক'), .8)
+        add(s, lp(A.glitch(.3, .5), 7000), T(p, 'অ্যালার্ট') - .05, .4)
+    add(s, lp(A.glitch(.45, .6), 7000), T(10, 'হ্যাক'), .45)
     return s
 
 
@@ -317,5 +317,13 @@ if __name__ == '__main__':
     pk = np.abs(mm).max()
     if pk > .78:
         mm = np.tanh(mm / .78) * .78
+    # true-peak limiter (4x oversampled look-ahead gain envelope), ceiling -2 dBTP so AAC stays under 0
+    up = np.abs(resample_poly(mm, 4, 1, axis=0)).max(1).reshape(-1, 4).max(1)[:len(mm)]
+    ceil = 10 ** (-2 / 20)
+    need = np.minimum(1, ceil / np.maximum(up, 1e-9))
+    from scipy.ndimage import minimum_filter1d
+    need = minimum_filter1d(need, int(.006 * SR))
+    gr = uniform_filter1d(need, int(.004 * SR)); gr = np.minimum(gr, need)
+    mm = mm * gr[:, None]
     print('voice', round(lv, 1), 'mix', round(L, 1), '-> master', round(meter.integrated_loudness(mm), 2), 'peak', round(float(np.abs(mm).max()), 3), 'guardian seg', round(gl, 1))
     sf.write(out / 'master.wav', mm.astype(np.float32), SR)
