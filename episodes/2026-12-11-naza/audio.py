@@ -14,10 +14,13 @@ import audio as A
 from audio import SR, tt, lp, hp, bp, pad_note, piano, midi, drone, heartbeat, thud, whoosh, glitch, tick, reverb
 
 OFF = __import__('json').load(open(Path(__file__).resolve().parent / 'words_final.json'))['off']
-END = 597.4 + OFF
 VO_END = 573.95 + OFF
-SRC0, ORIG_T, ORIG_END = 4382.3, 574.3 + OFF, 587.6 + OFF
-CARD = 589.4 + OFF
+SRC0, ORIG_T = 4382.3, 574.3 + OFF
+SRC_END = 4446.2
+ORIG_END = SRC_END - SRC0 + ORIG_T
+CARD = ORIG_END + 1.8
+END = CARD + 8
+HS0, HS1 = json.load(open(Path(__file__).resolve().parent / 'words_final.json'))['hook_src']
 rng = np.random.default_rng(11)
 N = int((END + 2) * SR)
 
@@ -47,7 +50,6 @@ def T(p, w, n=0):
             c += 1
     raise KeyError((p, w, n))
 P = [min(x['s'] for x in W if x['p'] == k) for k in range(22)]
-HB = T(-1, 'বোমা')   # hook: the bomb line
 
 # ── intensity map (0..1) and section colours ──
 KEYS = [  # (time, level) piecewise linear
@@ -57,11 +59,11 @@ KEYS = [  # (time, level) piecewise linear
     (320.6, .55), (346, .6), (390, .7), (410.6, .7), (411.2, .03), (413.4, .03), (413.6, .42), (436.9, .38),
     (468, .3), (483, .25), (486.3, .02), (488.3, .02), (488.5, .5), (526, .5), (553.6, .55), (554.2, .04),
     (555.8, .04), (556.0, .4), (570, .3), (573.9, .0), (END, 0)]
-KEYS = [(0, .3), (HB - .1, .45), (HB + .3, 0), (OFF - .05, 0)] + [(a + OFF, b) for a, b in KEYS]
+KEYS = [(0, .1), (OFF - 1.0, .14), (OFF - .3, 0), (OFF - .05, 0)] + [(a + OFF, b) for a, b in KEYS]
 def level(t):
     xs, ys = zip(*KEYS); return np.interp(t, xs, ys)
 PULSE = [(a + OFF, b + OFF) for a, b in [(137.9, 225.5), (320.6, 346.3), (488.5, 526.4)]]     # low machine pulse
-HEART = [(0, HB)] + [(a + OFF, b + OFF) for a, b in [(0, 23.7), (241.9, 273.0), (526.4, 553.6)]]          # heartbeat
+HEART = [(a + OFF, b + OFF) for a, b in [(0, 23.7), (241.9, 273.0), (526.4, 553.6)]]          # heartbeat
 RUMBLE = [(346.3 + OFF, 413.6 + OFF)]                                     # destruction rumble
 in_any = lambda t, R: any(a <= t < b for a, b in R)
 
@@ -131,7 +133,7 @@ def score():
         t = a
         while t < b - .01:
             yield t; t += BAR
-    hook_bars = list(bars(0.0, HB))
+    hook_bars = list(bars(0.0, OFF - .5))
     rep_bars = list(bars(OFF, VO_END))
     for gi, (grid, start) in enumerate([(hook_bars, 0.0), (rep_bars, OFF)]):
         for bi, tb in enumerate(grid):
@@ -185,9 +187,8 @@ def score():
         if tb < VO_END - 2:
             add(hits, braam(26, 4.5, .35), tb - .03, 1)
     add(hits, braam(26, 6, .5), T(0, 'NAZA') - .05, 1)
-    add(hits, braam(26, 5, .45), HB + .3, 1)
     # heavy-beat low piano notes in the silences
-    for tb in [T(-1, 'যেত') + .45] + [x + OFF for x in [96.55, 276.6, 317.75, 411.15, 486.35, 553.9]]:
+    for tb in [x + OFF for x in [96.55, 276.6, 317.75, 411.15, 486.35, 553.9]]:
         add(hits, piano(38, vel=.5, dur=7) + piano(50, vel=.3, dur=7), tb, .8)
     # piano threnody into the ending and the end-card chord
     for k, (nn, dt) in enumerate([(62, 0), (65, 2.6), (69, 5.2), (67, 8.6), (65, 11.2), (64, 13.8), (62, 16.4)]):
@@ -206,9 +207,6 @@ def score():
 def sfx():
     s = bus()
     def stamp(t): add(s, thud(.7), t - .02, .9); add(s, lp(A.impact(.4), 2000), t - .02, .35)
-    add(s, A.impact(.9), HB + .3, 1.0)   # hook: the bomb, then silence
-    add(s, A.ding(.3), T(-1, '“মা'), .7)
-    for k in range(6): add(s, bp(np.sin(2 * np.pi * 1760 * tt(.09)) * np.exp(-tt(.09) * 30), 800, 4000) * .25, T(-1, 'অ্যালার্ট') + k * .25, .8)
     for t in [T(0, 'রাষ্ট্রদ্রোহের'), T(1, 'পূর্বনির্ধারিত'), T(3, '১', 3) + .05, T(12, 'অনুমোদিত'), T(12, '‘ভিডিও'),
               T(13, '‘রেকর্ড’'), T(15, '‘সন্ত্রাসী’'), T(19, '(peace')]:
         stamp(t)
@@ -244,7 +242,7 @@ def sfx():
         else:
             add(s, whoosh(.6, 250, 3000), a - .4, .55, pan=rng.uniform(-.3, .3))
     # phone: typing, vibration on send (hook and P10)
-    for p in (-1, 10):
+    for p in (10,):
         tm = T(p, '“মা')
         add(s, A.typing(1.3, .35), tm - 1.5, .7)
         add(s, A.vibrate(.5, .5), tm + .05, .7)
@@ -270,6 +268,13 @@ def guardian_audio():
     gain *= np.clip((ORIG_END - tl) / .35, 0, 1)                 # fade out into the black
     gain *= np.clip((tl - t0) / 2.0, 0, 1)
     out = bus(); add(out, g * gain[:, None], t0, 1.0)
+    # cold open: the same father, his own voice, at the very start
+    raw = subprocess.run(['ffmpeg', '-loglevel', 'error', '-ss', str(HS0), '-t', str(HS1 - HS0), '-i', str(src),
+                          '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout
+    h = np.frombuffer(raw, np.float32).reshape(-1, 2).astype(np.float64)
+    th = np.arange(len(h)) / SR
+    h *= (np.clip(th / .15, 0, 1) * np.clip((HS1 - HS0 - th) / .35, 0, 1))[:, None]
+    add(out, h, 0.0, 1.0)
     return out
 
 

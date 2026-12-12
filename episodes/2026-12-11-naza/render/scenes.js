@@ -3,22 +3,29 @@ const U='assets/user/',WB='assets/web/',NW='assets/news/';
 const OFF=window.OFF;                       // cold-open hook length (the report starts here)
 const VO_END=573.95+OFF;                   // last VO sample
 const SRC0=4382.3, ORIG_T=574.3+OFF;       // Guardian audio: father calling, mapped onto our timeline
-const ORIG_END=587.6+OFF, BLACK0=587.6+OFF, CARD=589.4+OFF, END=597.4+OFF;
+const SRC_END=4446.2;                      // end of the father's footage (Guardian src)
+const ORIG_END=SRC_END-SRC0+ORIG_T, BLACK0=ORIG_END, CARD=BLACK0+1.8, END=CARD+8;
+/* the father's words (Guardian src seconds → Bangla) — used in the cold open and in the ending */
+const FATHER=[            // timed from the Guardian audio (voice bursts + Arabic ASR); unclear words are left unsubtitled
+ [4381.6,4383.4,'সালমা!'],[4383.6,4386.0,'সালমা!'],[4386.1,4388.5,'সালমা!'],
+ [4388.7,4391.1,'সাঈদ!'],[4391.2,4393.1,'সাঈদ!'],[4393.2,4397.5,'সাঈদ!'],[4397.7,4400.6,'সাঈদ!'],
+ [4400.8,4404.6,'বাবা আমার… না… বাবা আমার…'],
+ [4408.0,4411.2,'সাঈদ… সাঈদ…'],[4415.3,4418.3,'বাবা আমার… সাঈদ…'],[4422.0,4424.3,'সাঈদ…'],
+ [4424.5,4431.5,'(বাবার আর্তনাদ)']];
+function fatherSubs(t,map){let h='';for(const [a,b,txt] of FATHER){const A=map(a),B=map(b);if(t>=A-.1&&t<B+.4)h+=subt(txt,t,A,B)}return h}
 const SC=[];
 function S(a,f,o={}){SC.push({a,f,...o})}
 const G=(s)=>`grayscale(${s})`;
 
-/* ═════ কোল্ড ওপেন হুক: “মা, বাবা বাসায় ফিরেছে” ═════ */
-S(0,t=>{const tM=T(-1,'“মা'),tA=T(-1,'অ্যালার্ট'),tX=T(-1,'এরপর'),tB=T(-1,'বোমা'),tD=T(-1,'শিশুটিও');
- const blk=clamp((t-(tB+.35))/.08);
- const phoneOut=t>=tX?E(t,tX,.35,eIO):0;
- return foot('k18h',t,0,{z0:1.0,z1:1.12,filter:`brightness(${lerp(1.0,1.25,clamp((t-tX)/.5))})`})+shade(.3,.05,.7)
- +(phoneOut<1?`<div style="opacity:${1-phoneOut}">`+chatPhone(t,{t0:.15,tM,tA})+'</div>':'')
- +B('মেয়েটি মাকে মেসেজ দিত…',L,905,36,t,-1,{w:960,align:'center',color:'#d4cec4',out:tX})
- +(t>=tX?crosshair(560,560,90,t,T(-1,'বাড়িতে')):'')
- +veil(blk)
- +(t>=tD?div(0,600,1080,null,`text-align:center;font:400 62px LP;color:${C.ink};opacity:${fadeIn(t,tD,.5)}`,'আর ওই শিশুটিও মারা যেত।'):'')
- +(t<tB?tag(FT,t,0,{y:965}):'')});
+/* ═════ কোল্ড ওপেন হুক: ধ্বংসস্তূপে সন্তানদের খুঁজছেন এক বাবা (NAZA ফুটেজ, আসল কণ্ঠ) ═════ */
+S(0,t=>{const HS0=window.HS0,HS1=window.HS1,hd=HS1-HS0;const map=x=>x-HS0;
+ const o=1-clamp((t-(hd-.25))/.25);
+ let h=foot('k50h',t,0,{filter:'blur(28px) brightness(.35)',z0:1.25,z1:1.25})+foot('k50h',t,0,{x:236,y:300,w:608,h:760,z0:1.0,z1:1.06});
+ h+=tag('ফুটেজ: গাজা, ২০২৩ · NAZA / দ্য গার্ডিয়ান',t,.3,{y:262,x:236});
+ h+=fatherSubs(t,map);
+ h+=(t>=.6?div(60,196,960,null,`text-align:center;font:400 40px SA;color:#fff;opacity:${fadeIn(t,.6,.6)};${SH}`,'ধ্বংসস্তূপের নিচে সন্তানদের ডাকছেন এক বাবা'):'');
+ return `<div style="opacity:${o}">${h}</div>`});
+S(window.HS1-window.HS0,t=>'');
 /* ═════ P00 · ২৪ জন ═════ */
 S(OFF,t=>{const t24=T(0,'২৪');
  const k=E(t,t24,.5,eOut);
@@ -441,8 +448,7 @@ S(T(21,'পুরো'),t=>{const a=T(21,'পুরো');const t2=T(21,'ধ্ব
  h+=(t>=T(21,'সালমা')&&t<VO_END+.2?div(0,900,1080,null,`text-align:center;font:400 58px LP;opacity:${fadeIn(t,T(21,'সালমা'))*(1-fadeIn(t,VO_END-.1,.3))};${SH}`,'সালমা <span style="color:#777">·</span> সাঈদ'):'');
  /* the father's own voice: Bangla subtitles synced to the Guardian audio */
  const M=s=>s-SRC0+ORIG_T;
- h+=subt('সালমা!',t,M(4382.5),M(4383.8))+subt('সালমা!',t,M(4383.9),M(4385.8))+subt('সালমা, আমার সোনা!',t,M(4385.9),M(4389.0))
-   +subt('সাঈদ!',t,M(4389.2),M(4390.6))+subt('সাঈদ! সাঈদ!',t,M(4390.7),M(4395.3));
+ h+=fatherSubs(t,M);
  return `<div style="opacity:${o}">${h}</div>`},{tr:'fade'});
 /* black, then the end card */
 S(BLACK0,t=>'');
