@@ -7,6 +7,7 @@ const SRC_END=4446.2;                      // end of the father's footage (Guard
 const ORIG_END=SRC_END-SRC0+ORIG_T, BLACK0=ORIG_END, CARD=BLACK0+1.8, END=CARD+8;
 /* the father's words (Guardian src seconds → Bangla) — used in the cold open and in the ending */
 const FATHER=[            // Guardian's official English transcript (1:12:47–1:13:42), timed to the father's voice
+ [4372.9,4375.2,'সোনা আমার! তোমার আওয়াজ পাচ্ছি না, সোনা।'],
  [4381.4,4383.1,'তোমার আওয়াজ পাচ্ছি না, সোনা।'],[4383.2,4384.5,'সালমা!'],[4384.6,4385.9,'সালমা!'],[4386.0,4388.6,'সালমা, আমার সোনা!'],
  [4388.7,4391.1,'সাঈদ!'],[4391.2,4393.1,'সাঈদ!'],[4393.2,4397.5,'সাঈদ!'],[4397.7,4400.6,'সাঈদ!'],
  [4400.8,4402.8,'আমি বাবা।'],[4402.9,4405.4,'আমি বাবা। আল্লাহ তাকে শান্তি দিন।'],[4405.5,4408.0,'আমি বাবা। সাঈদ!'],
@@ -445,9 +446,8 @@ S(T(21,'পুরো'),t=>{const a=T(21,'পুরো');const t2=T(21,'ধ্ব
  const vBg=(k,t0)=>foot(k,t,t0,{filter:'blur(28px) brightness(.35)',z0:1.25,z1:1.25});
  const vFg=(k,t0)=>foot(k,t,t0,{z0:1,z1:1.04})+shade(.45,0,.6);
  const o=t>=ORIG_END?1-clamp((t-ORIG_END)/.05):1;
- let h=t<t2?vFg('k50a',a):vFg('k50',t2);
+ let h=t<t2?vFg('k50a',a):vFg('k50',ORIG_T-(SRC0-4367.4));   // locked to the Guardian audio clock
  h+=tag('ফুটেজ: গাজা, অক্টোবর–নভেম্বর ২০২৩ · NAZA / দ্য গার্ডিয়ান',t,a+.4,{y:178});
- h+=(t>=T(21,'সালমা')&&t<VO_END+.2?div(0,900,1080,null,`text-align:center;font:400 58px LP;opacity:${fadeIn(t,T(21,'সালমা'))*(1-fadeIn(t,VO_END-.1,.3))};${SH}`,'সালমা <span style="color:#777">·</span> সাঈদ'):'');
  /* the father's own voice: Bangla subtitles synced to the Guardian audio */
  const M=s=>s-SRC0+ORIG_T;
  h+=fatherSubs(t,M);

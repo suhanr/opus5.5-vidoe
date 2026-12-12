@@ -16,7 +16,7 @@ HS0,HS1=D['hook_src']
 M=lambda s:s-4382.3+574.3+OFF
 SRC_END=4446.2
 hook=[(x-HS0,min(y,HS1)-HS0,z) for x,y,z in FATHER if x<HS1-.3]
-extra=[(M(x),M(y),z) for x,y,z in FATHER if y<=SRC_END+.5]
+extra=[(M(x),M(y),z) for x,y,z in FATHER if y<=SRC_END+.5 and M(x)>=M(4380)]
 out=[]
 for k,c in enumerate(cues):
     a=c[0][0];b=c[-1][1]+0.15
