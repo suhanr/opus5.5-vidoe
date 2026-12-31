@@ -92,8 +92,10 @@ export function makeStage(canvas,W,H){
  const r=new THREE.WebGLRenderer({canvas,antialias:true,preserveDrawingBuffer:true});r.setSize(W,H,false);r.setPixelRatio(1);r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;r.toneMapping=THREE.NeutralToneMapping;r.toneMappingExposure=.92;r.autoClear=false;
  const pm=new THREE.PMREMGenerator(r),env=pm.fromScene(new RoomEnvironment(),.04).texture;
  return{r,env,W,H,render(S){r.clear();r.toneMappingExposure=S.exposure||.92;if(S.bg){r.render(S.bg,S.bgcam);r.clearDepth();}r.render(S.scene,S.cam);r.clearDepth();r.render(S.over,S.ocam);}};}
+// free area for the picture in overlay units and how much closer than the original framing it may go
+const LAY={box:[-3.9,3.7],zoom:1.2};export function layout(box,zoom=1.2){LAY.box=box;LAY.zoom=zoom;}
 export function studio(st,{bg='yellow',floor,cam=[0,3,14],look=[0,1.8,0],fov=30,frame,key=[5,9,7],keyI=2.7,keyC='#FFF3DC',amb=.75,rim='#FFFFFF',rimI=1.2,env=.55,wall=true,fog,exposure}={}){
- if(frame){const[wb,wt,ob,ot]=frame,u=(wt-wb)/(ot-ob),cy=wb-ob*u,d=Math.hypot(cam[0]-look[0],cam[2]-look[2]);cam=[cam[0],cam[1]-look[1]+cy,cam[2]];look=[look[0],cy,look[2]];fov=2*Math.atan(5*u/d)*180/Math.PI;}
+ if(frame){const[wb,wt,ob,ot]=frame,[lb,lt]=LAY.box,u=Math.max((wt-wb)/(lt-lb),(wt-wb)/(ot-ob)/LAY.zoom),cy=(wb+wt)/2-(lb+lt)/2*u,d=Math.hypot(cam[0]-look[0],cam[2]-look[2]);cam=[cam[0],cam[1]-look[1]+cy,cam[2]];look=[look[0],cy,look[2]];fov=2*Math.atan(5*u/d)*180/Math.PI;}
  const scene=new THREE.Scene();scene.environment=st.env;scene.environmentIntensity=env;const col=new THREE.Color(C[bg]||bg);scene.background=col;
  // cyclorama: floor + curved wall in one flat colour world
  if(wall){const p=new THREE.Shape();const R=4,B=-9;const g=new THREE.PlaneGeometry(120,1,1,60);const a=g.attributes.position;const uv=[];for(let i=0;i<a.count;i++){const v=.5-a.getY(i);let z,y;const L=30,arc=R*Math.PI/2,s=v*(L+arc+30);if(s<L){z=B+R+L-s-0;y=0}else if(s<L+arc){const t=(s-L)/R;z=B+R-Math.sin(t)*R;y=R-Math.cos(t)*R}else{z=B;y=R+s-L-arc}a.setY(i,y);a.setZ(i,z)}g.computeVertexNormals();const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:C[floor]||floor||col,roughness:.95,side:THREE.DoubleSide}));m.receiveShadow=true;scene.add(m);}
