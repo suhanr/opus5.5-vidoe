@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="bn"><head><meta charset="utf-8"><title>ক্লাসের চেয়ার: ভিডিও স্টোরিবোর্ড</title>
-<meta name="claude:search" content="Bangla video storyboard with 49 rendered frames in 4:5. Press play to watch the frames change in time with the voiceover, or tap a shot to jump to it. A voice section compares the original recording with three faster versions, and any of them can drive the animatic. Each shot lists its spoken line, motion, transition and sound. Bold flat colour, like an animatic.">
+<meta name="claude:search" content="Bangla video storyboard with 49 rendered frames in 4:5. Press play to watch the frames change in time with the voiceover, or tap a shot to jump to it. A voice section compares the original recording with several speeds, and any of them can drive the animatic. Each shot lists its spoken line, motion, transition and sound. Bold flat colour, like an animatic.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 @font-face{font-family:Press;src:url(fonts/press.ttf);font-display:swap}
@@ -48,27 +48,27 @@ section{background:#F6EEDD;padding-block:36px 40px}section h2{color:#12151E}sect
 <div id="stage"><img id="pic" alt=""><button id="play" aria-label="প্লে বা পজ"><span>প্লে</span></button></div>
 <div class="bar" id="bar"></div><p id="cap"></p><audio id="a" preload="auto" hidden style="display:none"></audio>
 </div></div></header>
-<section><div class="w"><h2>কোন ভয়েসটা রাখব?</h2>
-<p>একই অংশ, একই ভলিউমে। ক, খ, গ তিনটার স্পিড আগেরটার সমান। যেটা বাছবেন, উপরের স্টোরিবোর্ড সেই ভয়েসে চলবে।</p>
+<section><div class="w"><h2>কতটা দ্রুত রাখব?</h2>
+<p>আপনার বাছাই করা ভয়েস গ, এখন তিনটা ধীর গতিতে। একই অংশ, একই ভলিউমে। যেটা বাছবেন, উপরের স্টোরিবোর্ড সেই গতিতে চলবে।</p>
 <div id="vs"></div></div></section>
 <main><div class="w" id="list"></div></main>
 <script src="data.js"></script><script>{
 const bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]),tm=t=>bn(Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')),$=i=>document.getElementById(i),esc=s=>s.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
 const ch=[[0,'চেনা ছবি'],['05a','আড়ালের সত্য'],['08','যার ছাদ নাই'],['13','ক্লাসের ভয়'],['19','আলস্য না, ভয়'],['26','কষ্টটা কি ভুয়া?'],['30-','দুইটা পিঠ'],['32a','নিজেকে প্রশ্ন']];
 let h='';D.forEach((s,i)=>{const c=ch.find(c=>i===0?c[0]===0:c[0]&&s.id.startsWith(c[0])&&(c[0]!=='13'||s.id==='13-facade'));if(c)h+=(i?'</div>':'')+`<h2>${c[1]}</h2><div class="g">`;
-h+=`<article class="s" id="s${i}"><button data-i="${i}" aria-label="শট ${bn(i+1)} থেকে চালান"><img loading="lazy" src="f/${s.id}.jpg" alt="শট ${bn(i+1)}">${s.photo?'<span class="ph">অ্যানিমেটেড ছবি</span>':''}</button><h3>${bn(i+1)}<small>${tm(s.start)}, ${bn((s.end-s.start).toFixed(1))} সেকেন্ড</small></h3><p class="v">${esc(s.vo)}</p><p>${esc(s.motion)}</p><dl><dt>ট্রানজিশন</dt><dd>${esc(s.trans)}</dd><dt>সাউন্ড</dt><dd>${esc(s.sfx)}</dd></dl></article>`});
+h+=`<article class="s" id="s${i}"><button data-i="${i}" aria-label="শট ${bn(i+1)} থেকে চালান"><img loading="lazy" src="f/${s.id}.jpg" alt="শট ${bn(i+1)}">${s.photo?'<span class="ph">অ্যানিমেটেড ছবি</span>':''}</button><h3>${bn(i+1)}<small></small></h3><p class="v">${esc(s.vo)}</p><p>${esc(s.motion)}</p><dl><dt>ট্রানজিশন</dt><dd>${esc(s.trans)}</dd><dt>সাউন্ড</dt><dd>${esc(s.sfx)}</dd></dl></article>`});
 $('list').innerHTML=h+'</div>';
-const T=D[D.length-1].end;$('facts').innerHTML=[[bn(D.length),'টা শট'],[tm(T),'মোট সময় (আগে ৫:০৫)'],['৪:৫','১০৮০ × ১৩৫০'],[bn(D.filter(s=>s.photo).length),'টা অ্যানিমেটেড ছবি']].map(([a,b])=>`<div><span class="big">${a}</span>${b}</div>`).join('');
-const V=[['orig','অরিজিনাল','আপনার দেওয়া রেকর্ডিং, আসল স্পিড'],['a','ক','আসল গলার তরঙ্গ কপি করে জোড়া, পিচ আগের মতোই'],['b','খ','একই পিচ, অন্য পদ্ধতিতে জোড়া, একটু মসৃণ'],['c','গ','আধা সেমিটোন নিচু, দ্রুত কথা কানে চিকন লাগলে এইটা'],['prev','আগেরটা','যেটায় আপনি সমস্যা পেয়েছেন']];
-$('vs').innerHTML=V.map(([k,n,d])=>`<div class="v5"><div><b>${n}</b><small>${d}</small></div><audio controls preload="metadata" src="c_${k}.mp3" aria-label="${n}"></audio>${k.length===1?`<label><input type="radio" name="v" id="v_${k}" value="${k}"${k==='a'?' checked':''}>স্টোরিবোর্ডে চালান</label>`:''}</div>`).join('');
+const T=D[D.length-1].end;const times=()=>{D.forEach((s,i)=>$('s'+i).querySelector('small').textContent=`${tm(s.start*F)}, ${bn(((s.end-s.start)*F).toFixed(1))} সেকেন্ড`);$('facts').innerHTML=[[bn(D.length),'টা শট'],[tm(T*F),'মোট সময় (আগে ৫:০৫)'],['৪:৫','১০৮০ × ১৩৫০'],[bn(D.filter(s=>s.photo).length),'টা অ্যানিমেটেড ছবি']].map(([a,b])=>`<div><span class="big">${a}</span>${b}</div>`).join('')};
+const V=[['orig','অরিজিনাল','আপনার দেওয়া রেকর্ডিং, ৫:০৫ মিনিট'],['g1','ধীর','আসলের ১.০৬ গুণ গতি, পুরো ভিডিও ৪:১৮'],['g2','মাঝারি','আসলের ১.১২ গুণ গতি, পুরো ভিডিও ৪:০৪',1],['g3','একটু দ্রুত','আসলের ১.১৮ গুণ গতি, পুরো ভিডিও ৩:৫২'],['c','আগের গ','১.২৫ গুণ, যেটা বেশি ফাস্ট লেগেছে']],SP={g1:1.25/1.06,g2:1.25/1.12,g3:1.25/1.18,c:1};let F=SP.g2;
+$('vs').innerHTML=V.map(([k,n,d,on])=>`<div class="v5"><div><b>${n}</b><small>${d}</small></div><audio controls preload="metadata" src="c_${k}.mp3" aria-label="${n}"></audio>${k!=='orig'?`<label><input type="radio" name="v" id="v_${k}" value="${k}"${on?' checked':''}>স্টোরিবোর্ডে চালান</label>`:''}</div>`).join('');
 $('bar').innerHTML=D.map(s=>`<i style="flex:${(s.end-s.start).toFixed(2)}"></i>`).join('');
-const a=$('a');/* whole file as a blob, so jumping to a shot works without range requests */let rd;const load=k=>{const f=`vo_${k}.mp3`,t=a.currentTime,on=!a.paused;a.pause();rd=fetch(f).then(r=>r.blob()).then(b=>URL.createObjectURL(b),()=>f).then(u=>new Promise(ok=>{a.onloadedmetadata=()=>{a.currentTime=t;ok()};a.src=u})).then(()=>{if(on)a.play()})};load('a');const bars=[...$('bar').children],pre=D.map(s=>{const m=new Image();return m});let cur=-1;
+const a=$('a');/* whole file as a blob, so jumping to a shot works without range requests */let rd;const load=k=>{const f=`vo_${k}.mp3`,t=a.currentTime/F*SP[k],on=!a.paused;F=SP[k];times();a.pause();rd=fetch(f).then(r=>r.blob()).then(b=>URL.createObjectURL(b),()=>f).then(u=>new Promise(ok=>{a.onloadedmetadata=()=>{a.currentTime=t;ok()};a.src=u})).then(()=>{if(on)a.play()})};load('g2');const bars=[...$('bar').children],pre=D.map(s=>{const m=new Image();return m});let cur=-1;
 const show=i=>{if(i===cur)return;if(cur>=0)$('s'+cur).classList.remove('now');cur=i;$('s'+i).classList.add('now');$('pic').src=`f/${D[i].id}.jpg`;$('pic').alt=D[i].vo;$('cap').textContent=bn(i+1)+'. '+D[i].vo;bars.forEach((b,k)=>b.className=k<i?'done':k===i?'now':'');for(const k of[i+1,i+2])if(D[k]&&!pre[k].src)pre[k].src=`f/${D[k].id}.jpg`};
-const at=()=>{let i=D.findIndex(s=>a.currentTime<s.end);show(i<0?D.length-1:i);if(!a.paused)requestAnimationFrame(at)};
+const at=()=>{let i=D.findIndex(s=>a.currentTime<s.end*F);show(i<0?D.length-1:i);if(!a.paused)requestAnimationFrame(at)};
 const go=()=>rd.then(()=>a.play()).catch(()=>{});a.onplay=()=>{$('play').classList.add('on');at()};a.onpause=()=>$('play').classList.remove('on');a.onseeked=at;
 $('play').onclick=()=>a.paused?go():a.pause();
-$('list').onclick=e=>{const b=e.target.closest('button');if(b){const t=D[b.dataset.i].start+.02;rd.then(()=>{a.currentTime=t;go()});$('stage').scrollIntoView({block:'center'})}};
-$('bar').onclick=e=>{const r=$('bar').getBoundingClientRect();const t=(e.clientX-r.left)/r.width*T;rd.then(()=>a.currentTime=t)};
+$('list').onclick=e=>{const b=e.target.closest('button');if(b){const t=D[b.dataset.i].start*F+.02;rd.then(()=>{a.currentTime=t;go()});$('stage').scrollIntoView({block:'center'})}};
+$('bar').onclick=e=>{const r=$('bar').getBoundingClientRect();const t=(e.clientX-r.left)/r.width*T*F;rd.then(()=>a.currentTime=t)};
 $('vs').onchange=e=>{if(e.target.name==='v')load(e.target.value)};
 document.addEventListener('play',e=>document.querySelectorAll('audio').forEach(x=>x!==e.target&&x.pause()),true);
 show(0);}</script></body></html>
