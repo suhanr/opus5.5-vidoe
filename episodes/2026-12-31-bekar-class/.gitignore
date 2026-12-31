@@ -1,0 +1,5 @@
+# public repo: keep the voice recording and the supplied font files out
+audio/*.wav
+storyboard/*.mp3
+fonts/
+storyboard/fonts/
