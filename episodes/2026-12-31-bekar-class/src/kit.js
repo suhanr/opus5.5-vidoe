@@ -48,19 +48,20 @@ export const HL=(bg='yellow',fg='ink',e={})=>({bg,fg,...e});
 export function person({shirt='orange',pants='#26304A',skin='skin',hair='hair',pose='stand',armL,armR,mood='sad',cap,look=0,tiltHead=0,old=false,sari=false}={}){
  const g=G(),sit=pose==='sit',hip=sit?.62:.82,sh=hip+.62;
  const pr=[[0,.0],[.285,.0],[.3,.03],[.292,.2],[.275,.42],[.25,.54],[.19,.63],[.1,.68],[0,.7]].map(p=>new THREE.Vector2(...p));const body=mesh(new THREE.LatheGeometry(pr,36),shirt);body.position.y=hip+.03;body.scale.z=.8;const hp=sph(.262,sari?shirt:pants);hp.scale.set(1,.7,.8);at(hp,0,hip+.05,0);g.add(body,hp,at(cyl(.1,.14,skin),0,sh+.06,0));
+ const piv=(x,y,z,...m)=>{const P=G(),I=G(...m);P.position.set(x,y,z);I.position.set(-x,-y,-z);P.add(I);g.add(P);return P;};const rig={body,legs:[],arms:[],eyes:[],sit,hip,sh};
  if(sari){const s=cyl(.42,hip+.25,shirt,.25);s.position.y=(hip+.25)/2;g.add(s);}
- else for(const s of[-1,1]){if(sit){g.add(limb([s*.14,hip+.08,0],[s*.16,hip+.06,.5],.115,pants),limb([s*.16,hip+.06,.52],[s*.16,.1,.52],.1,pants),at(box(.2,.13,.36,'ink',.06),s*.16,.06,.6));}
- else g.add(limb([s*.14,hip+.05,0],[s*.15,.15,0],.115,pants),at(box(.2,.13,.36,'ink',.06),s*.15,.065,.07));}
+ else for(const s of[-1,1]){if(sit){rig.legs.push(piv(s*.16,hip+.06,.5,limb([s*.16,hip+.06,.52],[s*.16,.1,.52],.1,pants),at(box(.2,.13,.36,'ink',.06),s*.16,.06,.6)));g.add(limb([s*.14,hip+.08,0],[s*.16,hip+.06,.5],.115,pants));}
+ else rig.legs.push(piv(s*.14,hip+.05,0,limb([s*.14,hip+.05,0],[s*.15,.15,0],.115,pants),at(box(.2,.13,.36,'ink',.06),s*.15,.065,.07)));}
  const L=armL||(sit?[[-.42,hip+.3,.16],[-.2,hip+.16,.42]]:[[-.4,hip+.3,.02],[-.38,hip,.08]]),R=armR||(sit?[[.42,hip+.3,.16],[.2,hip+.16,.42]]:[[.4,hip+.3,.02],[.38,hip,.08]]);
- for(const[s,A]of[[-1,L],[1,R]]){g.add(limb([s*.27,sh-.06,0],A[0],.09,shirt),limb(A[0],A[1],.075,skin),at(sph(.095,skin),...A[1]));}
+ for(const[s,A]of[[-1,L],[1,R]]){rig.arms.push(piv(s*.27,sh-.06,0,limb([s*.27,sh-.06,0],A[0],.09,shirt),limb(A[0],A[1],.075,skin),at(sph(.095,skin),...A[1])));}
  const H=G();H.position.y=sh+.36;H.rotation.set(tiltHead,look,0);
  const head=sph(.3,skin);head.scale.set(.95,1.08,.95);const hr=mesh(new THREE.SphereGeometry(.325,32,20,0,Math.PI*2,0,Math.PI*.5),old?'#D9D5CC':hair);hr.position.set(0,.05,-.035);hr.rotation.x=-.32;hr.scale.set(1,1.05,1);
  H.add(head,hr,...(old||cap||sari?[]:[[-.13,.27,.17,.13],[.03,.3,.17,.14],[.17,.26,.14,.12]].map(([x,y,z,r])=>{const q=sph(r,hair);q.scale.set(1.15,.62,1);return at(q,x,y,z,.4,0,-.25)})),at(sph(.07,skin),-.29,-.02,0),at(sph(.07,skin),.29,-.02,0),at(sph(.045,skin),0,-.04,.29));
  if(sari){H.add(at(sph(.16,hair),0,.05,-.33));}
- for(const s of[-1,1]){H.add(at(sph(.036,'ink',{roughness:.2}),s*.115,.03,.262));const b=box(.12,.028,.03,old?'#C9C4B8':'hair',.01);at(b,s*.12,.125,.262,0,0,mood==='sad'?-s*.35:mood==='angry'?s*.4:0);H.add(b);}
+ for(const s of[-1,1]){const ey=at(sph(.036,'ink',{roughness:.2}),s*.115,.03,.262);rig.eyes.push(ey);H.add(ey);const b=box(.12,.028,.03,old?'#C9C4B8':'hair',.01);at(b,s*.12,.125,.262,0,0,mood==='sad'?-s*.35:mood==='angry'?s*.4:0);H.add(b);}
  const mo=tor(.06,.013,'#5A2A1C',Math.PI);at(mo,0,mood==='happy'?-.11:-.17,.255,0,0,mood==='happy'?Math.PI:0);if(mood==='flat'){mo.scale.y=.1}H.add(mo);
  if(cap){H.add(gradcap());}
- g.add(H);g.userData.head=H;return g;}
+ g.add(H);rig.head=H;rig.mouth=mo;g.userData.head=H;g.userData.rig=rig;return g;}
 export const gradcap=(c='ink')=>{const g=G(at(cyl(.27,.18,c,.29),0,.27,0),at(box(.86,.05,.86,c,.02),0,.38,0,0,Math.PI/4),limb([0,.42,0],[.42,.41,.1],.014,'gold'),limb([.42,.41,.1],[.42,.18,.1],.014,'gold'),at(cyl(.045,.12,'gold',.02),.42,.13,.1));return g;};
 
 // ---------- props
@@ -107,12 +108,26 @@ export function studio(st,{bg='yellow',floor,cam=[0,3,14],look=[0,1.8,0],fov=30,
  // overlay for kinetic type: 8 x 10 units
  const over=new THREE.Scene();over.environment=st.env;over.environmentIntensity=.7;over.add(new THREE.HemisphereLight('#fff','#888',1.1));const ol=new THREE.DirectionalLight('#fff',2.2);ol.position.set(-3,5,9);ol.castShadow=true;ol.shadow.mapSize.set(2048,2048);Object.assign(ol.shadow.camera,{left:-5,right:5,top:6,bottom:-6,near:.5,far:30});ol.shadow.radius=4;ol.shadow.bias=-.0005;over.add(ol);
  const oc=new THREE.PerspectiveCamera(2*Math.atan(5/20)*180/Math.PI,st.W/st.H,1,60);oc.position.set(0,0,20);
- const S={scene,over,cam:c,ocam:oc,exposure,key:k,add:(...o)=>(scene.add(...o),o[0]),put:(o,x,y,{ry=-.16,rx=.06,rz=0,z=0}={})=>{const f=Math.min(1,7.15/(o.userData.w||1));o.scale.setScalar(f);o.position.set(x,y,z);o.rotation.set(0,0,(o.rotation.z||0)+rz);over.add(o);return o;},spot:(p,t,i=60,a=.4,co='#FFE7B8')=>{const s=new THREE.SpotLight(co,i,40,a,.6,1.4);s.position.set(...p);s.target.position.set(...t);s.castShadow=true;s.shadow.mapSize.set(1024,1024);s.shadow.bias=-.0005;scene.add(s,s.target);return s;}};
+ const items=[],spots=[];const S={scene,over,cam:c,ocam:oc,exposure,key:k,items,spots,look:new THREE.Vector3(...look),add:(...o)=>(items.push(...o),scene.add(...o),o[0]),put:(o,x,y,{ry=-.16,rx=.06,rz=0,z=0}={})=>{const f=Math.min(1,7.15/(o.userData.w||1));o.scale.setScalar(f);o.position.set(x,y,z);o.rotation.set(0,0,(o.rotation.z||0)+rz);over.add(o);return o;},spot:(p,t,i=60,a=.4,co='#FFE7B8')=>{const s=new THREE.SpotLight(co,i,40,a,.6,1.4);s.position.set(...p);s.target.position.set(...t);s.castShadow=true;s.shadow.mapSize.set(1024,1024);s.shadow.bias=-.0005;spots.push(s);scene.add(s,s.target);return s;}};
  return S;}
 // real photograph as the world: cover-fit backdrop + shadow-catching floor so the 3D cast can stand inside it
-export function photo(st,name,o={}){const S=studio(st,{wall:false,bg:'ink',env:.4,amb:.5,...o});const t=IMG[name];t.colorSpace=THREE.SRGBColorSpace;
- const m=new THREE.Mesh(new THREE.PlaneGeometry(8,10),new THREE.MeshBasicMaterial({map:t,toneMapped:false}));const bg=new THREE.Scene();const c=new THREE.OrthographicCamera(-4,4,5,-5,-1,10);const z=o.zoom||1.06;m.scale.setScalar(z);m.position.set(o.px||0,o.py||0,-1);bg.add(m);
- const v=(y0,y1,a0,a1)=>{const g=new THREE.PlaneGeometry(8,y1-y0);g.setAttribute('alpha',new THREE.BufferAttribute(new Float32Array([a1,a1,a0,a0]),1));const q=new THREE.Mesh(g,new THREE.ShaderMaterial({transparent:true,vertexShader:'attribute float alpha;varying float a;void main(){a=alpha;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying float a;void main(){gl_FragColor=vec4(.02,.025,.05,a);}'}));q.position.set(0,(y0+y1)/2,0);bg.add(q);};v(-5,.2,.82,0);v(1.6,5,0,.62);
- S.scene.background=null;S.bg=bg;S.bgcam=c;if(o.floor!==0){const f=new THREE.Mesh(new THREE.PlaneGeometry(60,30),new THREE.ShadowMaterial({opacity:.45}));f.rotation.x=-Math.PI/2;f.receiveShadow=true;S.scene.add(f);}return S;}
-const IMG={};export async function loadImages(n){const l=new THREE.TextureLoader();await Promise.all(n.map(async k=>{try{IMG[k]=await l.loadAsync('/img/'+k+'.jpg')}catch(e){IMG[k]=new THREE.Texture()}}));}
-export function watermark(S,color='paper'){const t=text('সোহানুর রহমান',{size:.21,depth:.02,color,align:'r',bevel:0});t.position.set(3.72,4.52,0);S.over.add(t);}
+export function photo(st,name,o={}){const S=studio(st,{wall:false,bg:'ink',env:.4,amb:.5,...o});const t=IMG[name],dm=IMG[name+'_d'];
+ const z=o.zoom||1.06,u={map:{value:t},dep:{value:dm},z:{value:z},p:{value:new THREE.Vector2(o.px||0,o.py||0)},off:{value:new THREE.Vector2()},gain:{value:1},warm:{value:0},lo:{value:.82},hi:{value:.62},time:{value:0},steam:{value:new THREE.Vector4(0,0,0,0)},dust:{value:.5},glow:{value:new THREE.Vector4(0,0,0,0)}};
+ const m=new THREE.Mesh(new THREE.PlaneGeometry(8,10),new THREE.ShaderMaterial({uniforms:u,toneMapped:false,vertexShader:'varying vec2 q;void main(){q=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:`
+ uniform sampler2D map,dep;uniform float z,gain,warm,lo,hi,time,dust;uniform vec2 p,off;uniform vec4 steam,glow;varying vec2 q;
+ float h(vec2 a){return fract(sin(dot(a,vec2(127.1,311.7)))*43758.5453);}
+ float n(vec2 a){vec2 i=floor(a),f=fract(a);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
+ float fb(vec2 a){return n(a)*.5+n(a*2.03)*.25+n(a*4.1)*.125+n(a*8.2)*.0625;}
+ void main(){vec2 uv=((q-p)/z)/vec2(8.,10.)+.5;vec2 e=uv;for(int i=0;i<6;i++){float d=texture2D(dep,clamp(e,0.001,.999)).r;e=mix(e,uv+(d-.45)*off,.6);}
+  e=clamp(e,.001,.999);vec3 c=texture2D(map,e).rgb;float D=texture2D(dep,e).r;
+  c*=gain;c*=mix(vec3(1.),vec3(1.12,1.,.8),warm);
+  float g=length((q-glow.xy)/vec2(1.,1.25));c+=vec3(1.,.72,.35)*glow.w*exp(-g*g/(glow.z*glow.z+.001));
+  if(steam.w>0.){vec2 a=q-steam.xy;float hh=a.y/steam.z;if(hh>0.&&hh<1.){a.x+=(fb(vec2(a.y*1.3-time*.9,3.))-.45)*1.3*hh;float w=.12+hh*.5;float s=exp(-a.x*a.x/(w*w))*smoothstep(0.,.12,hh)*smoothstep(1.,.35,hh)*fb(vec2(a.x*2.6,a.y*1.5-time*1.4));c+=vec3(.95,.93,.9)*s*steam.w;}}
+  float du=0.;for(int k=0;k<3;k++){float fk=float(k);vec2 g2=q*(1.1+fk*.55)+vec2(time*(.12+.05*fk)+off.x*(20.+30.*fk),-time*(.09+.04*fk));vec2 id=floor(g2),f=fract(g2)-.5;float r=h(id+fk*17.);vec2 o2=(vec2(h(id+3.1),h(id+7.7))-.5)*.7+.1*vec2(sin(time*.8+r*9.),cos(time*.6+r*7.));float s=length(f-o2);du+=step(.45,r)*smoothstep(.02+.018*r,.0,s)*(.35+.65*sin(time*1.3+r*20.)*sin(time*1.3+r*20.));}
+  c+=vec3(1.,.9,.7)*du*dust;
+  float v=length(q/vec2(4.,5.));c*=1.-.32*smoothstep(.55,1.35,v);
+  float a1=smoothstep(.2,-5.,q.y)*lo;float a2=smoothstep(1.6,5.,q.y)*hi;c=mix(c,vec3(.02,.025,.05),max(a1,a2));
+  c+=(h(q*311.+time)-.5)*.035;gl_FragColor=vec4(c,1.);}`}));
+ const bg=new THREE.Scene(),c=new THREE.OrthographicCamera(-4,4,5,-5,-1,10);bg.add(m);S.scene.background=null;S.bg=bg;S.bgcam=c;S.ph=u;S.phz=z;return S;}
+const IMG={};export async function loadImages(n){const l=new THREE.TextureLoader();await Promise.all(n.map(async k=>{try{IMG[k]=await l.loadAsync('/img/'+k+'.jpg');IMG[k+'_d']=await l.loadAsync('/img/'+k+'_d.jpg')}catch(e){IMG[k]=new THREE.Texture()}}));}
+export function watermark(S,color='paper'){const t=text('সোহানুর রহমান',{size:.21,depth:.02,color,align:'r',bevel:0});t.position.set(3.72,4.52,0);S.over.add(t);return t;}

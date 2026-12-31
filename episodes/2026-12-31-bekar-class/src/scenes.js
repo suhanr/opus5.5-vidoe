@@ -1,6 +1,11 @@
 // Hero pose of every scene. build(stage, K) -> S. Metadata lives in board.js
 const PI=Math.PI;
 const sitOnChair=(K,o={},ch={})=>{const{G,at,person,chair}=K;const c=chair(ch),p=person({pose:'sit',...o});at(p,0,.06,-.12);return G(c,p);};
+// delivery rider; userData.wheels spin around x
+export const bike=(K,o={})=>{const{at,G,person,dbag,tor,limb,box,cyl}=K;const p=person({shirt:'yellow',mood:'flat',armL:[[-.42,1.15,.3],[-.35,1.25,.75]],armR:[[.42,1.15,.3],[.35,1.25,.75]],pose:'sit',...o});at(p,0,.72,0);const b=dbag('ink','ফুড');at(b,0,2.05,-.72,0,PI);const w=G(),wh=[];
+ for(const z of[-1.15,1.25]){const q=G(at(tor(.62,.07,'ink'),0,0,0,0,PI/2));for(let i=0;i<6;i++)q.add(at(cyl(.012,1.2,'tin'),0,0,0,i*PI/6));at(q,0,.68,z);wh.push(q);w.add(q);}
+ w.add(limb([0,.68,-1.15],[0,1.25,-.25],.05,'teal'),limb([0,1.25,-.25],[0,1.45,.95],.05,'teal'),limb([0,.62,.1],[0,1.25,-.25],.05,'teal'),limb([0,.62,.1],[0,1.45,.95],.05,'teal'),limb([0,.68,1.25],[0,1.95,.88],.05,'teal'),limb([-.4,1.95,.88],[.4,1.95,.88],.045,'ink'),limb([0,.68,-1.15],[0,.62,.1],.04,'teal'),at(box(.3,.1,.5,'ink'),0,1.33,-.22));
+ const g=G(p,b,w);g.userData.wheels=wh;return g;};
 export const SCENES=[
 {id:'01-hook',wm:'ink',build(st,K){const{at,G,cash,line,HL,text,coin,rnd,note,sc}=K;const S=K.studio(st,{frame:[0,3.95,-2.1,1.75],bg:'yellow',cam:[2.6,3.4,15],look:[0,3.2,0]});
  const a=cash(6);at(sc(a,1.35),0,0,0,0,.25);S.add(a);const p=sc(sitOnChair(K,{shirt:'red',mood:'flat',pants:'#1D2742'},{c:'green',back:'#08553A'}),1.05);at(p,.05,1.49,0,0,.1);S.add(p);
@@ -27,7 +32,7 @@ return S;}},
 return S;}},
 {id:'06-library',build(st,K){const{at,G,person,table,books,lamp,line,HL,sc,box}=K;const S=K.studio(st,{bg:'green',cam:[-3,3.8,13.5],look:[0,2.3,0],keyI:2.1});
  const p=sc(person({pose:'sit',shirt:'orange',mood:'flat',tiltHead:.3}),1.35);at(p,0,.35,-.9);S.add(p,at(table(5,1.7,1.65),0,0,.5));
- const a=books([[1.7,.34,'red','বিসিএস'],[1.6,.3,'blue',''],[1.75,.36,'yellow','ব্যাংক জব','ink'],[1.5,.3,'teal',''],[1.65,.32,'orange',''],[1.5,.3,'ink','']]);at(a,-1.55,1.71,.55,0,.2);S.add(a);
+ const a=books([[1.7,.34,'red','বিসিএস'],[1.6,.3,'blue',''],[1.75,.36,'yellow','ব্যাংক জব','ink'],[1.5,.3,'teal',''],[1.65,.32,'orange',''],[1.5,.3,'ink','']]);at(a,-1.78,1.71,.55,0,.16);S.add(a);
  const b=books([[1.5,.3,'pink','','ink'],[1.6,.34,'ink',''],[1.4,.3,'red','']]);at(b,1.5,1.71,.6,0,-.25);S.add(b);const l=lamp();at(sc(l,1.25),1.2,2.65,.55,0,PI*.9);S.add(l);S.add(at(box(1.1,.05,.8,'paper'),0,1.75,.85,.08));
 return S;}},
 {id:'07-pillars',build(st,K){const{at,G,person,box,cyl,line,HL,sc,sign,books,table,text}=K;const S=K.studio(st,{frame:[0, 6.2, -3, 4.2],bg:'blue',cam:[2.6,3.4,16],look:[0,2.7,0]});
@@ -52,9 +57,7 @@ return S;}},
 return S;}},
 {id:'09b-medicine',build(st,K){const{at,person,line,HL,sc,text}=K;const S=K.photo(st,'medicine',{zoom:1.35,px:.2,py:1.7});return S;}},
 {id:'10-delivery',build(st,K){const{at,G,person,dbag,line,HL,sc,tor,limb,box,cyl,house}=K;const S=K.studio(st,{frame:[0, 4.4, -3.1, 2.4],bg:'red',cam:[4.2,2.4,13],look:[.1,2.2,0]});
- const p=person({shirt:'yellow',mood:'flat',cap:0,armL:[[-.42,1.15,.3],[-.35,1.25,.75]],armR:[[.42,1.15,.3],[.35,1.25,.75]],pose:'sit'});at(p,0,.72,0);const b=dbag('ink','ফুড');at(b,0,2.05,-.72,0,PI);const w=G();for(const z of[-1.15,1.25]){const t=tor(.62,.07,'ink');at(t,0,.68,z,0,PI/2);w.add(t);for(let i=0;i<6;i++){w.add(at(cyl(.012,1.2,'tin'),0,.68,z,i*PI/6))}}
- w.add(limb([0,.68,-1.15],[0,1.25,-.25],.05,'teal'),limb([0,1.25,-.25],[0,1.45,.95],.05,'teal'),limb([0,.62,.1],[0,1.25,-.25],.05,'teal'),limb([0,.62,.1],[0,1.45,.95],.05,'teal'),limb([0,.68,1.25],[0,1.95,.88],.05,'teal'),limb([-.4,1.95,.88],[.4,1.95,.88],.045,'ink'),limb([0,.68,-1.15],[0,.62,.1],.04,'teal'),at(box(.3,.1,.5,'ink'),0,1.33,-.22));
- const g=sc(G(p,b,w),1.5);at(g,.2,0,0,0,-.95,.0);g.rotation.x=0;S.add(g);
+ const g=sc(bike(K),1.5);at(g,.2,0,0,0,-.95,.0);g.rotation.x=0;S.add(g);
 return S;}},
 {id:'11-jobs',wm:'ink',build(st,K){const{at,G,person,line,HL,sc,box,cyl,sign,table,books,note}=K;const S=K.studio(st,{frame:[0, 3.8, -2.9, 2.1],bg:'mint',cam:[-3.6,5.4,14],look:[0,2.1,0]});
  S.add(at(box(9.5,.5,2,'ink',.2),0,.45,0,0,.0));for(let i=0;i<10;i++)S.add(at(cyl(.2,2.05,'tin'),-4.3+i*.95,.45,0,PI/2));
