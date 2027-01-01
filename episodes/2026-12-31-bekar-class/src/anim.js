@@ -24,7 +24,7 @@ export function prep(S,def,d){
  const f=(def||(()=>t=>c.cam(t,[[0,1.06,-.04],[d,.98,.05]])))(c)||(()=>{});
  const lights=[];S.scene.traverse(o=>o.isLight&&lights.push([o,o.intensity]));const env0=S.scene.environmentIntensity;const kp=S.key.position.clone(),kc=S.key.color.clone();
  const snap=[];S.scene.traverse(o=>{if(!o.isLight&&o.matrixAutoUpdate)snap.push([o,o.position.clone(),o.quaternion.clone(),o.scale.clone(),o.visible])});
- return{cues,frame(t){for(const[o,p,q,s,v]of snap){o.position.copy(p);o.quaternion.copy(q);o.scale.copy(s);o.visible=v}for(const[l,i]of lights)l.intensity=i;S.scene.environmentIntensity=env0;S.key.position.copy(kp);S.key.color.copy(kc);c.sh=[0,0];
+ return{cues,people:P,dimk:()=>c.dimk,sh:()=>c.sh,frame(t){c.dimk=1;for(const[o,p,q,s,v]of snap){o.position.copy(p);o.quaternion.copy(q);o.scale.copy(s);o.visible=v}for(const[l,i]of lights)l.intensity=i;S.scene.environmentIntensity=env0;S.key.position.copy(kp);S.key.color.copy(kc);c.sh=[0,0];
   P.forEach((o,i)=>{const r=o.userData.rig,a=i*1.7;r.body.scale.y*=1+.012*Math.sin(t*2.4+a);r.head.position.y+=.008*Math.sin(t*2.4+a);r.head.rotation.x+=.025*Math.sin(t*1.1+a);r.head.rotation.y+=.05*Math.sin(t*.63+a*2);const b=((t+i*.77)%2.9);const y=b<.13?.12:1;r.eyes.forEach(e=>e.scale.y*=y)});
   f(t)}};}
 const R=o=>o.userData.rig,arm=(o,s,x=0,y=0,z=0)=>{const a=R(o).arms[s];a.rotation.x+=x;a.rotation.y+=y;a.rotation.z+=z},head=(o,x=0,y=0,z=0)=>{const h=R(o).head;h.rotation.x+=x;h.rotation.y+=y;h.rotation.z+=z};

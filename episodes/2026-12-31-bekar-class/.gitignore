@@ -3,3 +3,4 @@ audio/*.wav
 storyboard/*.mp3
 fonts/
 storyboard/fonts/
+audio/**/*.wav

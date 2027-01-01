@@ -1,0 +1,54 @@
+// Shot-to-shot transitions. Both shots keep moving; one shader mixes them, hand-drawn art can ride on top (over).
+import * as K from './kit.js';import{sg,cl,lerp,h}from'./draw2d.js';const{THREE}=K;const PI=Math.PI;
+export const TY={zoom:1,black:2,tear:3,ink:4,brush:5,dots:6,slam:7,whip:8,flip:9,liquid:10,flash:11,drain:12,spin:13,shutter:14,notes:15,wheel:16};
+export const TRANS={'01-hook':['none',0],'02-frame':['tear',.62,0],'03-pressure':['ink',.6],'04-crowd':['flash',.34],'05a-truth':['black',.5],'05-support':['brush',.62],'06-library':['flip',.6],'07-pillars':['whip',.42,0,-1],'07b-shop':['shutter',.46],'07c-abroad':['whip',.4,0,1],'07d-mess':['notes',.75],'08-roof':['tear',.55,1],'09-bills':['dots',.55],'09b-medicine':['drain',.5],'10-delivery':['whip',.36,-1,0],'11-jobs':['whip',.36,-1,0],'12-form':['flip',.55],'13-facade':['wheel',.7],'14-ladder':['slam',.5],'15a-home':['spin',.45],'15-relatives':['liquid',.6],'16-teastall':['brush',.55],'17-mourning':['ink',.6],'18-smash':['zoom',.42],'19-blame':['slam',.46],'20-shadow':['dots',.55],'21-invest':['liquid',.6],'21b-father':['drain',.5],'22-ticket':['wheel',.65],'23-shoulder':['whip',.38,0,1],'24-eyes':['dots',.55],'25-dome':['black',.45],'25b-lonely':['drain',.6],'26-question':['brush',.5],'27-rice':['spin',.45],'28-phonecall':['liquid',.55],'29-adda':['whip',.36,1,0],'29b-tea':['drain',.4],'29c-ghost':['ink',.5],'30-coin':['zoom',.42],'30b-market':['tear',.55,0],'31-no':['brush',.55],'31b-bricks':['tear',.6,1],'32a-office':['black',.5],'32-mirror':['zoom',.42],'32c-wait':['spin',.45],'33-answer':['cut',0],'34a-system':['flash',.3],'34-certdrop':['notes',.7],'35-chair':['slam',.5]};
+// colours each transition paints with
+const COL={'02-frame':['#F8EFDC','#E8331F'],'03-pressure':['#0E0C1C','#1B2350'],'05-support':['#FFC21A','#FF5C8A','#119DA4'],'14-ladder':['#FFC21A','#161226'],'15-relatives':['#FF5C8A','#FFC21A','#119DA4'],'16-teastall':['#2B55E0','#FFC21A','#FF7A1A'],'17-mourning':['#0E0C1C','#2A3348'],'19-blame':['#E8331F','#161226'],'21-invest':['#FFC21A','#1E8A4C','#F8EFDC'],'26-question':['#E8331F','#FFC21A','#FF5C8A'],'28-phonecall':['#5B2A86','#FF5C8A','#119DA4'],'29c-ghost':['#D81E78','#5B2A86'],'31-no':['#E8331F','#FFC21A','#1E8A4C'],'35-chair':['#D81E78','#FFC21A']};
+const DEF=['#FFC21A','#E8331F','#119DA4'];
+export function makeQuad(){const u={A:{value:null},B:{value:null},k:{value:0},ty:{value:0},dir:{value:new THREE.Vector2()},c1:{value:new THREE.Color()},c2:{value:new THREE.Color()},c3:{value:new THREE.Color()},sd:{value:0}};
+ const m=new THREE.ShaderMaterial({depthTest:false,toneMapped:false,uniforms:u,vertexShader:'varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}',fragmentShader:`
+ uniform sampler2D A,B;uniform float k,sd;uniform int ty;uniform vec2 dir;uniform vec3 c1,c2,c3;varying vec2 v;const vec2 asp=vec2(.8,1.);const vec3 INK=vec3(.086,.07,.15);
+ float h(vec2 a){return fract(sin(dot(a,vec2(127.1,311.7))+sd)*43758.5453);}
+ float n(vec2 a){vec2 i=floor(a),f=fract(a);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
+ float fb(vec2 a){return n(a)*.5+n(a*2.03)*.25+n(a*4.1)*.125+n(a*8.2)*.0625;}
+ float io(float x){x=clamp(x,0.,1.);return x*x*x*(x*(6.*x-15.)+10.);}float ou(float x){x=clamp(x,0.,1.);return 1.-pow(1.-x,3.);}
+ vec2 mir(vec2 p){return 1.-abs(1.-mod(p,2.));}vec3 S(sampler2D t,vec2 p){return texture2D(t,mir(p)).rgb;}
+ mat2 R(float a){return mat2(cos(a),sin(a),-sin(a),cos(a));}
+ void main(){float e=io(k);vec3 c=S(A,v);vec2 q=(v-.5)*asp;
+  if(ty==1){vec3 s=vec3(0.);float bl=sin(k*3.1416)*.2;for(int i=0;i<10;i++){float f=float(i)/9.;float za=1.+2.8*e*e+bl*f*2.,zb=mix(.45,1.,e)*(1.+bl*f);s+=mix(S(A,.5+(v-.5)/za),S(B,.5+(v-.5)/zb),smoothstep(.42,.58,k));}c=s/10.;}
+  else if(ty==2){c=k<.5?S(A,v)*(1.-io(k*2.)):S(B,v)*io(k*2.-1.);}
+  else if(ty==3){ // paper torn apart, white core and shadow on the new shot
+   vec2 w=dir.x>.5?vec2(v.y*1.25,v.x):vec2(v.x*.8*1.25,v.y);float rip=ou(k*2.6);float op=io((k-.22)/.78)*.72;float ed=.5+.10*sin(w.x*3.+1.)+.09*(fb(w.x*vec2(5.,0.)+3.)-.5)*2.+.02*(n(vec2(w.x*60.,1.))-.5);
+   float y=w.y;float sg=y>ed?1.:-1.;float dd=sg>0.?y-op-ed:ed-(y+op);vec2 off=dir.x>.5?vec2(sg*op,0.):vec2(0.,sg*op);
+   float yA=y-sg*op;float in1=sg>0.?step(ed+.0,yA):step(yA,ed);float front=dir.x>.5?v.y:v.x;float rr=step(front,rip*1.1);
+   c=S(B,.5+(v-.5)*(1.1-.1*e));float shd=0.;float up=y-op-ed,lo=ed-(y+op);float core=.022+.014*n(vec2(w.x*40.,7.));
+   float mx=max(up,lo);shd=smoothstep(-.09,0.,mx);c*=1.-.5*shd;
+   if(mx>-core*rip){c=vec3(.97,.95,.9)-.08*n(w*90.);}
+   if(mx>0.){vec2 o2=up>lo?(dir.x>.5?vec2(op,0.):vec2(0.,op)):(dir.x>.5?vec2(-op,0.):vec2(0.,-op));c=S(A,v-o2);}
+   if(k<.22){c=S(A,v);float l=abs(y-ed);if(front<rip*1.05&&l<core*rip)c=vec3(.97,.95,.9);}}
+  else if(ty==4){ // ink flood then it drains into the next shot
+   vec2 p=q*2.2;float nn=fb(p*2.+sd)+.35*fb(p*7.);float d=length(q*vec2(1.,.9)+vec2(.0,-.12));float a=io(k*1.75)*1.75-.35;float f1=a-(d*1.25+nn*.55-.1);float b2=io((k-.36)/.6)*2.-.35;float f2=b2-(d*1.2+nn*.6-.1);
+   c=S(A,v);if(f1>0.)c=c2;if(f1>.05)c=c1;if(f1>.05&&f1<.075)c=mix(c1,vec3(1.),.12);if(f2>0.)c=c2;if(f2>.04)c=S(B,.5+(v-.5)*(1.08-.08*e));}
+  else if(ty==5){ // three broad brush strokes, the third one paints the new shot
+   c=S(A,v);vec2 r=R(-.32)*q;for(int i=0;i<4;i++){float fi=float(i);float st=.0+fi*.17;float pr=io((k-st)/.46);for(int j=0;j<4;j++){float fj=float(j);float band=-.72+fj*.37+.02*fi;float yy=r.y-band;float dirn=mod(fj,2.)<.5?1.:-1.;float br=n(vec2(r.x*2.+fi*9.,yy*70.))*.16+.05*n(vec2(r.x*12.,fj*5.));float xx=r.x*dirn;float reach=-.95+2.05*clamp(pr*1.28-fj*.09,0.,1.);if(abs(yy)<.2+.012*n(vec2(r.x*14.,fi))&&xx<reach-br){float bristle=.9+.16*n(vec2(r.x*3.,yy*90.+fi*7.));c=i==0?c1*bristle:i==1?c2*bristle:i==2?c3*bristle:S(B,v);}}}if(k>=.99)c=S(B,v);}
+  else if(ty==6){ // printed dots grow
+   vec2 g=R(.5)*q*17.;vec2 id=floor(g);vec2 f=fract(g)-.5;float dl=length((R(-.5)*(id+.5)/17.));float r1=clamp(k*2.5-dl*1.15,0.,1.)*.78;float r2=clamp(k*2.5-.75-dl*1.05,0.,1.)*.78;float l=length(f);c=S(A,v);if(l<r1+.07*step(.01,r1))c=INK;if(l<r1)c=c1;if(l<r2)c=S(B,v);if(k>.985)c=S(B,v);}
+  else if(ty==7){ // two cut-paper panels slam shut and spring open
+   float cl=k<.42?pow(k/.42,2.6):1.-io((k-.52)/.48);float zig=.018*abs(fract(v.x*9.)-.5)*2.;float gap=.5*(1.-cl);float y=abs(v.y-.5)+(v.y>.5?-zig:zig);vec2 sh=vec2(0.,0.);if(k>.42&&k<.6)sh=vec2(sin(k*160.),cos(k*130.))*.008*(1.-(k-.42)/.18);c=k<.45?S(A,v+sh):S(B,v+sh);if(y>gap){c=v.y>.5?c1:c2;vec2 g=R(.785)*q*46.;if(length(fract(g)-.5)<.32*smoothstep(gap+.34,gap,y))c=mix(c,INK,v.y>.5?.9:.0),c=v.y>.5?c:mix(c,c1,.9);if(y<gap+.012)c=INK;}}
+  else if(ty==8){float sp=sin(k*3.1416);vec3 s=vec3(0.);float jt=h(floor(v*vec2(1080.,1350.)));for(int i=0;i<24;i++){float f=(float(i)+jt)/24.-.5;vec2 o=dir*(f*.55*sp);s+=mix(S(A,v+dir*e*1.2+o),S(B,v-dir*(1.-e)*1.2+o),smoothstep(.4,.6,k));}c=s/24.;}
+  else if(ty==9){ // page turned over from right to left
+   float x=1.-1.35*e;float rad=.16;c=S(B,v);float sh=smoothstep(.3,0.,v.x-x)*step(x,v.x)*.45*(1.-e);c*=1.-sh;if(v.x<x)c=S(A,v)*(1.-.35*smoothstep(.22,0.,x-v.x)*step(.001,k));float bx=x-(v.x-x)*-1.;float w=.42*sin(3.1416*min(1.,e*1.05));if(v.x<x+.0&&v.x>x-w*.55){float u=(x-v.x)/(w*.55);float cu=sqrt(max(0.,1.-u*u));vec2 pv=vec2(x+(x-v.x)*1.6,v.y+.03*u);vec3 pb=mix(vec3(.97,.94,.87),S(A,pv),.12);pb*=.72+.3*sin(u*3.0);c=pb;if(u>.975)c=INK;}if(k>=.99)c=S(B,v);}
+  else if(ty==10){ // gooey paint pours down in layers
+   c=S(A,v);for(int i=0;i<4;i++){float fi=float(i);float pr=io((k-fi*.13)/.58);float x=v.x*.8;float dr=.10*sin(x*13.+fi*2.1+sd)+.07*sin(x*23.+fi*4.+sd)+.05*sin(x*41.+fi);float len=.24*pow(max(0.,sin(x*17.+fi*1.7)),3.)*sin(pr*3.1416);float edge=1.25-pr*1.62+dr*sin(pr*3.1416)-len;float y=v.y;if(y>edge){vec3 cc=i==0?c1:i==1?c2:i==2?c3:S(B,v);if(i<3){float hl=smoothstep(.03,.0,abs(y-edge-.035))*step(.5,fract(x*5.+fi*.3));cc=mix(cc,vec3(1.),hl*.55);}c=y<edge+.007?INK:cc;}}if(k>=.99)c=S(B,v);}
+  else if(ty==11){float s=k<.3?0.:1.;c=s<.5?S(A,.5+(v-.5)/(1.+.12*k/.3)):S(B,.5+(v-.5)/(1.+.16*exp(-(k-.3)*6.)));float f=s<.5?smoothstep(.1,.3,k)*.5:.92*exp(-(k-.3)*8.);c=mix(c,vec3(1.,.97,.88),f);}
+  else if(ty==12){vec3 a=S(A,.5+(v-.5)*(1.-.05*e)),b=S(B,.5+(v-.5)*(1.06-.06*e));float g=dot(a,vec3(.3,.59,.11));a=mix(a,vec3(g)*.8,smoothstep(0.,.5,k));float w=fb(q*6.+sd)*.6+v.y*.4;c=mix(a,b,smoothstep(w-.08,w+.08,k*1.2-.1));}
+  else if(ty==13){vec3 s=vec3(0.);float bl=sin(k*3.1416)*.35;float jt=h(floor(v*vec2(1080.,1350.)));for(int i=0;i<16;i++){float a=e*1.6+((float(i)+jt)/16.-.5)*bl;float za=1.+.9*e,zb=1.+.9*(1.-e);float b=a-1.6;s+=mix(S(A,.5+(R(a)*q)/asp/za),S(B,.5+(R(b)*q)/asp/zb),smoothstep(.42,.58,k));}c=s/16.;}
+  else if(ty==14){float nn=11.;float y=1.-v.y;float cl=k<.5?io(k*2.):1.-io(k*2.-1.);c=k<.5?S(A,v):S(B,v);if(y<cl){float s=fract((y-cl)*nn);vec3 m=mix(c3*.55,c3,smoothstep(0.,.5,s)*smoothstep(1.,.6,s));if(s<.07||y>cl-.012)m=INK;if(y>cl-.045&&y<cl-.012)m=vec3(1.,.76,.1);c=m;}}
+  else if(ty==15){float w=v.x*.75+.25*v.y+.05*sin(v.y*14.);c=w<e*1.5-.25?S(B,v):S(A,v);}
+  else if(ty==16){float r=ou((k-.1)/.8)*.86;float d=length(q);c=d<r*.93?S(B,.5+(R((1.-e)*.9)*q)/asp*(1.25-.25*e)):S(A,v);}
+  gl_FragColor=vec4(c,1.);}`});const s=new THREE.Scene();s.add(new THREE.Mesh(new THREE.PlaneGeometry(2,2),m));return{s,u}}
+export function setTrans(u,id,ty,k,dx,dy){const c=COL[id]||DEF;u.ty.value=TY[ty];u.k.value=k;u.dir.value.set(dx||0,-(dy||0));if(ty==='tear')u.dir.value.set(dx||0,0);[u.c1,u.c2,u.c3].forEach((q,i)=>{q.value.set(c[i]||DEF[i]).convertLinearToSRGB()});if(ty==='shutter')u.c3.value.set('#119DA4').convertLinearToSRGB();u.sd.value=(id.charCodeAt(0)*7+id.charCodeAt(1)*3)%17}
+// art that rides over the mix. returns true when it drew something
+export function rideOver(d,ty,k,t){if(ty==='notes'){const e=lerp(-7.5,8.5,k);for(let i=0;i<46;i++){const x=e+(h(i,1)-.5)*6.2+(h(i,2)-.5),y=(h(i,3)-.5)*11.5-.25*e;d.note(x,y,1.15+1.1*h(i,4),h(i,5)*6+t*(2+3*h(i,6)),Math.cos(t*9+i)*.85+.15)}return true}
+ if(ty==='wheel'){const r=(1-(1-cl((k-.1)/.8))**3)*.86*10;if(k<.02||r>8.6)return false;const a=t*7;d.circ(0,0,r,{w:.55+.05*r,c:'ink',wob:.01});d.circ(0,0,r*.985,{w:.16,c:'yel',wob:.01});d.circ(0,0,r*.93,{w:.12,c:'red',wob:.01});const q=1-cl((k-.45)/.4);if(q>0){d.x.globalAlpha=q;for(let i=0;i<18;i++){const b=a+i*PI/9;d.stroke([[Math.cos(b)*.3,Math.sin(b)*.3],[Math.cos(b)*r*.93,Math.sin(b)*r*.93]],{w:.07,c:i%3?'paper':'yel',taper:0})}d.circ(0,0,.45*Math.min(1,r),{fill:'red',w:.08});d.flower(0,0,.5*Math.min(1,r),'yel',a);d.x.globalAlpha=1}return true}
+ if(ty==='slam'&&k>.38&&k<.66){const q=(k-.38)/.28;for(let i=0;i<16;i++){const a=i/16*6.28,r=1.2+4*q;d.stroke([[Math.cos(a)*r*1.3,Math.sin(a)*r*.4],[Math.cos(a)*(r+1.2*(1-q))*1.3,Math.sin(a)*(r+1.2*(1-q))*.4]],{w:.16*(1-q),c:'paper'})}return true}return false}

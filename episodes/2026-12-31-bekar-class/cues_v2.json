@@ -1,0 +1,3103 @@
+[
+ {
+  "id": "01-hook:word-pop:0",
+  "shot": "01-hook",
+  "t": 0,
+  "kind": "word-pop",
+  "label": "কতদিন"
+ },
+ {
+  "id": "01-hook:stampbig:1",
+  "shot": "01-hook",
+  "t": 0,
+  "kind": "stampbig",
+  "label": "বেকার"
+ },
+ {
+  "id": "01-hook:type:2",
+  "shot": "01-hook",
+  "t": 1.2,
+  "kind": "type",
+  "label": "বেকার"
+ },
+ {
+  "id": "01-hook:word-pop:3",
+  "shot": "01-hook",
+  "t": 1.45,
+  "kind": "word-pop",
+  "label": "থাকতে পারবেন?"
+ },
+ {
+  "id": "01-hook:ins-in:4",
+  "shot": "01-hook",
+  "t": 2.3,
+  "kind": "ins-in",
+  "label": "slash"
+ },
+ {
+  "id": "01-hook:whoosh-s:5",
+  "shot": "01-hook",
+  "t": 2.75,
+  "kind": "whoosh-s",
+  "label": "notes fall"
+ },
+ {
+  "id": "01-hook:slap:6",
+  "shot": "01-hook",
+  "t": 3.02,
+  "kind": "slap",
+  "label": "scale tips"
+ },
+ {
+  "id": "01-hook:ins-out:7",
+  "shot": "01-hook",
+  "t": 3.45,
+  "kind": "ins-out",
+  "label": "slash"
+ },
+ {
+  "id": "01-hook:cash:8",
+  "shot": "01-hook",
+  "t": 3.55,
+  "kind": "cash",
+  "label": "0"
+ },
+ {
+  "id": "01-hook:cash:9",
+  "shot": "01-hook",
+  "t": 3.8,
+  "kind": "cash",
+  "label": "1"
+ },
+ {
+  "id": "01-hook:cash:10",
+  "shot": "01-hook",
+  "t": 4.05,
+  "kind": "cash",
+  "label": "2"
+ },
+ {
+  "id": "01-hook:cash:11",
+  "shot": "01-hook",
+  "t": 4.3,
+  "kind": "cash",
+  "label": "3"
+ },
+ {
+  "id": "01-hook:cash:12",
+  "shot": "01-hook",
+  "t": 4.55,
+  "kind": "cash",
+  "label": "4"
+ },
+ {
+  "id": "01-hook:word-stamp:13",
+  "shot": "01-hook",
+  "t": 4.55,
+  "kind": "word-stamp",
+  "label": "বাপের"
+ },
+ {
+  "id": "01-hook:cash:14",
+  "shot": "01-hook",
+  "t": 4.8,
+  "kind": "cash",
+  "label": "5"
+ },
+ {
+  "id": "01-hook:hit:15",
+  "shot": "01-hook",
+  "t": 4.9,
+  "kind": "hit",
+  "label": "ব্যাংক ব্যালেন্স"
+ },
+ {
+  "id": "01-hook:word-stamp:16",
+  "shot": "01-hook",
+  "t": 4.9,
+  "kind": "word-stamp",
+  "label": "ব্যাংক ব্যালেন্স"
+ },
+ {
+  "id": "02-frame:tr-tear:17",
+  "shot": "02-frame",
+  "t": 5.77,
+  "kind": "tr-tear",
+  "label": "transition in 0.62 s"
+ },
+ {
+  "id": "02-frame:knock:18",
+  "shot": "02-frame",
+  "t": 5.89,
+  "kind": "knock",
+  "label": "ফ্রেম"
+ },
+ {
+  "id": "02-frame:word-stamp:19",
+  "shot": "02-frame",
+  "t": 6.27,
+  "kind": "word-stamp",
+  "label": "একটু"
+ },
+ {
+  "id": "02-frame:word-stamp:20",
+  "shot": "02-frame",
+  "t": 6.47,
+  "kind": "word-stamp",
+  "label": "নিষ্ঠুর"
+ },
+ {
+  "id": "02-frame:word-pop:21",
+  "shot": "02-frame",
+  "t": 9.47,
+  "kind": "word-pop",
+  "label": "একটা"
+ },
+ {
+  "id": "02-frame:scribble:22",
+  "shot": "02-frame",
+  "t": 9.52,
+  "kind": "scribble",
+  "label": 0.7
+ },
+ {
+  "id": "02-frame:word-pop:23",
+  "shot": "02-frame",
+  "t": 9.67,
+  "kind": "word-pop",
+  "label": "নির্দিষ্ট ছবি"
+ },
+ {
+  "id": "02-frame:pen:24",
+  "shot": "02-frame",
+  "t": 10.02,
+  "kind": "pen",
+  "label": 0.35
+ },
+ {
+  "id": "03-pressure:tr-ink:25",
+  "shot": "03-pressure",
+  "t": 10.859,
+  "kind": "tr-ink",
+  "label": "transition in 0.6 s"
+ },
+ {
+  "id": "03-pressure:block:26",
+  "shot": "03-pressure",
+  "t": 11.459,
+  "kind": "block",
+  "label": ""
+ },
+ {
+  "id": "03-pressure:block:27",
+  "shot": "03-pressure",
+  "t": 12.279,
+  "kind": "block",
+  "label": ""
+ },
+ {
+  "id": "03-pressure:scribble:28",
+  "shot": "03-pressure",
+  "t": 12.659,
+  "kind": "scribble",
+  "label": 0.9
+ },
+ {
+  "id": "03-pressure:block:29",
+  "shot": "03-pressure",
+  "t": 13.109,
+  "kind": "block",
+  "label": ""
+ },
+ {
+  "id": "03-pressure:lightoff:30",
+  "shot": "03-pressure",
+  "t": 14.279,
+  "kind": "lightoff",
+  "label": ""
+ },
+ {
+  "id": "03-pressure:word-stamp:31",
+  "shot": "03-pressure",
+  "t": 15.409,
+  "kind": "word-stamp",
+  "label": "মিথ্যা না"
+ },
+ {
+  "id": "04-crowd:tr-flash:32",
+  "shot": "04-crowd",
+  "t": 16.15,
+  "kind": "tr-flash",
+  "label": "transition in 0.34 s"
+ },
+ {
+  "id": "04-crowd:lighton:33",
+  "shot": "04-crowd",
+  "t": 16.17,
+  "kind": "lighton",
+  "label": ""
+ },
+ {
+  "id": "04-crowd:word-stamp:34",
+  "shot": "04-crowd",
+  "t": 16.65,
+  "kind": "word-stamp",
+  "label": "লাখ লাখ"
+ },
+ {
+  "id": "04-crowd:burst:35",
+  "shot": "04-crowd",
+  "t": 16.65,
+  "kind": "burst",
+  "label": ""
+ },
+ {
+  "id": "04-crowd:word-pop:36",
+  "shot": "04-crowd",
+  "t": 17.85,
+  "kind": "word-pop",
+  "label": "প্রতিদিনের"
+ },
+ {
+  "id": "04-crowd:word-pop:37",
+  "shot": "04-crowd",
+  "t": 18.35,
+  "kind": "word-pop",
+  "label": "বাস্তবতা"
+ },
+ {
+  "id": "05a-truth:tr-black:38",
+  "shot": "05a-truth",
+  "t": 19.42,
+  "kind": "tr-black",
+  "label": "transition in 0.5 s"
+ },
+ {
+  "id": "05a-truth:creak:39",
+  "shot": "05a-truth",
+  "t": 19.52,
+  "kind": "creak",
+  "label": ""
+ },
+ {
+  "id": "05a-truth:word-pop:40",
+  "shot": "05a-truth",
+  "t": 21.22,
+  "kind": "word-pop",
+  "label": "আরেকটা"
+ },
+ {
+  "id": "05a-truth:word-pop:41",
+  "shot": "05a-truth",
+  "t": 21.72,
+  "kind": "word-pop",
+  "label": "সত্য"
+ },
+ {
+  "id": "05a-truth:ins-in:42",
+  "shot": "05a-truth",
+  "t": 22.67,
+  "kind": "ins-in",
+  "label": "iris"
+ },
+ {
+  "id": "05a-truth:rip-small:43",
+  "shot": "05a-truth",
+  "t": 22.97,
+  "kind": "rip-small",
+  "label": "zip"
+ },
+ {
+  "id": "05a-truth:ins-out:44",
+  "shot": "05a-truth",
+  "t": 23.82,
+  "kind": "ins-out",
+  "label": "iris"
+ },
+ {
+  "id": "05-support:tr-brush:45",
+  "shot": "05-support",
+  "t": 23.973,
+  "kind": "tr-brush",
+  "label": "transition in 0.62 s"
+ },
+ {
+  "id": "05-support:creak:46",
+  "shot": "05-support",
+  "t": 24.473,
+  "kind": "creak",
+  "label": ""
+ },
+ {
+  "id": "05-support:word-pop:47",
+  "shot": "05-support",
+  "t": 25.273,
+  "kind": "word-pop",
+  "label": "টানা"
+ },
+ {
+  "id": "05-support:ins-in:48",
+  "shot": "05-support",
+  "t": 25.523,
+  "kind": "ins-in",
+  "label": "slash"
+ },
+ {
+  "id": "05-support:rip-small:49",
+  "shot": "05-support",
+  "t": 25.573,
+  "kind": "rip-small",
+  "label": "pages"
+ },
+ {
+  "id": "05-support:slap:50",
+  "shot": "05-support",
+  "t": 25.923,
+  "kind": "slap",
+  "label": "2"
+ },
+ {
+  "id": "05-support:slap:51",
+  "shot": "05-support",
+  "t": 26.143,
+  "kind": "slap",
+  "label": "3"
+ },
+ {
+  "id": "05-support:ins-out:52",
+  "shot": "05-support",
+  "t": 27.173,
+  "kind": "ins-out",
+  "label": "slash"
+ },
+ {
+  "id": "05-support:crackle:53",
+  "shot": "05-support",
+  "t": 27.223,
+  "kind": "crackle",
+  "label": "chair"
+ },
+ {
+  "id": "05-support:creak:54",
+  "shot": "05-support",
+  "t": 29.023,
+  "kind": "creak",
+  "label": ""
+ },
+ {
+  "id": "05-support:word-pop:55",
+  "shot": "05-support",
+  "t": 29.073,
+  "kind": "word-pop",
+  "label": "সবার পক্ষে"
+ },
+ {
+  "id": "05-support:word-pop:56",
+  "shot": "05-support",
+  "t": 29.573,
+  "kind": "word-pop",
+  "label": "সম্ভব না"
+ },
+ {
+  "id": "05-support:coin:57",
+  "shot": "05-support",
+  "t": 30.873,
+  "kind": "coin",
+  "label": "0"
+ },
+ {
+  "id": "05-support:coin:58",
+  "shot": "05-support",
+  "t": 31.133,
+  "kind": "coin",
+  "label": "2"
+ },
+ {
+  "id": "05-support:coin:59",
+  "shot": "05-support",
+  "t": 31.393,
+  "kind": "coin",
+  "label": "4"
+ },
+ {
+  "id": "05-support:coin:60",
+  "shot": "05-support",
+  "t": 31.653,
+  "kind": "coin",
+  "label": "6"
+ },
+ {
+  "id": "05-support:coin:61",
+  "shot": "05-support",
+  "t": 31.913,
+  "kind": "coin",
+  "label": "8"
+ },
+ {
+  "id": "05-support:coin:62",
+  "shot": "05-support",
+  "t": 31.973,
+  "kind": "coin",
+  "label": "0"
+ },
+ {
+  "id": "05-support:coin:63",
+  "shot": "05-support",
+  "t": 32.113,
+  "kind": "coin",
+  "label": "1"
+ },
+ {
+  "id": "05-support:word-pop:64",
+  "shot": "05-support",
+  "t": 32.123,
+  "kind": "word-pop",
+  "label": "অর্থনৈতিক সাপোর্ট"
+ },
+ {
+  "id": "05-support:pen:65",
+  "shot": "05-support",
+  "t": 32.173,
+  "kind": "pen",
+  "label": 0.5
+ },
+ {
+  "id": "05-support:coin:66",
+  "shot": "05-support",
+  "t": 32.253,
+  "kind": "coin",
+  "label": "2"
+ },
+ {
+  "id": "05-support:coin:67",
+  "shot": "05-support",
+  "t": 32.393,
+  "kind": "coin",
+  "label": "3"
+ },
+ {
+  "id": "06-library:tr-flip:68",
+  "shot": "06-library",
+  "t": 33.348,
+  "kind": "tr-flip",
+  "label": "transition in 0.6 s"
+ },
+ {
+  "id": "06-library:lampswitch:69",
+  "shot": "06-library",
+  "t": 34.348,
+  "kind": "lampswitch",
+  "label": ""
+ },
+ {
+  "id": "06-library:book:70",
+  "shot": "06-library",
+  "t": 35.648,
+  "kind": "book",
+  "label": ""
+ },
+ {
+  "id": "06-library:word-whip:71",
+  "shot": "06-library",
+  "t": 35.648,
+  "kind": "word-whip",
+  "label": "অনার্স + মাস্টার্স"
+ },
+ {
+  "id": "06-library:book:72",
+  "shot": "06-library",
+  "t": 36.098,
+  "kind": "book",
+  "label": ""
+ },
+ {
+  "id": "06-library:ins-in:73",
+  "shot": "06-library",
+  "t": 36.848,
+  "kind": "ins-in",
+  "label": "drop"
+ },
+ {
+  "id": "06-library:scribble:74",
+  "shot": "06-library",
+  "t": 36.898,
+  "kind": "scribble",
+  "label": 1.05
+ },
+ {
+  "id": "06-library:book:75",
+  "shot": "06-library",
+  "t": 36.948,
+  "kind": "book",
+  "label": ""
+ },
+ {
+  "id": "06-library:ins-out:76",
+  "shot": "06-library",
+  "t": 38.298,
+  "kind": "ins-out",
+  "label": "drop"
+ },
+ {
+  "id": "06-library:pen:77",
+  "shot": "06-library",
+  "t": 38.348,
+  "kind": "pen",
+  "label": 0.9
+ },
+ {
+  "id": "06-library:book:78",
+  "shot": "06-library",
+  "t": 38.748,
+  "kind": "book",
+  "label": ""
+ },
+ {
+  "id": "06-library:whoosh-s:79",
+  "shot": "06-library",
+  "t": 38.848,
+  "kind": "whoosh-s",
+  "label": "spider"
+ },
+ {
+  "id": "06-library:book:80",
+  "shot": "06-library",
+  "t": 39.448,
+  "kind": "book",
+  "label": ""
+ },
+ {
+  "id": "06-library:book:81",
+  "shot": "06-library",
+  "t": 39.798,
+  "kind": "book",
+  "label": ""
+ },
+ {
+  "id": "06-library:word-rise:82",
+  "shot": "06-library",
+  "t": 39.798,
+  "kind": "word-rise",
+  "label": "প্রিপারেশন..."
+ },
+ {
+  "id": "06-library:book:83",
+  "shot": "06-library",
+  "t": 40.098,
+  "kind": "book",
+  "label": ""
+ },
+ {
+  "id": "06-library:book:84",
+  "shot": "06-library",
+  "t": 40.398,
+  "kind": "book",
+  "label": ""
+ },
+ {
+  "id": "07-pillars:tr-whip:85",
+  "shot": "07-pillars",
+  "t": 40.904,
+  "kind": "tr-whip",
+  "label": "transition in 0.42 s"
+ },
+ {
+  "id": "07-pillars:pillar:86",
+  "shot": "07-pillars",
+  "t": 41.654,
+  "kind": "pillar",
+  "label": ""
+ },
+ {
+  "id": "07-pillars:pillar:87",
+  "shot": "07-pillars",
+  "t": 41.954,
+  "kind": "pillar",
+  "label": ""
+ },
+ {
+  "id": "07-pillars:pillar:88",
+  "shot": "07-pillars",
+  "t": 42.254,
+  "kind": "pillar",
+  "label": ""
+ },
+ {
+  "id": "07-pillars:word-pop:89",
+  "shot": "07-pillars",
+  "t": 42.304,
+  "kind": "word-pop",
+  "label": "একটা"
+ },
+ {
+  "id": "07-pillars:word-pop:90",
+  "shot": "07-pillars",
+  "t": 42.504,
+  "kind": "word-pop",
+  "label": "ভরসা"
+ },
+ {
+  "id": "07-pillars:pillar:91",
+  "shot": "07-pillars",
+  "t": 42.554,
+  "kind": "pillar",
+  "label": ""
+ },
+ {
+  "id": "07-pillars:glow:92",
+  "shot": "07-pillars",
+  "t": 44.004,
+  "kind": "glow",
+  "label": ""
+ },
+ {
+  "id": "07b-shop:tr-shutter:93",
+  "shot": "07b-shop",
+  "t": 44.9,
+  "kind": "tr-shutter",
+  "label": "transition in 0.46 s"
+ },
+ {
+  "id": "07b-shop:shutter:94",
+  "shot": "07b-shop",
+  "t": 44.95,
+  "kind": "shutter",
+  "label": ""
+ },
+ {
+  "id": "07b-shop:burst:95",
+  "shot": "07b-shop",
+  "t": 45.45,
+  "kind": "burst",
+  "label": "coins"
+ },
+ {
+  "id": "07b-shop:word-whip:96",
+  "shot": "07b-shop",
+  "t": 45.9,
+  "kind": "word-whip",
+  "label": "দোকান ভাড়া"
+ },
+ {
+  "id": "07c-abroad:tr-whip:97",
+  "shot": "07c-abroad",
+  "t": 47.02,
+  "kind": "tr-whip",
+  "label": "transition in 0.4 s"
+ },
+ {
+  "id": "07c-abroad:whoosh-s:98",
+  "shot": "07c-abroad",
+  "t": 47.32,
+  "kind": "whoosh-s",
+  "label": "notes"
+ },
+ {
+  "id": "07c-abroad:plane:99",
+  "shot": "07c-abroad",
+  "t": 47.37,
+  "kind": "plane",
+  "label": ""
+ },
+ {
+  "id": "07c-abroad:word-pop:100",
+  "shot": "07c-abroad",
+  "t": 47.37,
+  "kind": "word-pop",
+  "label": "বড় ভাইয়ের"
+ },
+ {
+  "id": "07c-abroad:word-pop:101",
+  "shot": "07c-abroad",
+  "t": 48.17,
+  "kind": "word-pop",
+  "label": "টাকা"
+ },
+ {
+  "id": "07d-mess:tr-notes:102",
+  "shot": "07d-mess",
+  "t": 48.77,
+  "kind": "tr-notes",
+  "label": "transition in 0.75 s"
+ },
+ {
+  "id": "07d-mess:glow:103",
+  "shot": "07d-mess",
+  "t": 49.92,
+  "kind": "glow",
+  "label": ""
+ },
+ {
+  "id": "07d-mess:word-pop:104",
+  "shot": "07d-mess",
+  "t": 51.02,
+  "kind": "word-pop",
+  "label": "ভাতের"
+ },
+ {
+  "id": "07d-mess:word-pop:105",
+  "shot": "07d-mess",
+  "t": 51.37,
+  "kind": "word-pop",
+  "label": "নিশ্চয়তা"
+ },
+ {
+  "id": "08-roof:tr-tear:106",
+  "shot": "08-roof",
+  "t": 52.4,
+  "kind": "tr-tear",
+  "label": "transition in 0.55 s"
+ },
+ {
+  "id": "08-roof:word-stamp:107",
+  "shot": "08-roof",
+  "t": 53.15,
+  "kind": "word-stamp",
+  "label": "ছাদটা"
+ },
+ {
+  "id": "08-roof:word-stamp:108",
+  "shot": "08-roof",
+  "t": 53.65,
+  "kind": "word-stamp",
+  "label": "নাই?"
+ },
+ {
+  "id": "08-roof:windrip:109",
+  "shot": "08-roof",
+  "t": 53.68,
+  "kind": "windrip",
+  "label": ""
+ },
+ {
+  "id": "08-roof:thunder:110",
+  "shot": "08-roof",
+  "t": 53.68,
+  "kind": "thunder",
+  "label": "lightning"
+ },
+ {
+  "id": "08-roof:thunder:111",
+  "shot": "08-roof",
+  "t": 53.7,
+  "kind": "thunder",
+  "label": ""
+ },
+ {
+  "id": "08-roof:rain:112",
+  "shot": "08-roof",
+  "t": 53.75,
+  "kind": "rain",
+  "label": ""
+ },
+ {
+  "id": "09-bills:tr-dots:113",
+  "shot": "09-bills",
+  "t": 56.339,
+  "kind": "tr-dots",
+  "label": "transition in 0.55 s"
+ },
+ {
+  "id": "09-bills:word-stamp:114",
+  "shot": "09-bills",
+  "t": 57.239,
+  "kind": "word-stamp",
+  "label": "পরের"
+ },
+ {
+  "id": "09-bills:page:115",
+  "shot": "09-bills",
+  "t": 57.289,
+  "kind": "page",
+  "label": ""
+ },
+ {
+  "id": "09-bills:word-stamp:116",
+  "shot": "09-bills",
+  "t": 57.539,
+  "kind": "word-stamp",
+  "label": "মাসেই"
+ },
+ {
+  "id": "09-bills:whoosh-s:117",
+  "shot": "09-bills",
+  "t": 58.289,
+  "kind": "whoosh-s",
+  "label": "notes"
+ },
+ {
+  "id": "09-bills:bag:118",
+  "shot": "09-bills",
+  "t": 58.339,
+  "kind": "bag",
+  "label": ""
+ },
+ {
+  "id": "09-bills:paper:119",
+  "shot": "09-bills",
+  "t": 58.789,
+  "kind": "paper",
+  "label": ""
+ },
+ {
+  "id": "09-bills:bottle:120",
+  "shot": "09-bills",
+  "t": 59.239,
+  "kind": "bottle",
+  "label": ""
+ },
+ {
+  "id": "09b-medicine:tr-drain:121",
+  "shot": "09b-medicine",
+  "t": 59.621,
+  "kind": "tr-drain",
+  "label": "transition in 0.5 s"
+ },
+ {
+  "id": "09b-medicine:bottle:122",
+  "shot": "09b-medicine",
+  "t": 59.721,
+  "kind": "bottle",
+  "label": ""
+ },
+ {
+  "id": "09b-medicine:word-pop:123",
+  "shot": "09b-medicine",
+  "t": 60.221,
+  "kind": "word-pop",
+  "label": "বাপের"
+ },
+ {
+  "id": "09b-medicine:word-pop:124",
+  "shot": "09b-medicine",
+  "t": 61.071,
+  "kind": "word-pop",
+  "label": "ওষুধের বিল"
+ },
+ {
+  "id": "09b-medicine:clock:125",
+  "shot": "09b-medicine",
+  "t": 62.621,
+  "kind": "clock",
+  "label": ""
+ },
+ {
+  "id": "09b-medicine:ins-in:126",
+  "shot": "09b-medicine",
+  "t": 63.271,
+  "kind": "ins-in",
+  "label": "iris"
+ },
+ {
+  "id": "09b-medicine:pop2:127",
+  "shot": "09b-medicine",
+  "t": 63.421,
+  "kind": "pop2",
+  "label": "cloud"
+ },
+ {
+  "id": "09b-medicine:burst:128",
+  "shot": "09b-medicine",
+  "t": 64.571,
+  "kind": "burst",
+  "label": "cloud pops"
+ },
+ {
+  "id": "09b-medicine:ins-out:129",
+  "shot": "09b-medicine",
+  "t": 65.121,
+  "kind": "ins-out",
+  "label": "iris"
+ },
+ {
+  "id": "10-delivery:tr-whip:130",
+  "shot": "10-delivery",
+  "t": 65.234,
+  "kind": "tr-whip",
+  "label": "transition in 0.36 s"
+ },
+ {
+  "id": "10-delivery:whoosh:131",
+  "shot": "10-delivery",
+  "t": 65.354,
+  "kind": "whoosh",
+  "label": ""
+ },
+ {
+  "id": "10-delivery:word-whip:132",
+  "shot": "10-delivery",
+  "t": 65.434,
+  "kind": "word-whip",
+  "label": "কালকেই"
+ },
+ {
+  "id": "10-delivery:bell:133",
+  "shot": "10-delivery",
+  "t": 65.584,
+  "kind": "bell",
+  "label": ""
+ },
+ {
+  "id": "11-jobs:tr-whip:134",
+  "shot": "11-jobs",
+  "t": 67.143,
+  "kind": "tr-whip",
+  "label": "transition in 0.36 s"
+ },
+ {
+  "id": "11-jobs:belt:135",
+  "shot": "11-jobs",
+  "t": 67.263,
+  "kind": "belt",
+  "label": ""
+ },
+ {
+  "id": "11-jobs:word-whip:136",
+  "shot": "11-jobs",
+  "t": 67.493,
+  "kind": "word-whip",
+  "label": "সেলসম্যান"
+ },
+ {
+  "id": "11-jobs:clack:137",
+  "shot": "11-jobs",
+  "t": 67.843,
+  "kind": "clack",
+  "label": ""
+ },
+ {
+  "id": "11-jobs:ins-in:138",
+  "shot": "11-jobs",
+  "t": 68.643,
+  "kind": "ins-in",
+  "label": "slash"
+ },
+ {
+  "id": "11-jobs:slap:139",
+  "shot": "11-jobs",
+  "t": 68.903,
+  "kind": "slap",
+  "label": "1"
+ },
+ {
+  "id": "11-jobs:slap:140",
+  "shot": "11-jobs",
+  "t": 69.163,
+  "kind": "slap",
+  "label": "2"
+ },
+ {
+  "id": "11-jobs:slap:141",
+  "shot": "11-jobs",
+  "t": 69.423,
+  "kind": "slap",
+  "label": "3"
+ },
+ {
+  "id": "11-jobs:slap:142",
+  "shot": "11-jobs",
+  "t": 69.683,
+  "kind": "slap",
+  "label": "4"
+ },
+ {
+  "id": "11-jobs:ins-out:143",
+  "shot": "11-jobs",
+  "t": 70.093,
+  "kind": "ins-out",
+  "label": "slash"
+ },
+ {
+  "id": "11-jobs:belt:144",
+  "shot": "11-jobs",
+  "t": 71.543,
+  "kind": "belt",
+  "label": ""
+ },
+ {
+  "id": "11-jobs:word-stamp:145",
+  "shot": "11-jobs",
+  "t": 71.843,
+  "kind": "word-stamp",
+  "label": "৮–১০ হাজার"
+ },
+ {
+  "id": "11-jobs:clack:146",
+  "shot": "11-jobs",
+  "t": 72.123,
+  "kind": "clack",
+  "label": ""
+ },
+ {
+  "id": "11-jobs:word-stamp:147",
+  "shot": "11-jobs",
+  "t": 72.343,
+  "kind": "word-stamp",
+  "label": "টাকা"
+ },
+ {
+  "id": "12-form:tr-flip:148",
+  "shot": "12-form",
+  "t": 73.538,
+  "kind": "tr-flip",
+  "label": "transition in 0.55 s"
+ },
+ {
+  "id": "12-form:paper:149",
+  "shot": "12-form",
+  "t": 73.588,
+  "kind": "paper",
+  "label": ""
+ },
+ {
+  "id": "12-form:stamp:150",
+  "shot": "12-form",
+  "t": 74.958,
+  "kind": "stamp",
+  "label": ""
+ },
+ {
+  "id": "12-form:word-pop:151",
+  "shot": "12-form",
+  "t": 75.638,
+  "kind": "word-pop",
+  "label": "মজার ব্যাপার!"
+ },
+ {
+  "id": "12-form:word-pop:152",
+  "shot": "12-form",
+  "t": 78.638,
+  "kind": "word-pop",
+  "label": "এইটা ‘চাকরি’"
+ },
+ {
+  "id": "12-form:pen:153",
+  "shot": "12-form",
+  "t": 78.638,
+  "kind": "pen",
+  "label": 0.45
+ },
+ {
+  "id": "12-form:word-pop:154",
+  "shot": "12-form",
+  "t": 79.538,
+  "kind": "word-pop",
+  "label": "না?"
+ },
+ {
+  "id": "12-form:stamp:155",
+  "shot": "12-form",
+  "t": 79.658,
+  "kind": "stamp",
+  "label": ""
+ },
+ {
+  "id": "13-facade:tr-wheel:156",
+  "shot": "13-facade",
+  "t": 80.067,
+  "kind": "tr-wheel",
+  "label": "transition in 0.7 s"
+ },
+ {
+  "id": "13-facade:hit:157",
+  "shot": "13-facade",
+  "t": 80.167,
+  "kind": "hit",
+  "label": ""
+ },
+ {
+  "id": "13-facade:burst:158",
+  "shot": "13-facade",
+  "t": 80.217,
+  "kind": "burst",
+  "label": "flowers"
+ },
+ {
+  "id": "13-facade:word-stamp:159",
+  "shot": "13-facade",
+  "t": 81.767,
+  "kind": "word-stamp",
+  "label": "বড়লোকি ভাবসাব"
+ },
+ {
+  "id": "13-facade:creak:160",
+  "shot": "13-facade",
+  "t": 81.817,
+  "kind": "creak",
+  "label": ""
+ },
+ {
+  "id": "14-ladder:tr-slam:161",
+  "shot": "14-ladder",
+  "t": 82.79,
+  "kind": "tr-slam",
+  "label": "transition in 0.5 s"
+ },
+ {
+  "id": "14-ladder:stone:162",
+  "shot": "14-ladder",
+  "t": 83.14,
+  "kind": "stone",
+  "label": ""
+ },
+ {
+  "id": "14-ladder:stone:163",
+  "shot": "14-ladder",
+  "t": 83.39,
+  "kind": "stone",
+  "label": ""
+ },
+ {
+  "id": "14-ladder:stone:164",
+  "shot": "14-ladder",
+  "t": 83.74,
+  "kind": "stone",
+  "label": ""
+ },
+ {
+  "id": "14-ladder:ins-in:165",
+  "shot": "14-ladder",
+  "t": 84.19,
+  "kind": "ins-in",
+  "label": "drop"
+ },
+ {
+  "id": "14-ladder:pop2:166",
+  "shot": "14-ladder",
+  "t": 84.29,
+  "kind": "pop2",
+  "label": "small monster"
+ },
+ {
+  "id": "14-ladder:stampbig:167",
+  "shot": "14-ladder",
+  "t": 85.24,
+  "kind": "stampbig",
+  "label": "big monster"
+ },
+ {
+  "id": "14-ladder:ins-out:168",
+  "shot": "14-ladder",
+  "t": 86.39,
+  "kind": "ins-out",
+  "label": "drop"
+ },
+ {
+  "id": "14-ladder:word-pop:169",
+  "shot": "14-ladder",
+  "t": 86.54,
+  "kind": "word-pop",
+  "label": "নিচে"
+ },
+ {
+  "id": "14-ladder:slip:170",
+  "shot": "14-ladder",
+  "t": 86.59,
+  "kind": "slip",
+  "label": ""
+ },
+ {
+  "id": "14-ladder:pen:171",
+  "shot": "14-ladder",
+  "t": 86.59,
+  "kind": "pen",
+  "label": 0.4
+ },
+ {
+  "id": "14-ladder:word-pop:172",
+  "shot": "14-ladder",
+  "t": 86.79,
+  "kind": "word-pop",
+  "label": "নামার ভয়"
+ },
+ {
+  "id": "15a-home:tr-spin:173",
+  "shot": "15a-home",
+  "t": 87.511,
+  "kind": "tr-spin",
+  "label": "transition in 0.45 s"
+ },
+ {
+  "id": "15a-home:tickfast:174",
+  "shot": "15a-home",
+  "t": 89.411,
+  "kind": "tickfast",
+  "label": ""
+ },
+ {
+  "id": "15a-home:pen:175",
+  "shot": "15a-home",
+  "t": 89.411,
+  "kind": "pen",
+  "label": 0.9
+ },
+ {
+  "id": "15a-home:word-pop:176",
+  "shot": "15a-home",
+  "t": 89.611,
+  "kind": "word-pop",
+  "label": "৩ বছর"
+ },
+ {
+  "id": "15a-home:tick:177",
+  "shot": "15a-home",
+  "t": 90.011,
+  "kind": "tick",
+  "label": "clock"
+ },
+ {
+  "id": "15a-home:word-pop:178",
+  "shot": "15a-home",
+  "t": 90.111,
+  "kind": "word-pop",
+  "label": "ঘরে বসা"
+ },
+ {
+  "id": "15-relatives:tr-liquid:179",
+  "shot": "15-relatives",
+  "t": 90.993,
+  "kind": "tr-liquid",
+  "label": "transition in 0.6 s"
+ },
+ {
+  "id": "15-relatives:word-rise:180",
+  "shot": "15-relatives",
+  "t": 92.143,
+  "kind": "word-rise",
+  "label": "দীর্ঘশ্বাস..."
+ },
+ {
+  "id": "15-relatives:whisper:181",
+  "shot": "15-relatives",
+  "t": 92.143,
+  "kind": "whisper",
+  "label": "sigh"
+ },
+ {
+  "id": "15-relatives:sigh:182",
+  "shot": "15-relatives",
+  "t": 92.243,
+  "kind": "sigh",
+  "label": ""
+ },
+ {
+  "id": "15-relatives:pop:183",
+  "shot": "15-relatives",
+  "t": 94.193,
+  "kind": "pop",
+  "label": "আহারে"
+ },
+ {
+  "id": "16-teastall:tr-brush:184",
+  "shot": "16-teastall",
+  "t": 97.087,
+  "kind": "tr-brush",
+  "label": "transition in 0.55 s"
+ },
+ {
+  "id": "16-teastall:word-pop:185",
+  "shot": "16-teastall",
+  "t": 98.087,
+  "kind": "word-pop",
+  "label": "যদি"
+ },
+ {
+  "id": "16-teastall:word-pop:186",
+  "shot": "16-teastall",
+  "t": 98.287,
+  "kind": "word-pop",
+  "label": "কালকে?"
+ },
+ {
+  "id": "16-teastall:popup:187",
+  "shot": "16-teastall",
+  "t": 98.637,
+  "kind": "popup",
+  "label": ""
+ },
+ {
+  "id": "16-teastall:pour:188",
+  "shot": "16-teastall",
+  "t": 99.637,
+  "kind": "pour",
+  "label": ""
+ },
+ {
+  "id": "16-teastall:ins-in:189",
+  "shot": "16-teastall",
+  "t": 100.287,
+  "kind": "ins-in",
+  "label": "slash"
+ },
+ {
+  "id": "16-teastall:bell:190",
+  "shot": "16-teastall",
+  "t": 100.437,
+  "kind": "bell",
+  "label": "doorbell"
+ },
+ {
+  "id": "16-teastall:door:191",
+  "shot": "16-teastall",
+  "t": 101.037,
+  "kind": "door",
+  "label": "door opens"
+ },
+ {
+  "id": "16-teastall:burst:192",
+  "shot": "16-teastall",
+  "t": 101.237,
+  "kind": "burst",
+  "label": "!"
+ },
+ {
+  "id": "16-teastall:ins-out:193",
+  "shot": "16-teastall",
+  "t": 102.237,
+  "kind": "ins-out",
+  "label": "slash"
+ },
+ {
+  "id": "17-mourning:tr-ink:194",
+  "shot": "17-mourning",
+  "t": 102.388,
+  "kind": "tr-ink",
+  "label": "transition in 0.6 s"
+ },
+ {
+  "id": "17-mourning:umbrella:195",
+  "shot": "17-mourning",
+  "t": 102.508,
+  "kind": "umbrella",
+  "label": ""
+ },
+ {
+  "id": "17-mourning:umbrella:196",
+  "shot": "17-mourning",
+  "t": 102.728,
+  "kind": "umbrella",
+  "label": ""
+ },
+ {
+  "id": "17-mourning:umbrella:197",
+  "shot": "17-mourning",
+  "t": 102.948,
+  "kind": "umbrella",
+  "label": ""
+ },
+ {
+  "id": "17-mourning:word-rise:198",
+  "shot": "17-mourning",
+  "t": 103.138,
+  "kind": "word-rise",
+  "label": "নীরব শোক"
+ },
+ {
+  "id": "17-mourning:umbrella:199",
+  "shot": "17-mourning",
+  "t": 103.168,
+  "kind": "umbrella",
+  "label": ""
+ },
+ {
+  "id": "18-smash:tr-zoom:200",
+  "shot": "18-smash",
+  "t": 104.408,
+  "kind": "tr-zoom",
+  "label": "transition in 0.42 s"
+ },
+ {
+  "id": "18-smash:place:201",
+  "shot": "18-smash",
+  "t": 105.258,
+  "kind": "place",
+  "label": ""
+ },
+ {
+  "id": "18-smash:place:202",
+  "shot": "18-smash",
+  "t": 106.408,
+  "kind": "place",
+  "label": ""
+ },
+ {
+  "id": "18-smash:place:203",
+  "shot": "18-smash",
+  "t": 106.958,
+  "kind": "place",
+  "label": ""
+ },
+ {
+  "id": "18-smash:place:204",
+  "shot": "18-smash",
+  "t": 107.858,
+  "kind": "place",
+  "label": ""
+ },
+ {
+  "id": "18-smash:word-stamp:205",
+  "shot": "18-smash",
+  "t": 109.508,
+  "kind": "word-stamp",
+  "label": "এক ধাক্কায়"
+ },
+ {
+  "id": "18-smash:smash:206",
+  "shot": "18-smash",
+  "t": 109.728,
+  "kind": "smash",
+  "label": ""
+ },
+ {
+  "id": "18-smash:crackle:207",
+  "shot": "18-smash",
+  "t": 109.748,
+  "kind": "crackle",
+  "label": "ground cracks"
+ },
+ {
+  "id": "19-blame:tr-slam:208",
+  "shot": "19-blame",
+  "t": 110.725,
+  "kind": "tr-slam",
+  "label": "transition in 0.46 s"
+ },
+ {
+  "id": "19-blame:word-pop:209",
+  "shot": "19-blame",
+  "t": 110.825,
+  "kind": "word-pop",
+  "label": "আমরা"
+ },
+ {
+  "id": "19-blame:swish:210",
+  "shot": "19-blame",
+  "t": 111.925,
+  "kind": "swish",
+  "label": ""
+ },
+ {
+  "id": "19-blame:swish:211",
+  "shot": "19-blame",
+  "t": 112.525,
+  "kind": "swish",
+  "label": ""
+ },
+ {
+  "id": "19-blame:swish:212",
+  "shot": "19-blame",
+  "t": 112.925,
+  "kind": "swish",
+  "label": ""
+ },
+ {
+  "id": "19-blame:swish:213",
+  "shot": "19-blame",
+  "t": 113.425,
+  "kind": "swish",
+  "label": ""
+ },
+ {
+  "id": "19-blame:word-pop:214",
+  "shot": "19-blame",
+  "t": 113.425,
+  "kind": "word-pop",
+  "label": "দোষ দেই"
+ },
+ {
+  "id": "19-blame:scribble:215",
+  "shot": "19-blame",
+  "t": 114.225,
+  "kind": "scribble",
+  "label": 0.5
+ },
+ {
+  "id": "19-blame:pop2:216",
+  "shot": "19-blame",
+  "t": 114.725,
+  "kind": "pop2",
+  "label": ""
+ },
+ {
+  "id": "19-blame:pop2:217",
+  "shot": "19-blame",
+  "t": 115.725,
+  "kind": "pop2",
+  "label": ""
+ },
+ {
+  "id": "19-blame:word-stamp:218",
+  "shot": "19-blame",
+  "t": 116.975,
+  "kind": "word-stamp",
+  "label": "‘অলস!’"
+ },
+ {
+  "id": "19-blame:hit:219",
+  "shot": "19-blame",
+  "t": 117.025,
+  "kind": "hit",
+  "label": "অলস"
+ },
+ {
+  "id": "20-shadow:tr-dots:220",
+  "shot": "20-shadow",
+  "t": 117.522,
+  "kind": "tr-dots",
+  "label": "transition in 0.55 s"
+ },
+ {
+  "id": "20-shadow:word-pop:221",
+  "shot": "20-shadow",
+  "t": 120.072,
+  "kind": "word-pop",
+  "label": "আলস্য"
+ },
+ {
+  "id": "20-shadow:word-pop:222",
+  "shot": "20-shadow",
+  "t": 120.472,
+  "kind": "word-pop",
+  "label": "না"
+ },
+ {
+  "id": "20-shadow:scribble:223",
+  "shot": "20-shadow",
+  "t": 120.472,
+  "kind": "scribble",
+  "label": 0.35
+ },
+ {
+  "id": "20-shadow:tagfall:224",
+  "shot": "20-shadow",
+  "t": 120.522,
+  "kind": "tagfall",
+  "label": ""
+ },
+ {
+  "id": "20-shadow:lampswitch:225",
+  "shot": "20-shadow",
+  "t": 120.922,
+  "kind": "lampswitch",
+  "label": ""
+ },
+ {
+  "id": "20-shadow:word-pop:226",
+  "shot": "20-shadow",
+  "t": 121.522,
+  "kind": "word-pop",
+  "label": "স্ট্যাটাস"
+ },
+ {
+  "id": "20-shadow:word-pop:227",
+  "shot": "20-shadow",
+  "t": 122.122,
+  "kind": "word-pop",
+  "label": "হারানোর"
+ },
+ {
+  "id": "20-shadow:drone:228",
+  "shot": "20-shadow",
+  "t": 122.522,
+  "kind": "drone",
+  "label": ""
+ },
+ {
+  "id": "21-invest:tr-liquid:229",
+  "shot": "21-invest",
+  "t": 123.036,
+  "kind": "tr-liquid",
+  "label": "transition in 0.6 s"
+ },
+ {
+  "id": "21-invest:word-pop:230",
+  "shot": "21-invest",
+  "t": 123.636,
+  "kind": "word-pop",
+  "label": "মধ্যবিত্ত"
+ },
+ {
+  "id": "21-invest:word-pop:231",
+  "shot": "21-invest",
+  "t": 124.136,
+  "kind": "word-pop",
+  "label": "পরিবার"
+ },
+ {
+  "id": "21-invest:coins:232",
+  "shot": "21-invest",
+  "t": 124.636,
+  "kind": "coins",
+  "label": "0"
+ },
+ {
+  "id": "21-invest:coins:233",
+  "shot": "21-invest",
+  "t": 125.336,
+  "kind": "coins",
+  "label": "1"
+ },
+ {
+  "id": "21-invest:ins-in:234",
+  "shot": "21-invest",
+  "t": 125.586,
+  "kind": "ins-in",
+  "label": "iris"
+ },
+ {
+  "id": "21-invest:pop2:235",
+  "shot": "21-invest",
+  "t": 125.636,
+  "kind": "pop2",
+  "label": "bulb"
+ },
+ {
+  "id": "21-invest:scribble:236",
+  "shot": "21-invest",
+  "t": 126.636,
+  "kind": "scribble",
+  "label": 0.3
+ },
+ {
+  "id": "21-invest:ins-out:237",
+  "shot": "21-invest",
+  "t": 127.136,
+  "kind": "ins-out",
+  "label": "iris"
+ },
+ {
+  "id": "21-invest:coins:238",
+  "shot": "21-invest",
+  "t": 127.636,
+  "kind": "coins",
+  "label": "4"
+ },
+ {
+  "id": "21-invest:word-pop:239",
+  "shot": "21-invest",
+  "t": 127.836,
+  "kind": "word-pop",
+  "label": "পারিবারিক"
+ },
+ {
+  "id": "21-invest:chart:240",
+  "shot": "21-invest",
+  "t": 128.236,
+  "kind": "chart",
+  "label": 0.45
+ },
+ {
+  "id": "21-invest:word-pop:241",
+  "shot": "21-invest",
+  "t": 128.336,
+  "kind": "word-pop",
+  "label": "ইনভেস্টমেন্ট"
+ },
+ {
+  "id": "21-invest:cheer:242",
+  "shot": "21-invest",
+  "t": 128.386,
+  "kind": "cheer",
+  "label": ""
+ },
+ {
+  "id": "21b-father:tr-drain:243",
+  "shot": "21b-father",
+  "t": 129.129,
+  "kind": "tr-drain",
+  "label": "transition in 0.5 s"
+ },
+ {
+  "id": "21b-father:potcoin:244",
+  "shot": "21b-father",
+  "t": 129.529,
+  "kind": "potcoin",
+  "label": ""
+ },
+ {
+  "id": "21b-father:word-pop:245",
+  "shot": "21b-father",
+  "t": 130.179,
+  "kind": "word-pop",
+  "label": "সারা জীবনের"
+ },
+ {
+  "id": "21b-father:coin:246",
+  "shot": "21b-father",
+  "t": 130.579,
+  "kind": "coin",
+  "label": ""
+ },
+ {
+  "id": "21b-father:word-pop:247",
+  "shot": "21b-father",
+  "t": 130.729,
+  "kind": "word-pop",
+  "label": "জমানো টাকা"
+ },
+ {
+  "id": "21b-father:potcoin:248",
+  "shot": "21b-father",
+  "t": 130.829,
+  "kind": "potcoin",
+  "label": ""
+ },
+ {
+  "id": "21b-father:coin:249",
+  "shot": "21b-father",
+  "t": 130.999,
+  "kind": "coin",
+  "label": ""
+ },
+ {
+  "id": "21b-father:coin:250",
+  "shot": "21b-father",
+  "t": 131.419,
+  "kind": "coin",
+  "label": ""
+ },
+ {
+  "id": "21b-father:coin:251",
+  "shot": "21b-father",
+  "t": 131.839,
+  "kind": "coin",
+  "label": ""
+ },
+ {
+  "id": "21b-father:potcoin:252",
+  "shot": "21b-father",
+  "t": 132.029,
+  "kind": "potcoin",
+  "label": ""
+ },
+ {
+  "id": "21b-father:coin:253",
+  "shot": "21b-father",
+  "t": 132.259,
+  "kind": "coin",
+  "label": ""
+ },
+ {
+  "id": "22-ticket:tr-wheel:254",
+  "shot": "22-ticket",
+  "t": 133.371,
+  "kind": "tr-wheel",
+  "label": "transition in 0.65 s"
+ },
+ {
+  "id": "22-ticket:word-pop:255",
+  "shot": "22-ticket",
+  "t": 133.571,
+  "kind": "word-pop",
+  "label": "শুধু"
+ },
+ {
+  "id": "22-ticket:paper:256",
+  "shot": "22-ticket",
+  "t": 133.971,
+  "kind": "paper",
+  "label": ""
+ },
+ {
+  "id": "22-ticket:word-pop:257",
+  "shot": "22-ticket",
+  "t": 133.971,
+  "kind": "word-pop",
+  "label": "সার্টিফিকেট?"
+ },
+ {
+  "id": "22-ticket:flip:258",
+  "shot": "22-ticket",
+  "t": 136.271,
+  "kind": "flip",
+  "label": ""
+ },
+ {
+  "id": "22-ticket:punch:259",
+  "shot": "22-ticket",
+  "t": 137.671,
+  "kind": "punch",
+  "label": ""
+ },
+ {
+  "id": "22-ticket:burst:260",
+  "shot": "22-ticket",
+  "t": 137.671,
+  "kind": "burst",
+  "label": "confetti"
+ },
+ {
+  "id": "23-shoulder:tr-whip:261",
+  "shot": "23-shoulder",
+  "t": 138.393,
+  "kind": "tr-whip",
+  "label": "transition in 0.38 s"
+ },
+ {
+  "id": "23-shoulder:word-pop:262",
+  "shot": "23-shoulder",
+  "t": 139.593,
+  "kind": "word-pop",
+  "label": "‘ছোট কাজ’"
+ },
+ {
+  "id": "23-shoulder:swish:263",
+  "shot": "23-shoulder",
+  "t": 139.693,
+  "kind": "swish",
+  "label": ""
+ },
+ {
+  "id": "23-shoulder:swish:264",
+  "shot": "23-shoulder",
+  "t": 140.143,
+  "kind": "swish",
+  "label": ""
+ },
+ {
+  "id": "23-shoulder:word-pop:265",
+  "shot": "23-shoulder",
+  "t": 141.493,
+  "kind": "word-pop",
+  "label": "একা না"
+ },
+ {
+  "id": "23-shoulder:plank:266",
+  "shot": "23-shoulder",
+  "t": 143.243,
+  "kind": "plank",
+  "label": ""
+ },
+ {
+  "id": "23-shoulder:crackle:267",
+  "shot": "23-shoulder",
+  "t": 143.893,
+  "kind": "crackle",
+  "label": "strain"
+ },
+ {
+  "id": "23-shoulder:housedrop:268",
+  "shot": "23-shoulder",
+  "t": 143.993,
+  "kind": "housedrop",
+  "label": ""
+ },
+ {
+  "id": "23-shoulder:creak:269",
+  "shot": "23-shoulder",
+  "t": 144.993,
+  "kind": "creak",
+  "label": ""
+ },
+ {
+  "id": "23-shoulder:word-stamp:270",
+  "shot": "23-shoulder",
+  "t": 145.593,
+  "kind": "word-stamp",
+  "label": "মানসম্মান"
+ },
+ {
+  "id": "24-eyes:tr-dots:271",
+  "shot": "24-eyes",
+  "t": 146.395,
+  "kind": "tr-dots",
+  "label": "transition in 0.55 s"
+ },
+ {
+  "id": "24-eyes:word-pop:272",
+  "shot": "24-eyes",
+  "t": 146.495,
+  "kind": "word-pop",
+  "label": "পাড়ার"
+ },
+ {
+  "id": "24-eyes:lampswitch:273",
+  "shot": "24-eyes",
+  "t": 146.545,
+  "kind": "lampswitch",
+  "label": "0"
+ },
+ {
+  "id": "24-eyes:lampswitch:274",
+  "shot": "24-eyes",
+  "t": 146.825,
+  "kind": "lampswitch",
+  "label": "1"
+ },
+ {
+  "id": "24-eyes:lampswitch:275",
+  "shot": "24-eyes",
+  "t": 147.105,
+  "kind": "lampswitch",
+  "label": "2"
+ },
+ {
+  "id": "24-eyes:word-pop:276",
+  "shot": "24-eyes",
+  "t": 147.195,
+  "kind": "word-pop",
+  "label": "চোখ"
+ },
+ {
+  "id": "24-eyes:lampswitch:277",
+  "shot": "24-eyes",
+  "t": 147.385,
+  "kind": "lampswitch",
+  "label": "3"
+ },
+ {
+  "id": "24-eyes:lampswitch:278",
+  "shot": "24-eyes",
+  "t": 147.665,
+  "kind": "lampswitch",
+  "label": "4"
+ },
+ {
+  "id": "24-eyes:whisper:279",
+  "shot": "24-eyes",
+  "t": 147.695,
+  "kind": "whisper",
+  "label": 1.5
+ },
+ {
+  "id": "24-eyes:lampswitch:280",
+  "shot": "24-eyes",
+  "t": 147.945,
+  "kind": "lampswitch",
+  "label": "5"
+ },
+ {
+  "id": "24-eyes:word-pop:281",
+  "shot": "24-eyes",
+  "t": 148.195,
+  "kind": "word-pop",
+  "label": "কানাঘুষা..."
+ },
+ {
+  "id": "24-eyes:ins-in:282",
+  "shot": "24-eyes",
+  "t": 149.495,
+  "kind": "ins-in",
+  "label": "drop"
+ },
+ {
+  "id": "24-eyes:pop2:283",
+  "shot": "24-eyes",
+  "t": 149.545,
+  "kind": "pop2",
+  "label": "card"
+ },
+ {
+  "id": "24-eyes:falltone:284",
+  "shot": "24-eyes",
+  "t": 150.245,
+  "kind": "falltone",
+  "label": 0.75
+ },
+ {
+  "id": "24-eyes:ins-out:285",
+  "shot": "24-eyes",
+  "t": 151.395,
+  "kind": "ins-out",
+  "label": "drop"
+ },
+ {
+  "id": "24-eyes:whisper:286",
+  "shot": "24-eyes",
+  "t": 151.595,
+  "kind": "whisper",
+  "label": ""
+ },
+ {
+  "id": "24-eyes:heartbeat:287",
+  "shot": "24-eyes",
+  "t": 152.395,
+  "kind": "heartbeat",
+  "label": 1.2
+ },
+ {
+  "id": "24-eyes:word-pop:288",
+  "shot": "24-eyes",
+  "t": 152.595,
+  "kind": "word-pop",
+  "label": "মাথার ভেতর"
+ },
+ {
+  "id": "25-dome:tr-black:289",
+  "shot": "25-dome",
+  "t": 153.672,
+  "kind": "tr-black",
+  "label": "transition in 0.45 s"
+ },
+ {
+  "id": "25-dome:soft:290",
+  "shot": "25-dome",
+  "t": 155.372,
+  "kind": "soft",
+  "label": ""
+ },
+ {
+  "id": "25-dome:word-rise:291",
+  "shot": "25-dome",
+  "t": 155.372,
+  "kind": "word-rise",
+  "label": "করুণা"
+ },
+ {
+  "id": "25-dome:word-pop:292",
+  "shot": "25-dome",
+  "t": 156.572,
+  "kind": "word-pop",
+  "label": "বড় ডিগ্রি"
+ },
+ {
+  "id": "25-dome:word-pop:293",
+  "shot": "25-dome",
+  "t": 157.572,
+  "kind": "word-pop",
+  "label": "‘নিচু’ কাজ"
+ },
+ {
+  "id": "25-dome:steps:294",
+  "shot": "25-dome",
+  "t": 158.522,
+  "kind": "steps",
+  "label": ""
+ },
+ {
+  "id": "25-dome:word-stamp:295",
+  "shot": "25-dome",
+  "t": 158.822,
+  "kind": "word-stamp",
+  "label": "একঘরে!"
+ },
+ {
+  "id": "25-dome:stampbig:296",
+  "shot": "25-dome",
+  "t": 158.822,
+  "kind": "stampbig",
+  "label": "bars"
+ },
+ {
+  "id": "25-dome:glass:297",
+  "shot": "25-dome",
+  "t": 158.872,
+  "kind": "glass",
+  "label": ""
+ },
+ {
+  "id": "25b-lonely:tr-drain:298",
+  "shot": "25b-lonely",
+  "t": 160.089,
+  "kind": "tr-drain",
+  "label": "transition in 0.6 s"
+ },
+ {
+  "id": "25b-lonely:wind:299",
+  "shot": "25b-lonely",
+  "t": 160.139,
+  "kind": "wind",
+  "label": ""
+ },
+ {
+  "id": "25b-lonely:ins-in:300",
+  "shot": "25b-lonely",
+  "t": 162.189,
+  "kind": "ins-in",
+  "label": "slash"
+ },
+ {
+  "id": "25b-lonely:falltone:301",
+  "shot": "25b-lonely",
+  "t": 162.289,
+  "kind": "falltone",
+  "label": 2
+ },
+ {
+  "id": "25b-lonely:ins-out:302",
+  "shot": "25b-lonely",
+  "t": 164.439,
+  "kind": "ins-out",
+  "label": "slash"
+ },
+ {
+  "id": "25b-lonely:word-pop:303",
+  "shot": "25b-lonely",
+  "t": 164.589,
+  "kind": "word-pop",
+  "label": "খুব"
+ },
+ {
+  "id": "25b-lonely:word-pop:304",
+  "shot": "25b-lonely",
+  "t": 164.889,
+  "kind": "word-pop",
+  "label": "কঠিন"
+ },
+ {
+  "id": "26-question:tr-brush:305",
+  "shot": "26-question",
+  "t": 165.647,
+  "kind": "tr-brush",
+  "label": "transition in 0.5 s"
+ },
+ {
+  "id": "26-question:thud:306",
+  "shot": "26-question",
+  "t": 166.597,
+  "kind": "thud",
+  "label": ""
+ },
+ {
+  "id": "26-question:word-stamp:307",
+  "shot": "26-question",
+  "t": 167.547,
+  "kind": "word-stamp",
+  "label": "কষ্টটা"
+ },
+ {
+  "id": "26-question:word-stamp:308",
+  "shot": "26-question",
+  "t": 167.797,
+  "kind": "word-stamp",
+  "label": "ভুয়া?"
+ },
+ {
+  "id": "26-question:burst:309",
+  "shot": "26-question",
+  "t": 167.797,
+  "kind": "burst",
+  "label": ""
+ },
+ {
+  "id": "26-question:type:310",
+  "shot": "26-question",
+  "t": 167.847,
+  "kind": "type",
+  "label": "ভুয়া"
+ },
+ {
+  "id": "26-question:word-pop:311",
+  "shot": "26-question",
+  "t": 168.497,
+  "kind": "word-pop",
+  "label": "আরামে আছে?"
+ },
+ {
+  "id": "27-rice:tr-spin:312",
+  "shot": "27-rice",
+  "t": 169.308,
+  "kind": "tr-spin",
+  "label": "transition in 0.45 s"
+ },
+ {
+  "id": "27-rice:word-stamp:313",
+  "shot": "27-rice",
+  "t": 169.408,
+  "kind": "word-stamp",
+  "label": "একদমই না"
+ },
+ {
+  "id": "27-rice:plate:314",
+  "shot": "27-rice",
+  "t": 169.628,
+  "kind": "plate",
+  "label": ""
+ },
+ {
+  "id": "27-rice:ins-in:315",
+  "shot": "27-rice",
+  "t": 170.158,
+  "kind": "ins-in",
+  "label": "slash"
+ },
+ {
+  "id": "27-rice:tick:316",
+  "shot": "27-rice",
+  "t": 170.558,
+  "kind": "tick",
+  "label": "26 to 27"
+ },
+ {
+  "id": "27-rice:slap:317",
+  "shot": "27-rice",
+  "t": 170.808,
+  "kind": "slap",
+  "label": "27"
+ },
+ {
+  "id": "27-rice:ins-out:318",
+  "shot": "27-rice",
+  "t": 171.458,
+  "kind": "ins-out",
+  "label": "slash"
+ },
+ {
+  "id": "27-rice:word-pop:319",
+  "shot": "27-rice",
+  "t": 171.508,
+  "kind": "word-pop",
+  "label": "বাপের টাকায়"
+ },
+ {
+  "id": "27-rice:word-pop:320",
+  "shot": "27-rice",
+  "t": 172.108,
+  "kind": "word-pop",
+  "label": "ভাত"
+ },
+ {
+  "id": "27-rice:gong:321",
+  "shot": "27-rice",
+  "t": 172.708,
+  "kind": "gong",
+  "label": ""
+ },
+ {
+  "id": "28-phonecall:tr-liquid:322",
+  "shot": "28-phonecall",
+  "t": 175,
+  "kind": "tr-liquid",
+  "label": "transition in 0.55 s"
+ },
+ {
+  "id": "28-phonecall:phonebuzz:323",
+  "shot": "28-phonecall",
+  "t": 175.3,
+  "kind": "phonebuzz",
+  "label": ""
+ },
+ {
+  "id": "28-phonecall:ring:324",
+  "shot": "28-phonecall",
+  "t": 175.85,
+  "kind": "ring",
+  "label": ""
+ },
+ {
+  "id": "28-phonecall:word-pop:325",
+  "shot": "28-phonecall",
+  "t": 176.6,
+  "kind": "word-pop",
+  "label": "৩–৪ হাজার"
+ },
+ {
+  "id": "28-phonecall:word-pop:326",
+  "shot": "28-phonecall",
+  "t": 177.1,
+  "kind": "word-pop",
+  "label": "টাকা..."
+ },
+ {
+  "id": "28-phonecall:ins-in:327",
+  "shot": "28-phonecall",
+  "t": 177.55,
+  "kind": "ins-in",
+  "label": "drop"
+ },
+ {
+  "id": "28-phonecall:gulp:328",
+  "shot": "28-phonecall",
+  "t": 177.9,
+  "kind": "gulp",
+  "label": ""
+ },
+ {
+  "id": "28-phonecall:crackle:329",
+  "shot": "28-phonecall",
+  "t": 178,
+  "kind": "crackle",
+  "label": "dry"
+ },
+ {
+  "id": "28-phonecall:ins-out:330",
+  "shot": "28-phonecall",
+  "t": 178.75,
+  "kind": "ins-out",
+  "label": "drop"
+ },
+ {
+  "id": "29-adda:tr-whip:331",
+  "shot": "29-adda",
+  "t": 178.839,
+  "kind": "tr-whip",
+  "label": "transition in 0.36 s"
+ },
+ {
+  "id": "29-adda:pop:332",
+  "shot": "29-adda",
+  "t": 179.339,
+  "kind": "pop",
+  "label": ""
+ },
+ {
+  "id": "29-adda:scribble:333",
+  "shot": "29-adda",
+  "t": 179.339,
+  "kind": "scribble",
+  "label": 0.7
+ },
+ {
+  "id": "29-adda:pop:334",
+  "shot": "29-adda",
+  "t": 179.789,
+  "kind": "pop",
+  "label": ""
+ },
+ {
+  "id": "29-adda:word-pop:335",
+  "shot": "29-adda",
+  "t": 180.039,
+  "kind": "word-pop",
+  "label": "অফিসের গল্প"
+ },
+ {
+  "id": "29-adda:pop:336",
+  "shot": "29-adda",
+  "t": 180.189,
+  "kind": "pop",
+  "label": ""
+ },
+ {
+  "id": "29b-tea:tr-drain:337",
+  "shot": "29b-tea",
+  "t": 180.826,
+  "kind": "tr-drain",
+  "label": "transition in 0.4 s"
+ },
+ {
+  "id": "29b-tea:sip:338",
+  "shot": "29b-tea",
+  "t": 180.876,
+  "kind": "sip",
+  "label": ""
+ },
+ {
+  "id": "29b-tea:word-rise:339",
+  "shot": "29b-tea",
+  "t": 181.126,
+  "kind": "word-rise",
+  "label": "চুপ"
+ },
+ {
+  "id": "29c-ghost:tr-ink:340",
+  "shot": "29c-ghost",
+  "t": 182.857,
+  "kind": "tr-ink",
+  "label": "transition in 0.5 s"
+ },
+ {
+  "id": "29c-ghost:ghost:341",
+  "shot": "29c-ghost",
+  "t": 184.207,
+  "kind": "ghost",
+  "label": ""
+ },
+ {
+  "id": "29c-ghost:word-rise:342",
+  "shot": "29c-ghost",
+  "t": 184.207,
+  "kind": "word-rise",
+  "label": "অপ্রয়োজনীয়"
+ },
+ {
+  "id": "29c-ghost:word-pop:343",
+  "shot": "29c-ghost",
+  "t": 186.457,
+  "kind": "word-pop",
+  "label": "একটাও মিথ্যা"
+ },
+ {
+  "id": "29c-ghost:word-pop:344",
+  "shot": "29c-ghost",
+  "t": 187.007,
+  "kind": "word-pop",
+  "label": "না"
+ },
+ {
+  "id": "30-coin:tr-zoom:345",
+  "shot": "30-coin",
+  "t": 187.4,
+  "kind": "tr-zoom",
+  "label": "transition in 0.42 s"
+ },
+ {
+  "id": "30-coin:coinflip:346",
+  "shot": "30-coin",
+  "t": 187.65,
+  "kind": "coinflip",
+  "label": ""
+ },
+ {
+  "id": "30-coin:pen:347",
+  "shot": "30-coin",
+  "t": 189.35,
+  "kind": "pen",
+  "label": 0.4
+ },
+ {
+  "id": "30-coin:word-pop:348",
+  "shot": "30-coin",
+  "t": 189.4,
+  "kind": "word-pop",
+  "label": "দুইটা"
+ },
+ {
+  "id": "30-coin:coinland:349",
+  "shot": "30-coin",
+  "t": 189.45,
+  "kind": "coinland",
+  "label": ""
+ },
+ {
+  "id": "30-coin:word-pop:350",
+  "shot": "30-coin",
+  "t": 189.6,
+  "kind": "word-pop",
+  "label": "পিঠ"
+ },
+ {
+  "id": "30b-market:tr-tear:351",
+  "shot": "30b-market",
+  "t": 190.301,
+  "kind": "tr-tear",
+  "label": "transition in 0.55 s"
+ },
+ {
+  "id": "30b-market:word-pop:352",
+  "shot": "30b-market",
+  "t": 190.701,
+  "kind": "word-pop",
+  "label": "শিক্ষিত"
+ },
+ {
+  "id": "30b-market:word-pop:353",
+  "shot": "30b-market",
+  "t": 191.201,
+  "kind": "word-pop",
+  "label": "বেকার"
+ },
+ {
+  "id": "30b-market:ins-in:354",
+  "shot": "30b-market",
+  "t": 192.051,
+  "kind": "ins-in",
+  "label": "iris"
+ },
+ {
+  "id": "30b-market:chart:355",
+  "shot": "30b-market",
+  "t": 192.151,
+  "kind": "chart",
+  "label": 0.5
+ },
+ {
+  "id": "30b-market:crackle:356",
+  "shot": "30b-market",
+  "t": 192.651,
+  "kind": "crackle",
+  "label": "bars break"
+ },
+ {
+  "id": "30b-market:ins-out:357",
+  "shot": "30b-market",
+  "t": 193.451,
+  "kind": "ins-out",
+  "label": "iris"
+ },
+ {
+  "id": "30b-market:crackle:358",
+  "shot": "30b-market",
+  "t": 193.801,
+  "kind": "crackle",
+  "label": ""
+ },
+ {
+  "id": "30b-market:shutter:359",
+  "shot": "30b-market",
+  "t": 194.251,
+  "kind": "shutter",
+  "label": ""
+ },
+ {
+  "id": "30b-market:word-stamp:360",
+  "shot": "30b-market",
+  "t": 194.801,
+  "kind": "word-stamp",
+  "label": "ভিক্টিম"
+ },
+ {
+  "id": "30b-market:signdrop:361",
+  "shot": "30b-market",
+  "t": 194.951,
+  "kind": "signdrop",
+  "label": ""
+ },
+ {
+  "id": "31-no:tr-brush:362",
+  "shot": "31-no",
+  "t": 195.413,
+  "kind": "tr-brush",
+  "label": "transition in 0.55 s"
+ },
+ {
+  "id": "31-no:boxdrop:363",
+  "shot": "31-no",
+  "t": 196.563,
+  "kind": "boxdrop",
+  "label": ""
+ },
+ {
+  "id": "31-no:boxdrop:364",
+  "shot": "31-no",
+  "t": 197.163,
+  "kind": "boxdrop",
+  "label": ""
+ },
+ {
+  "id": "31-no:boxdrop:365",
+  "shot": "31-no",
+  "t": 197.763,
+  "kind": "boxdrop",
+  "label": ""
+ },
+ {
+  "id": "31-no:boxdrop:366",
+  "shot": "31-no",
+  "t": 198.163,
+  "kind": "boxdrop",
+  "label": ""
+ },
+ {
+  "id": "31-no:word-pop:367",
+  "shot": "31-no",
+  "t": 198.963,
+  "kind": "word-pop",
+  "label": "অদৃশ্য"
+ },
+ {
+  "id": "31-no:pen:368",
+  "shot": "31-no",
+  "t": 199.013,
+  "kind": "pen",
+  "label": 0.5
+ },
+ {
+  "id": "31-no:shine:369",
+  "shot": "31-no",
+  "t": 199.313,
+  "kind": "shine",
+  "label": ""
+ },
+ {
+  "id": "31-no:word-pop:370",
+  "shot": "31-no",
+  "t": 199.613,
+  "kind": "word-pop",
+  "label": "সুবিধা"
+ },
+ {
+  "id": "31-no:ins-in:371",
+  "shot": "31-no",
+  "t": 200.963,
+  "kind": "ins-in",
+  "label": "iris"
+ },
+ {
+  "id": "31-no:pop2:372",
+  "shot": "31-no",
+  "t": 202.063,
+  "kind": "pop2",
+  "label": "না card"
+ },
+ {
+  "id": "31-no:ins-out:373",
+  "shot": "31-no",
+  "t": 203.563,
+  "kind": "ins-out",
+  "label": "iris"
+ },
+ {
+  "id": "31-no:pop2:374",
+  "shot": "31-no",
+  "t": 204.613,
+  "kind": "pop2",
+  "label": ""
+ },
+ {
+  "id": "31-no:hit:375",
+  "shot": "31-no",
+  "t": 205.513,
+  "kind": "hit",
+  "label": "না"
+ },
+ {
+  "id": "31b-bricks:tr-tear:376",
+  "shot": "31b-bricks",
+  "t": 206.328,
+  "kind": "tr-tear",
+  "label": "transition in 0.6 s"
+ },
+ {
+  "id": "31b-bricks:barefoot:377",
+  "shot": "31b-bricks",
+  "t": 206.528,
+  "kind": "barefoot",
+  "label": ""
+ },
+ {
+  "id": "31b-bricks:word-pop:378",
+  "shot": "31b-bricks",
+  "t": 209.328,
+  "kind": "word-pop",
+  "label": "লাক্সারি"
+ },
+ {
+  "id": "31b-bricks:word-pop:379",
+  "shot": "31b-bricks",
+  "t": 209.828,
+  "kind": "word-pop",
+  "label": "নাই"
+ },
+ {
+  "id": "31b-bricks:bricks:380",
+  "shot": "31b-bricks",
+  "t": 210.228,
+  "kind": "bricks",
+  "label": ""
+ },
+ {
+  "id": "31b-bricks:ins-in:381",
+  "shot": "31b-bricks",
+  "t": 211.028,
+  "kind": "ins-in",
+  "label": "slash"
+ },
+ {
+  "id": "31b-bricks:thud:382",
+  "shot": "31b-bricks",
+  "t": 211.468,
+  "kind": "thud",
+  "label": ""
+ },
+ {
+  "id": "31b-bricks:thud:383",
+  "shot": "31b-bricks",
+  "t": 211.828,
+  "kind": "thud",
+  "label": ""
+ },
+ {
+  "id": "31b-bricks:thud:384",
+  "shot": "31b-bricks",
+  "t": 212.188,
+  "kind": "thud",
+  "label": ""
+ },
+ {
+  "id": "31b-bricks:thud:385",
+  "shot": "31b-bricks",
+  "t": 212.548,
+  "kind": "thud",
+  "label": ""
+ },
+ {
+  "id": "31b-bricks:thud:386",
+  "shot": "31b-bricks",
+  "t": 212.908,
+  "kind": "thud",
+  "label": ""
+ },
+ {
+  "id": "31b-bricks:ins-out:387",
+  "shot": "31b-bricks",
+  "t": 213.278,
+  "kind": "ins-out",
+  "label": "slash"
+ },
+ {
+  "id": "32a-office:tr-black:388",
+  "shot": "32a-office",
+  "t": 213.594,
+  "kind": "tr-black",
+  "label": "transition in 0.5 s"
+ },
+ {
+  "id": "32a-office:lampswitch:389",
+  "shot": "32a-office",
+  "t": 215.494,
+  "kind": "lampswitch",
+  "label": ""
+ },
+ {
+  "id": "32a-office:word-pop:390",
+  "shot": "32a-office",
+  "t": 215.494,
+  "kind": "word-pop",
+  "label": "কালকে"
+ },
+ {
+  "id": "32a-office:word-pop:391",
+  "shot": "32a-office",
+  "t": 215.694,
+  "kind": "word-pop",
+  "label": "যদি..."
+ },
+ {
+  "id": "32a-office:poweroff:392",
+  "shot": "32a-office",
+  "t": 216.644,
+  "kind": "poweroff",
+  "label": ""
+ },
+ {
+  "id": "32a-office:ins-in:393",
+  "shot": "32a-office",
+  "t": 217.244,
+  "kind": "ins-in",
+  "label": "drop"
+ },
+ {
+  "id": "32a-office:rip-small:394",
+  "shot": "32a-office",
+  "t": 217.594,
+  "kind": "rip-small",
+  "label": "pocket"
+ },
+ {
+  "id": "32a-office:coin:395",
+  "shot": "32a-office",
+  "t": 217.894,
+  "kind": "coin",
+  "label": "last coin"
+ },
+ {
+  "id": "32a-office:ins-out:396",
+  "shot": "32a-office",
+  "t": 218.744,
+  "kind": "ins-out",
+  "label": "drop"
+ },
+ {
+  "id": "32-mirror:tr-zoom:397",
+  "shot": "32-mirror",
+  "t": 218.828,
+  "kind": "tr-zoom",
+  "label": "transition in 0.42 s"
+ },
+ {
+  "id": "32-mirror:drone:398",
+  "shot": "32-mirror",
+  "t": 218.978,
+  "kind": "drone",
+  "label": ""
+ },
+ {
+  "id": "32-mirror:word-pop:399",
+  "shot": "32-mirror",
+  "t": 219.128,
+  "kind": "word-pop",
+  "label": "পারবো?"
+ },
+ {
+  "id": "32-mirror:ins-in:400",
+  "shot": "32-mirror",
+  "t": 220.178,
+  "kind": "ins-in",
+  "label": "iris"
+ },
+ {
+  "id": "32-mirror:heartbeat:401",
+  "shot": "32-mirror",
+  "t": 220.328,
+  "kind": "heartbeat",
+  "label": 1.5
+ },
+ {
+  "id": "32-mirror:ins-out:402",
+  "shot": "32-mirror",
+  "t": 221.878,
+  "kind": "ins-out",
+  "label": "iris"
+ },
+ {
+  "id": "32-mirror:word-pop:403",
+  "shot": "32-mirror",
+  "t": 222.028,
+  "kind": "word-pop",
+  "label": "ছোট কাজ"
+ },
+ {
+  "id": "32-mirror:word-pop:404",
+  "shot": "32-mirror",
+  "t": 222.928,
+  "kind": "word-pop",
+  "label": "পারবো?"
+ },
+ {
+  "id": "32-mirror:crackle:405",
+  "shot": "32-mirror",
+  "t": 222.978,
+  "kind": "crackle",
+  "label": "mirror"
+ },
+ {
+  "id": "32c-wait:tr-spin:406",
+  "shot": "32c-wait",
+  "t": 223.449,
+  "kind": "tr-spin",
+  "label": "transition in 0.45 s"
+ },
+ {
+  "id": "32c-wait:tick:407",
+  "shot": "32c-wait",
+  "t": 223.449,
+  "kind": "tick",
+  "label": 4.4
+ },
+ {
+  "id": "32c-wait:tickfast:408",
+  "shot": "32c-wait",
+  "t": 223.749,
+  "kind": "tickfast",
+  "label": ""
+ },
+ {
+  "id": "32c-wait:word-pop:409",
+  "shot": "32c-wait",
+  "t": 224.449,
+  "kind": "word-pop",
+  "label": "ধারকর্জ?"
+ },
+ {
+  "id": "32c-wait:tagstick:410",
+  "shot": "32c-wait",
+  "t": 224.499,
+  "kind": "tagstick",
+  "label": ""
+ },
+ {
+  "id": "32c-wait:tagstick:411",
+  "shot": "32c-wait",
+  "t": 225.099,
+  "kind": "tagstick",
+  "label": ""
+ },
+ {
+  "id": "32c-wait:tagstick:412",
+  "shot": "32c-wait",
+  "t": 225.699,
+  "kind": "tagstick",
+  "label": ""
+ },
+ {
+  "id": "32c-wait:word-pop:413",
+  "shot": "32c-wait",
+  "t": 225.949,
+  "kind": "word-pop",
+  "label": "‘নিজের লেভেল’"
+ },
+ {
+  "id": "33-answer:heartbeat:414",
+  "shot": "33-answer",
+  "t": 227.935,
+  "kind": "heartbeat",
+  "label": 2.3
+ },
+ {
+  "id": "33-answer:spotclick:415",
+  "shot": "33-answer",
+  "t": 228.055,
+  "kind": "spotclick",
+  "label": ""
+ },
+ {
+  "id": "33-answer:word-rise:416",
+  "shot": "33-answer",
+  "t": 229.585,
+  "kind": "word-rise",
+  "label": "আপনিও"
+ },
+ {
+  "id": "33-answer:word-rise:417",
+  "shot": "33-answer",
+  "t": 229.935,
+  "kind": "word-rise",
+  "label": "জানেন"
+ },
+ {
+  "id": "34a-system:tr-flash:418",
+  "shot": "34a-system",
+  "t": 230.312,
+  "kind": "tr-flash",
+  "label": "transition in 0.3 s"
+ },
+ {
+  "id": "34a-system:lighton:419",
+  "shot": "34a-system",
+  "t": 230.332,
+  "kind": "lighton",
+  "label": ""
+ },
+ {
+  "id": "34a-system:cells:420",
+  "shot": "34a-system",
+  "t": 231.212,
+  "kind": "cells",
+  "label": ""
+ },
+ {
+  "id": "34a-system:word-pop:421",
+  "shot": "34a-system",
+  "t": 231.662,
+  "kind": "word-pop",
+  "label": "একই"
+ },
+ {
+  "id": "34a-system:pen:422",
+  "shot": "34a-system",
+  "t": 231.662,
+  "kind": "pen",
+  "label": 0.3
+ },
+ {
+  "id": "34a-system:word-pop:423",
+  "shot": "34a-system",
+  "t": 232.012,
+  "kind": "word-pop",
+  "label": "সিস্টেম"
+ },
+ {
+  "id": "34-certdrop:tr-notes:424",
+  "shot": "34-certdrop",
+  "t": 233.393,
+  "kind": "tr-notes",
+  "label": "transition in 0.7 s"
+ },
+ {
+  "id": "34-certdrop:ins-in:425",
+  "shot": "34-certdrop",
+  "t": 235.443,
+  "kind": "ins-in",
+  "label": "slash"
+ },
+ {
+  "id": "34-certdrop:pop2:426",
+  "shot": "34-certdrop",
+  "t": 235.543,
+  "kind": "pop2",
+  "label": "bar"
+ },
+ {
+  "id": "34-certdrop:chart:427",
+  "shot": "34-certdrop",
+  "t": 236.143,
+  "kind": "chart",
+  "label": 0.5
+ },
+ {
+  "id": "34-certdrop:ins-out:428",
+  "shot": "34-certdrop",
+  "t": 237.343,
+  "kind": "ins-out",
+  "label": "slash"
+ },
+ {
+  "id": "34-certdrop:falltone:429",
+  "shot": "34-certdrop",
+  "t": 237.493,
+  "kind": "falltone",
+  "label": 1.2
+ },
+ {
+  "id": "34-certdrop:fall:430",
+  "shot": "34-certdrop",
+  "t": 237.693,
+  "kind": "fall",
+  "label": ""
+ },
+ {
+  "id": "34-certdrop:word-pop:431",
+  "shot": "34-certdrop",
+  "t": 238.293,
+  "kind": "word-pop",
+  "label": "দাম কমার"
+ },
+ {
+  "id": "34-certdrop:tagstick:432",
+  "shot": "34-certdrop",
+  "t": 238.343,
+  "kind": "tagstick",
+  "label": ""
+ },
+ {
+  "id": "34-certdrop:word-pop:433",
+  "shot": "34-certdrop",
+  "t": 238.493,
+  "kind": "word-pop",
+  "label": "ভয়"
+ },
+ {
+  "id": "35-chair:tr-slam:434",
+  "shot": "35-chair",
+  "t": 239.074,
+  "kind": "tr-slam",
+  "label": "transition in 0.5 s"
+ },
+ {
+  "id": "35-chair:creak:435",
+  "shot": "35-chair",
+  "t": 240.074,
+  "kind": "creak",
+  "label": ""
+ },
+ {
+  "id": "35-chair:burst:436",
+  "shot": "35-chair",
+  "t": 240.574,
+  "kind": "burst",
+  "label": "flowers bloom"
+ },
+ {
+  "id": "35-chair:word-pop:437",
+  "shot": "35-chair",
+  "t": 241.324,
+  "kind": "word-pop",
+  "label": "ক্লাসের চেয়ার"
+ },
+ {
+  "id": "35-chair:crackle:438",
+  "shot": "35-chair",
+  "t": 242.574,
+  "kind": "crackle",
+  "label": "chair"
+ },
+ {
+  "id": "35-chair:word-pop:439",
+  "shot": "35-chair",
+  "t": 243.074,
+  "kind": "word-pop",
+  "label": "যতই"
+ },
+ {
+  "id": "35-chair:woodbreak:440",
+  "shot": "35-chair",
+  "t": 243.274,
+  "kind": "woodbreak",
+  "label": ""
+ },
+ {
+  "id": "35-chair:word-pop:441",
+  "shot": "35-chair",
+  "t": 243.274,
+  "kind": "word-pop",
+  "label": "ভাঙা হোক"
+ },
+ {
+  "id": "35-chair:thud:442",
+  "shot": "35-chair",
+  "t": 243.624,
+  "kind": "thud",
+  "label": ""
+ }
+]
