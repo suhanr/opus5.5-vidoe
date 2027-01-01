@@ -1,6 +1,6 @@
 // Hero pose of every scene. build(stage, K) -> S. Metadata lives in board.js
 const PI=Math.PI;
-const sitOnChair=(K,o={},ch={})=>{const{G,at,person,chair}=K;const c=chair(ch),p=person({pose:'sit',...o});at(p,0,.06,-.12);return G(c,p);};
+export const sitOnChair=(K,o={},ch={})=>{const{G,at,person,chair}=K;const c=chair(ch),p=person({pose:'sit',...o});at(p,0,.06,-.12);return G(c,p);};
 // delivery rider; userData.wheels spin around x
 export const bike=(K,o={})=>{const{at,G,person,dbag,tor,limb,box,cyl}=K;const p=person({shirt:'yellow',mood:'flat',armL:[[-.42,1.15,.3],[-.35,1.25,.75]],armR:[[.42,1.15,.3],[.35,1.25,.75]],pose:'sit',...o});at(p,0,.72,0);const b=dbag('ink','ফুড');at(b,0,2.05,-.72,0,PI);const w=G(),wh=[];
  for(const z of[-1.15,1.25]){const q=G(at(tor(.62,.07,'ink'),0,0,0,0,PI/2));for(let i=0;i<6;i++)q.add(at(cyl(.012,1.2,'tin'),0,0,0,i*PI/6));at(q,0,.68,z);wh.push(q);w.add(q);}

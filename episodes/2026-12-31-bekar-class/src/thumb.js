@@ -1,0 +1,24 @@
+// Thumbnails: same cast, same ink, one still each. window.draw('a'|'b'|'c')
+import * as K from './kit.js';import{U,inkify,ground,addFace,setFace}from'./ink.js';import{Pen,loadCanvasFonts}from'./draw2d.js';import{sitOnChair}from'./scenes.js';
+const{THREE,at,sc,person,cash,G,cup}=K;const q=new URLSearchParams(location.search),W=+q.get('w')||1080,H=W*1.25,c=document.getElementById('c');c.width=W;c.height=H;let st,cv,tx,qs,qc;
+const layer=f=>{const d=new Pen(cv.getContext('2d'),W,H);d.begin(3.1);f(d);tx.needsUpdate=true;st.r.render(qs,qc);st.r.clearDepth()};
+const world=(cam,look,fov,build,o={})=>{const S=K.studio(st,{wall:false,bg:o.bg||'teal',cam,look,fov,key:o.key||[4,8,9]});S.scene.background=null;build(S);if(o.ground!==0)S.scene.add(ground(.5,'#1A1030'));const ps=[];S.scene.traverse(x=>{if(x.userData.rig){addFace(x);ps.push(x)}});(o.faces||[]).forEach((f,i)=>setFace(ps[i],...f));inkify(S.scene);S.cam.aspect=W/H;S.cam.updateProjectionMatrix();return S};
+const r3=S=>{st.r.toneMappingExposure=.95;st.r.render(S.scene,S.cam);st.r.clearDepth()};
+
+const big=(d,s,x,y,z,o)=>d.txt(s,x,y,z,{...(o.c==='ink'?{}:{ol:.1,oc:'ink'}),max:7.5,...o});
+const T={
+// 1. the paradox: it takes money to be jobless
+a(){layer(d=>{d.rays(0,.2,22,.1,'#119DA4','#0C7F86',10);d.dots(-4,1.4,8,3.7,(u,v)=>v*.7,'#0A5F66',.2);d.dots(-4,-5,8,3,(u,v)=>(1-v)*.45,'#5CC9CC',.2);d.circ(0,-.35,2.45,{fill:'#F5E3B5',w:.1});for(const[x,y,s,r]of[[-3.15,-.9,1.05,-.5],[3.2,-1.3,1.1,.45],[-3.2,1.1,.95,.3],[3.25,.85,1,-.35]])d.note(x,y,s,r)});
+ r3(world([1.1,2.6,15],[0,3.0,0],30,S=>{for(const[x,z]of[[-1.45,0],[1.45,0],[0,.25]])S.add(at(sc(cash(6),1.8),x,-.42,z,0,x*.05));S.add(at(sc(sitOnChair(K,{shirt:'yellow',mood:'sad',pants:'#1D2742'},{c:'red'}),1.62),0,1.41,0.1,0,.1))},{faces:[['gulp',-.3,-1]],ground:0}));
+ layer(d=>{big(d,'বেকার থাকতেও',0,-3.72,1.6,{c:'ink',ol:0,bg:'paper',r:-.035});big(d,'টাকা লাগে!',0,4.1,1.85,{c:'paper',bg:'red',r:-.03});name(d)})},
+// 2. the double standard, side by side
+b(){layer(d=>{d.fill('#119DA4');d.rays(-2,.6,20,0,null,'#0D8087',9);d.x.save();d.x.beginPath();d.x.moveTo(.35,-5.2);d.x.lineTo(4.2,-5.2);d.x.lineTo(4.2,5.2);d.x.lineTo(-.35,5.2);d.x.closePath();d.x.clip();d.fill('red');d.rays(2,.6,20,.1,null,'#C4261A',9);d.x.restore();d.dots(-4,2,8,3.2,(u,v)=>v*.6,'#00000038',.2);d.stroke([[.36,-5.2],[-.36,5.2]],{w:.3,c:'ink',taper:0});d.stroke([[.36,-5.2],[-.36,5.2]],{w:.14,c:'paper',taper:0})});
+ r3(world([0,3.2,15],[0,2.75,0],30,S=>{S.add(at(sc(sitOnChair(K,{shirt:'yellow',mood:'sad',pants:'#1D2742'},{c:'red'}),1.72),-1.68,.3,0,0,.22));S.add(at(sc(person({shirt:'yellow',mood:'sad',pants:'#1D2742',armR:[[.5,1.15,.25],[.42,1.35,.62]],armL:[[-.42,1.0,.1],[-.36,.75,.2]]}),1.86),1.5,.1,0,0,-.2));S.add(at(sc(cup('white'),1.6),2.12,2.56,1.25))},{faces:[['sad',0,0],['shock',.9,-.6]],ground:0}));
+ layer(d=>{for(let i=0;i<2;i++)d.stroke([[3.02+i*.3,-.62],[3.14+i*.3,-.82],[3.0+i*.3,-1.02],[3.12+i*.3,-1.22]],{w:.11,c:'paper'});for(const[x,y]of[[-3.05,-1.15],[-1.0,-1.3]])d.drop(x,y,.55);big(d,'৩ বছর বেকার',-1.95,-3.55,1.0,{c:'paper',bg:'ink',max:3.6,keep:0});big(d,'চা বেচলে',1.95,-3.55,1.15,{c:'paper',bg:'ink',max:3.4,keep:0});d.g(()=>{d.hand(0,0,.95,0,{c:'blue'})},{x:3.6,y:-2.2,s:1,sx:-1,r:-.5});big(d,'“আহারে!”',-1.95,3.95,1.45,{c:'ink',bg:'paper',max:3.6,r:-.04,keep:0});big(d,'একঘরে!',1.95,3.95,1.5,{c:'ink',bg:'yel',max:3.6,r:.04,keep:0});name(d)})},
+// 3. accusation: lazy? no, afraid
+c(){layer(d=>{d.rays(0,.3,20,.08,'#5B2A86','#6E379E',10);d.dots(-4,-5,8,10,(u,v)=>Math.abs(v-.5)*1.1,'#2A1046',.2)});
+ r3(world([.6,3.1,15],[0,2.75,0],30,S=>{S.add(at(sc(person({shirt:'yellow',mood:'sad',pants:'#1D2742',cap:1}),3.0),0,-2.9,0,0,.04))},{faces:[['gulp',-.9,-.1]],ground:0}));
+ layer(d=>{for(const[x,y,r,c2,f]of[[-3.35,-1.3,.25,'red',1],[-3.35,1.1,-.12,'teal',1]])d.hand(x,y,1.15,r,{c:c2});for(const[x,y,r,c2]of[[3.35,-1.3,.25,'green'],[3.35,1.1,-.12,'blue']])d.g(()=>d.hand(0,0,1.15,r,{c:c2}),{x,y,sx:-1,s:1});big(d,'অলস?',0,-3.7,1.6,{c:'paper',bg:'red',r:-.04});d.rect(0,4.95,8.6,1.2,{fill:'ink',w:0});big(d,'না, ভয়!',0,4.15,1.95,{c:'ink',bg:'yel',r:-.03});name(d)})}};
+const name=d=>{d.x.save();d.x.globalAlpha=.75;d.rect(2.95,4.72,1.7,.36,{fill:'ink',w:0,wob:0});d.x.restore();d.txt('সোহানুর রহমান',2.95,4.8,.24,{c:'paper'})};
+window.draw=k=>{U.T.value=3;U.px.value=6.5;st.r.clear();T[k]();return c.toDataURL('image/png')};
+window.ready=(async()=>{await K.loadFonts();await loadCanvasFonts();st=K.makeStage(c,W,H);U.res.value.set(W,H);cv=document.createElement('canvas');cv.width=W;cv.height=H;tx=new THREE.CanvasTexture(cv);tx.colorSpace=THREE.SRGBColorSpace;tx.generateMipmaps=false;tx.minFilter=THREE.LinearFilter;tx.premultiplyAlpha=true;qs=new THREE.Scene();qs.add(new THREE.Mesh(new THREE.PlaneGeometry(2,2),new THREE.MeshBasicMaterial({map:tx,transparent:true,toneMapped:false,depthTest:false,depthWrite:false,premultipliedAlpha:true})));qc=new THREE.OrthographicCamera(-1,1,1,-1,0,1);return true})();
